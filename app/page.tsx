@@ -1,0 +1,257 @@
+import type { CSSProperties } from "react";
+import {
+  AlertTriangle,
+  ArrowDown,
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  ExternalLink,
+  FileCheck2,
+  FlaskConical,
+  LockKeyhole,
+  Route,
+  ShieldCheck,
+  Target,
+  XCircle,
+} from "lucide-react";
+import { DecisionStudio } from "@/components/decision-studio";
+import { HeroIllustration } from "@/components/hero-illustration";
+import { RoadmapStory } from "@/components/roadmap-story";
+import { SectionHeading } from "@/components/section-heading";
+import { SiteHeader } from "@/components/site-header";
+import {
+  admissionZones,
+  careerTopThree,
+  caveats,
+  experimentSignals,
+  profileFacts,
+  profileSignals,
+  publicSources,
+  recommendedPreferenceList,
+} from "@/lib/site-data";
+
+function formatNumber(value: number) {
+  return value.toFixed(2).replace(".", ",");
+}
+
+export default function HomePage() {
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+      <SiteHeader />
+      <main id="main-content">
+        <section className="hero" id="top">
+          <div className="hero__copy">
+            <p className="eyebrow hero__index">Hồ sơ ẩn danh · cập nhật 2026-07-26</p>
+            <h1>
+              Chọn nền tảng.
+              <span className="hero__accent">Giữ quyền rẽ.</span>
+            </h1>
+            <p className="hero__lead">
+              Một bản trình bày tương tác từ nghiên cứu đã kiểm chứng: tách rõ điều gì
+              <strong> phù hợp</strong>, điều gì <strong>có khả năng trúng tuyển</strong>, và điều gì vẫn phải thử trước khi quyết định năm 2027.
+            </p>
+            <div className="hero__actions">
+              <a className="button button--primary" href="#decision">
+                Mở la bàn quyết định <ArrowDown aria-hidden="true" />
+              </a>
+              <a className="button button--ghost" href="#evidence">
+                Xem nguồn & giới hạn <FileCheck2 aria-hidden="true" />
+              </a>
+            </div>
+            <div className="hero__facts" aria-label="Ba mốc hồ sơ chính">
+              {profileFacts.map((fact) => (
+                <div className="hero__fact" key={fact.label}>
+                  <strong>{fact.value}</strong>
+                  <span>{fact.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <HeroIllustration />
+        </section>
+
+        <section className="section-shell" id="profile">
+          <SectionHeading
+            chapter="Chương 01 · Hồ sơ"
+            title="Mạnh về năng lực. Chưa nên vội khóa nghề."
+            kicker="Các điểm thi mở nhiều cửa, nhưng tín hiệu hành vi mới cho biết nên bước qua cửa nào. Hồ sơ dưới đây được ẩn danh và chỉ giữ những dữ kiện cần cho quyết định."
+            aside={<span className="evidence-tag evidence-tag--data"><ShieldCheck aria-hidden="true" /> DỮ LIỆU HỒ SƠ</span>}
+          />
+
+          <div className="profile-grid">
+            <article className="profile-card profile-card--feature">
+              <span className="evidence-tag evidence-tag--analysis"><Target aria-hidden="true" /> PHÂN TÍCH</span>
+              <h3>Trục phù hợp hiện tại: kỹ thuật sâu × sáng tạo thị giác.</h3>
+              <p>
+                Hồ sơ nghiêng về sản phẩm hữu hình, làm việc chuyên môn và môi trường văn phòng. Điều này kéo lựa chọn về điện tử–nhúng, phần mềm/AI và các nhánh kỹ thuật có không gian thiết kế.
+              </p>
+              <ul className="profile-card__list">
+                {profileSignals.map((signal) => <li key={signal}>{signal}</li>)}
+              </ul>
+            </article>
+
+            <article className="profile-card">
+              <span className="evidence-tag evidence-tag--data"><FlaskConical aria-hidden="true" /> PHÉP THỬ</span>
+              <h3>Bằng chứng hành vi quan trọng hơn “ngành hot”.</h3>
+              <div className="signal-list">
+                {experimentSignals.map((signal, index) => (
+                  <div className="signal-row" key={signal.name}>
+                    {index === 0 ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}
+                    <div>
+                      <strong>{signal.name}</strong>
+                      <span>{signal.signal}</span>
+                      <p>{signal.detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </article>
+
+            <article className="profile-card">
+              <span className="evidence-tag evidence-tag--recommendation"><Route aria-hidden="true" /> KHUYẾN NGHỊ</span>
+              <h3>Biến có thể đảo kết quả: hứng thú mạch thật sự.</h3>
+              <p>
+                Mini-project điện tử cho tín hiệu dương sơ bộ, nhưng chưa xác minh khả năng theo mạch/vật lý dài hạn. Hãy thử lại có mentor trước khi dùng nó để phân biệt ET-E4/ET1 với IT/MI1.
+              </p>
+              <div className="callout-strip">
+                <AlertTriangle aria-hidden="true" />
+                <p>Không tự học cô lập khi gặp bế tắc; chất lượng hỗ trợ là một phần của phép thử.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="section-shell" id="decision">
+          <SectionHeading
+            chapter="Chương 02 · La bàn quyết định"
+            title="Mười hai lựa chọn. Hai lớp câu hỏi."
+            kicker="Ma trận 5 tiêu chí đo độ phù hợp theo rubric. Vùng tuyển sinh được trình bày riêng; không cộng xác suất đỗ vào điểm fit và không biến một tham chiếu lịch sử thành dự báo."
+            aside={<span className="evidence-tag evidence-tag--analysis"><Target aria-hidden="true" /> RUBRIC 5 × 20%</span>}
+          />
+          <DecisionStudio />
+
+          <div className="career-section">
+            <div className="career-section__intro">
+              <p className="eyebrow">Đầu ra nghề ưu tiên</p>
+              <h3>Không chọn chức danh đến tuổi 45. Chọn giả thuyết để kiểm chứng.</h3>
+            </div>
+            <div className="career-grid">
+              {careerTopThree.map((career) => (
+                <article className="career-card" key={career.rank}>
+                  <span className="career-card__rank">0{career.rank}</span>
+                  <h4>{career.title}</h4>
+                  <p>{career.fit}</p>
+                  <div><AlertTriangle aria-hidden="true" /><span>{career.caution}</span></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-shell admission-section" id="admission">
+          <SectionHeading
+            chapter="Chương 03 · Tuyển sinh"
+            title="Fit cao nhất lại nằm ở vùng khó nhất."
+            kicker="Ba mã HUST có fit cao đều là Stretch. Vì vậy danh sách thực dụng phải có nguyện vọng với và các neo mà học sinh thật sự chấp nhận học."
+            aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> MỐC 2025–2026</span>}
+          />
+
+          <div className="admission-lanes">
+            {admissionZones.map((zone) => (
+              <article className="admission-lane" key={zone.id}>
+                <div className="admission-lane__label" style={{ "--lane-color": zone.color } as CSSProperties}>
+                  <h3>{zone.label}</h3>
+                  <span>{zone.description}</span>
+                </div>
+                <div className="admission-lane__items">
+                  {zone.items.map((item) => (
+                    <div className="admission-item" key={item.code}>
+                      <strong>{item.code}</strong>
+                      <span>Mốc 2025: {formatNumber(item.cutoff)}</span>
+                      <span>Biên: {item.margin > 0 ? "+" : ""}{formatNumber(item.margin)}</span>
+                      <span>Fit: {item.composite.toFixed(1).replace(".", ",")}</span>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="preference-board">
+            <div>
+              <span className="evidence-tag evidence-tag--recommendation"><Route aria-hidden="true" /> DANH SÁCH C</span>
+              <h3>2 nguyện vọng với + 3 neo khả thi</h3>
+              <p>Thứ tự reach trước không làm giảm cơ hội nguyện vọng sau. Mỗi mã vẫn phải là chương trình thật sự chấp nhận học.</p>
+            </div>
+            <ol>
+              {recommendedPreferenceList.map((code, index) => (
+                <li key={code}><span>{String(index + 1).padStart(2, "0")}</span><strong>{code}</strong><ChevronRight aria-hidden="true" /></li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="admission-note">
+            <strong>Không có đường vòng “vào thấp rồi chuyển IT”.</strong> Quy chế đào tạo HUST 2025 yêu cầu vẫn đáp ứng điều kiện trúng tuyển của chương trình đích khi chuyển ngành hoặc học chương trình thứ hai.
+          </div>
+        </section>
+
+        <section className="section-shell section-shell--ink" id="roadmap">
+          <SectionHeading
+            chapter="Chương 04 · Roadmap"
+            title="Tám học kỳ để biến phỏng đoán thành bằng chứng."
+            kicker="Năm nhất kiểm chứng mạch. Năm hai tạo artifact. Năm ba lọc môi trường làm việc. Năm bốn chọn offer hoặc học tiếp dựa trên vị trí đích."
+            aside={<span className="evidence-tag"><Route aria-hidden="true" /> 2027 → 2031</span>}
+          />
+          <RoadmapStory />
+        </section>
+
+        <section className="section-shell" id="evidence">
+          <SectionHeading
+            chapter="Chương 05 · Bằng chứng"
+            title="Đẹp để đọc. Đủ thận trọng để tin."
+            kicker="Mỗi kết luận quan trọng phải quay lại được nguồn công khai. Khoảng trống được ghi là KXĐ; không dùng đồng thuận giữa các mô hình thay cho xác minh."
+            aside={<span className="evidence-tag evidence-tag--data"><FileCheck2 aria-hidden="true" /> NGUỒN CÔNG KHAI</span>}
+          />
+
+          <div className="evidence-grid">
+            <ul className="source-list">
+              {publicSources.map((source) => (
+                <li key={source.url}>
+                  <a className="source-card" href={source.url} target="_blank" rel="noreferrer">
+                    <FileCheck2 aria-hidden="true" />
+                    <span>
+                      <strong>{source.title}</strong>
+                      <span>{source.detail}</span>
+                    </span>
+                    <ExternalLink aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <aside className="caveat-panel">
+              <h3>Độ tin cậy & khoảng trống</h3>
+              <ul>
+                {caveats.map((caveat) => <li key={caveat}>{caveat}</li>)}
+              </ul>
+              <div className="privacy-note">
+                <LockKeyhole aria-hidden="true" />
+                <p>Trang dùng hồ sơ ẩn danh và không công bố bảng, số liệu hay trích đoạn từ nguồn Talentnet–Mercer bị hạn chế phân phối.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="site-footer__inner">
+          <p>
+            La Bàn 2027 là bản trình bày quyết định cá nhân hóa, không phải bảng xếp hạng đại học phổ quát. Dữ liệu cập nhật đến 2026-07-26; cần chạy lại khi HUST, NEU và FTU công bố đề án 2027.
+          </p>
+          <a href="#top">Về đầu trang</a>
+        </div>
+      </footer>
+    </>
+  );
+}
