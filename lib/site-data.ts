@@ -41,6 +41,17 @@ export const criteria = [
 
 export type Criterion = (typeof criteria)[number];
 
+export type DemandEvidence = {
+  role: string;
+  count: string;
+  geography: string;
+  platform: string;
+  observedAt: string;
+  sourceUrl: string;
+  fidelity: "Exact-title" | "Career proxy" | "Broad query";
+  note: string;
+};
+
 export type DecisionProgram = {
   code: string;
   name: string;
@@ -49,6 +60,7 @@ export type DecisionProgram = {
   feasibility: string;
   verdict: string;
   notes: string[];
+  demand: DemandEvidence;
   scores: Record<Criterion, number>;
 };
 
@@ -61,6 +73,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Stretch · biên +0,01 so với 2025",
     verdict: "Điểm fit tổng hợp cao nhất và cửa quốc tế mạnh, nhưng nằm đúng mép tham chiếu tuyển sinh.",
     notes: ["100% tiếng Anh", "Hướng phần mềm / AI quốc tế", "Nguyện vọng với, không phải neo an toàn"],
+    demand: {
+      role: "Data Engineer",
+      count: "42 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-data-engineer-tai-ha-noi-kl1",
+      fidelity: "Career proxy",
+      note: "Một hướng nghề đại diện cho nhánh data của IT-E7; không phải số việc dành riêng cho sinh viên chương trình.",
+    },
     scores: { "Thu nhập dài hạn": 82, "Ổn định nghề nghiệp": 68, "Phù hợp sở thích": 68, "Quốc tế · FDI": 90, "Work-life balance": 68 },
   },
   {
@@ -71,6 +93,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Stretch · biên −0,49",
     verdict: "Khớp tò mò chủ động về cyber, nhưng SOC/on-call là cờ đỏ cần kiểm chứng trước khi khóa lựa chọn.",
     notes: ["Phù hợp sở thích cao", "Cửa fresher hẹp", "Rủi ro on-call 24/7"],
+    demand: {
+      role: "Cyber Security",
+      count: "56 tin",
+      geography: "Việt Nam",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-cyber-security",
+      fidelity: "Career proxy",
+      note: "Truy vấn rộng hơn Cybersecurity Analyst/SOC và gồm nhiều cấp bậc; không chứng minh cửa fresher rộng.",
+    },
     scores: { "Thu nhập dài hạn": 72, "Ổn định nghề nghiệp": 74, "Phù hợp sở thích": 78, "Quốc tế · FDI": 82, "Work-life balance": 52 },
   },
   {
@@ -81,6 +113,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Likely · biên +8,95",
     verdict: "Phương án “fit cao + khả thi” tốt nhất để kiểm chứng điện tử–nhúng trong môi trường quốc tế.",
     notes: ["100% tiếng Anh", "Lõi mạch tương đối mềm", "Đầu ra IC / nhúng / phần mềm"],
+    demand: {
+      role: "Embedded Engineer",
+      count: "27 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-embedded-engineer-tai-ha-noi-kl1",
+      fidelity: "Career proxy",
+      note: "Đại diện cho một lối ra gần ET-E4; chương trình còn mở sang viễn thông, IC/DV và phần mềm.",
+    },
     scores: { "Thu nhập dài hạn": 72, "Ổn định nghề nghiệp": 74, "Phù hợp sở thích": 58, "Quốc tế · FDI": 80, "Work-life balance": 62 },
   },
   {
@@ -91,6 +133,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Likely · SAT 28,125 cao hơn mốc 2025 khoảng +1,35",
     verdict: "Đối trọng ngoài HUST mạnh nhất: tiếng Anh, business context và data/analytics, nhưng ít chiều sâu kỹ thuật hơn.",
     notes: ["Đối trọng ngoài HUST", "Nền phân tích dữ liệu", "Cần kiểm tra mức hứng thú business"],
+    demand: {
+      role: "Data Analyst",
+      count: "67 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-data-analyst-tai-ha-noi-l1cr92cb98cl145",
+      fidelity: "Career proxy",
+      note: "Trang kết quả có thể gồm một số chức danh data/BI lân cận; không phải thống kê đầu ra riêng của EP03.",
+    },
     scores: { "Thu nhập dài hạn": 70, "Ổn định nghề nghiệp": 65, "Phù hợp sở thích": 52, "Quốc tế · FDI": 78, "Work-life balance": 75 },
   },
   {
@@ -101,6 +153,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Likely · biên +5,74",
     verdict: "Nền kỹ thuật chắc và linh hoạt cho nhúng, vi mạch hoặc đa phương tiện; phù hợp làm neo thực dụng.",
     notes: ["Nguồn chương trình cấp 1", "Embedded / firmware", "Neo kỹ thuật"],
+    demand: {
+      role: "Embedded Engineer",
+      count: "27 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-embedded-engineer-tai-ha-noi-kl1",
+      fidelity: "Career proxy",
+      note: "Một lối ra đại diện cho mô-đun máy tính nhúng; ET1 còn dẫn tới mạng, IC/DV và đa phương tiện.",
+    },
     scores: { "Thu nhập dài hạn": 72, "Ổn định nghề nghiệp": 76, "Phù hợp sở thích": 62, "Quốc tế · FDI": 66, "Work-life balance": 62 },
   },
   {
@@ -111,6 +173,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Likely · biên +7,41",
     verdict: "Neo phòng thủ linh hoạt với WLB cao nhất trong nhóm đầu; né mạch nhưng vẫn giữ cửa data, software và nghiên cứu.",
     notes: ["WLB 78", "Linh hoạt học thuật", "Cần hợp toán trừu tượng"],
+    demand: {
+      role: "Data Analyst",
+      count: "67 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-data-analyst-tai-ha-noi-l1cr92cb98cl145",
+      fidelity: "Career proxy",
+      note: "Đại diện cho một cửa data quan sát được; MI1 còn mở sang software, quant và nghiên cứu nên không thể quy về một chức danh.",
+    },
     scores: { "Thu nhập dài hạn": 70, "Ổn định nghề nghiệp": 66, "Phù hợp sở thích": 55, "Quốc tế · FDI": 66, "Work-life balance": 78 },
   },
   {
@@ -121,6 +193,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "KXĐ · không có điểm chuẩn riêng tuyến SAT",
     verdict: "Quốc tế tốt nhưng lệch hồ sơ kỹ thuật; điều kiện và chi phí cơ hội bằng UQ cần xác minh riêng.",
     notes: ["Feasibility KXĐ", "Business analytics", "Không mặc định có bằng UQ"],
+    demand: {
+      role: "Business Analyst",
+      count: "132 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-business-analyst-tai-ha-noi-kl1",
+      fidelity: "Career proxy",
+      note: "BA là một lối ra gần business analytics; số hiển thị gồm nhiều ngành và nhiều cấp kinh nghiệm.",
+    },
     scores: { "Thu nhập dài hạn": 65, "Ổn định nghề nghiệp": 60, "Phù hợp sở thích": 48, "Quốc tế · FDI": 82, "Work-life balance": 70 },
   },
   {
@@ -131,6 +213,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Likely · biên +0,63",
     verdict: "Cửa quốc tế rõ nhưng BA nặng stakeholder và học phí giai đoạn chuyển tiếp có thể vượt trần gia đình.",
     notes: ["2+2 đã xác minh", "Business analyst / product", "Kiểm tra chi phí chuyển tiếp"],
+    demand: {
+      role: "Business Analyst",
+      count: "132 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-business-analyst-tai-ha-noi-kl1",
+      fidelity: "Career proxy",
+      note: "Khớp lối ra BA của EP06, nhưng số tin gồm cả tuyển người có kinh nghiệm và không đo cửa fresher.",
+    },
     scores: { "Thu nhập dài hạn": 60, "Ổn định nghề nghiệp": 60, "Phù hợp sở thích": 45, "Quốc tế · FDI": 85, "Work-life balance": 65 },
   },
   {
@@ -141,6 +233,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "KXĐ · không có điểm chuẩn riêng tuyến SAT",
     verdict: "Thị trường có nhu cầu thật nhưng mini-project logistics cho tín hiệu không phù hợp với hồ sơ hiện tại.",
     notes: ["Feasibility KXĐ", "SCM / operations", "Tín hiệu sở thích thấp"],
+    demand: {
+      role: "Supply Chain",
+      count: "174 tin",
+      geography: "Việt Nam",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-supply-chain",
+      fidelity: "Broad query",
+      note: "Truy vấn gộp planner, logistics, purchasing và manager; không phải 174 vị trí Supply Chain Analyst exact-title.",
+    },
     scores: { "Thu nhập dài hạn": 58, "Ổn định nghề nghiệp": 68, "Phù hợp sở thích": 38, "Quốc tế · FDI": 78, "Work-life balance": 62 },
   },
   {
@@ -151,6 +253,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Likely · biên +0,63",
     verdict: "Phương án BA/PO hệ thống có WLB khá, nhưng không tận dụng tối đa thiên hướng kỹ thuật sâu.",
     notes: ["BA / PO hệ thống", "WLB khá", "Fit kỹ thuật trung bình"],
+    demand: {
+      role: "Business Analyst",
+      count: "132 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-business-analyst-tai-ha-noi-kl1",
+      fidelity: "Career proxy",
+      note: "BA hệ thống là lối ra gần MIS; kết quả không tách BA công nghệ khỏi BA tài chính hoặc vận hành.",
+    },
     scores: { "Thu nhập dài hạn": 60, "Ổn định nghề nghiệp": 65, "Phù hợp sở thích": 50, "Quốc tế · FDI": 52, "Work-life balance": 72 },
   },
   {
@@ -161,6 +273,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Target / Likely theo mức chung 27,5",
     verdict: "Quốc tế mạnh nhưng là lựa chọn kinh doanh thuần, lệch nhất với trục kỹ thuật và sản phẩm hữu hình.",
     notes: ["International trade", "Quốc tế 80", "Fit sở thích 35"],
+    demand: {
+      role: "Xuất nhập khẩu",
+      count: "1.372 tin",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-xuat-nhap-khau-tai-ha-noi-kl1",
+      fidelity: "Broad query",
+      note: "Con số rất rộng, có thể gồm sales, chứng từ, logistics, kho và quản lý; chỉ là độ phủ từ khóa, không phải census trade-compliance.",
+    },
     scores: { "Thu nhập dài hạn": 58, "Ổn định nghề nghiệp": 58, "Phù hợp sở thích": 35, "Quốc tế · FDI": 80, "Work-life balance": 68 },
   },
   {
@@ -171,6 +293,16 @@ export const decisionPrograms: DecisionProgram[] = [
     feasibility: "Target trong mô hình HUST · biên +4,63",
     verdict: "Tên ngành hấp dẫn theo xu hướng bán dẫn nhưng fit hiện tại thấp vì mạch/vật lý và WLB; không nên chọn theo hype.",
     notes: ["Phân vùng chuyên biệt: Target", "Khung chương trình KXĐ", "Cờ đỏ fit / WLB"],
+    demand: {
+      role: "Thiết kế vi mạch IC",
+      count: "0 tin khớp",
+      geography: "Hà Nội",
+      platform: "TopCV",
+      observedAt: "2026-07-26",
+      sourceUrl: "https://www.topcv.vn/tim-viec-lam-thiet-ke-vi-mach-ic-tai-ha-noi-l1cr644cb648cl674",
+      fidelity: "Exact-title",
+      note: "Trang ghi 1 kết quả nhưng không có tin khớp trực tiếp; chỉ đề xuất một vai trò hardware lân cận yêu cầu 2 năm. Điều này không có nghĩa toàn ngành bán dẫn không tuyển.",
+    },
     scores: { "Thu nhập dài hạn": 65, "Ổn định nghề nghiệp": 68, "Phù hợp sở thích": 45, "Quốc tế · FDI": 70, "Work-life balance": 45 },
   },
 ];

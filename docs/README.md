@@ -34,6 +34,12 @@ The public lookup contains 31 source-specific benchmarks covering 30 exact repor
 
 The lookup does not average reports, convert currencies, fill blank ITviec cells, or relabel Manpower’s `<5 years` band as fresher. Adecco, Reeracoen, PERSOL, Navigos, Michael Page, and Talentnet–Mercer remain discoverable in the source library, but their numeric tables are not copied into the public lookup under the current evidence and redistribution policy.
 
+## Job-demand snapshots
+
+The 12-program decision matrix links each program to one representative career query on TopCV. Counts were refreshed on 2026-07-26 and retain the displayed query, location, source URL, and observation date. Repeated counts are intentional where several programs lead to the same career direction.
+
+These values are **raw result-page counts**, not deduplicated vacancy totals or employer headcount. They may contain adjacent titles, reposts, managers, experienced roles, or one advertisement recruiting multiple people. Broad searches such as `Supply Chain` and `Xuất nhập khẩu` are explicitly labeled and are not treated as exact-title evidence. The counts are not used to rank programs, estimate employment probability, or claim program-specific graduate outcomes.
+
 ## Excluded from publication
 
 - Confidential Talentnet–Mercer compensation material
