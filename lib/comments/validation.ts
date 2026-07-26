@@ -7,6 +7,7 @@ import {
 } from "@/lib/comments/types";
 
 const MAX_DISPLAY_NAME_LENGTH = 60;
+const MIN_BODY_LENGTH = 3;
 const MAX_BODY_LENGTH = 10_000;
 const MAX_REPORT_DETAIL_LENGTH = 500;
 const MIN_FORM_AGE_MS = 1_500;
@@ -60,12 +61,18 @@ export function validateCreateCommentInput(value: unknown): CreateCommentInput {
     throw new ValidationError("Chương trình không hợp lệ.", "programCode");
   }
 
-  const displayName = normalizeText(requiredString(input.displayName, "displayName", "Tên hiển thị"));
-  if (unicodeLength(displayName) > MAX_DISPLAY_NAME_LENGTH) {
+  const displayName =
+    input.displayName === undefined || input.displayName === null
+      ? null
+      : normalizeText(requiredString(input.displayName, "displayName", "Tên hiển thị"));
+  if (displayName && unicodeLength(displayName) > MAX_DISPLAY_NAME_LENGTH) {
     throw new ValidationError("Tên hiển thị không được quá 60 ký tự Unicode.", "displayName");
   }
 
   const bodyMarkdown = normalizeText(requiredString(input.bodyMarkdown, "bodyMarkdown", "Nội dung"));
+  if (unicodeLength(bodyMarkdown) < MIN_BODY_LENGTH) {
+    throw new ValidationError("Nội dung phải có ít nhất 3 ký tự Unicode.", "bodyMarkdown");
+  }
   if (unicodeLength(bodyMarkdown) > MAX_BODY_LENGTH) {
     throw new ValidationError("Nội dung không được vượt quá 10.000 ký tự Unicode.", "bodyMarkdown");
   }

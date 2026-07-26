@@ -25,6 +25,25 @@ describe("validateCreateCommentInput", () => {
     expect(validateCreateCommentInput({ ...valid, displayName: "   " }).displayName).toBeNull();
   });
 
+  it("stores an omitted name as null", () => {
+    expect(
+      validateCreateCommentInput({
+        programCode: valid.programCode,
+        bodyMarkdown: valid.bodyMarkdown,
+        honeypot: valid.honeypot,
+        formStartedAt: valid.formStartedAt,
+      }).displayName,
+    ).toBeNull();
+  });
+
+  it("stores a null name as null", () => {
+    expect(validateCreateCommentInput({ ...valid, displayName: null }).displayName).toBeNull();
+  });
+
+  it.each(["a", "ab"])("rejects content shorter than 3 Unicode code points: %s", (bodyMarkdown) => {
+    expect(() => validateCreateCommentInput({ ...valid, bodyMarkdown })).toThrowError(/3/i);
+  });
+
   it.each(["**  **", "___", "` `"])(
     "rejects content without meaningful text: %s",
     (bodyMarkdown) => {
