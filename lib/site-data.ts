@@ -196,6 +196,312 @@ export const careerTopThree = [
   },
 ] as const;
 
+export type ProgramProfile = {
+  code: string;
+  school: School;
+  name: string;
+  identity: string;
+  teaching: string;
+  admission: string;
+  study: string[];
+  careers: string[];
+  fit: string[];
+  tradeoffs: string[];
+  facts: { text: string; source: string; url: string }[];
+  unknowns: string[];
+};
+
+export const programProfiles: ProgramProfile[] = [
+  {
+    code: "IT-E7",
+    school: "HUST",
+    name: "Global ICT",
+    identity: "Chương trình CNTT quốc tế kết hợp nền khoa học máy tính với hai hướng AI–Big Data và AIoT, nổi bật bởi môi trường học hoàn toàn bằng tiếng Anh và lộ trình 3+2 với Đại học Aizu.",
+    teaching: "100% tiếng Anh · có lộ trình 3+2 Aizu",
+    admission: "Stretch · biên +0,01 so với mốc 2025",
+    study: [
+      "Lập trình, cấu trúc dữ liệu & giải thuật, hệ điều hành, mạng và thiết kế hệ thống.",
+      "Nhánh AI–Big Data: học máy, xử lý dữ liệu và hệ thống AI dựa trên dữ liệu.",
+      "Nhánh AIoT: phần mềm, cảm biến, thiết bị thông minh và hệ thống kết nối.",
+    ],
+    careers: ["Software engineer", "AI/ML engineer", "Data engineer", "AIoT / embedded", "R&D / học tiếp"],
+    fit: [
+      "Tận dụng trực tiếp năng lực tiếng Anh và tư duy logic.",
+      "Giữ nhiều quyền rẽ giữa software, AI, dữ liệu, AIoT và hệ thống.",
+      "Phù hợp môi trường thiết kế/R&D văn phòng và cửa quốc tế.",
+    ],
+    tradeoffs: [
+      "Vẫn nặng thuật toán, coding và tự học; tiếng Anh tốt không thay thế nền kỹ thuật.",
+      "Nhánh AI/data chỉ nên chọn sau một dự án thử đủ dài, không chọn theo độ nóng thị trường.",
+      "Lộ trình quốc tế không đồng nghĩa học bổng hoặc chuyển tiếp tự động.",
+    ],
+    facts: [
+      { text: "100% môn học bằng tiếng Anh và có lộ trình 3+2 với Đại học Aizu.", source: "SoICT · IT-E7", url: "https://soict.hust.edu.vn/en/global-ict-program-it-e7.html" },
+      { text: "XTTN 2026 dùng SAT cùng điểm thưởng ngoại ngữ; IELTS từ 7.0 đạt mức thưởng tối đa trong bảng SAT.", source: "HUST · QĐ 3030/2026", url: "https://www.hust.edu.vn/uploads/sys/tuyen-sinh/2026_03/qui-dinh-ve-xttn-nam-2026-ky.pdf" },
+      { text: "Samsung R&D Hà Nội công bố các hướng AI, IoT, Big Data, mobile/network và 5G.", source: "Samsung Việt Nam", url: "https://news.samsung.com/vn/samsung-bat-dau-xay-dung-trung-tam-nghien-cuu-va-phat-trien-moi-tai-viet-nam" },
+    ],
+    unknowns: ["Điểm chuẩn và chỉ tiêu 2027", "Chi phí, GPA và số suất 3+2", "Đầu ra việc làm riêng của IT-E7"],
+  },
+  {
+    code: "IT-E15",
+    school: "HUST",
+    name: "An toàn không gian số",
+    identity: "Chương trình an ninh mạng quốc tế thiên về bảo vệ hệ thống, mạng và ứng dụng, với nền khoa học máy tính bắt buộc và thời lượng thực hành phòng thí nghiệm đáng kể.",
+    teaching: "100% tiếng Anh · nghiên cứu từ năm 2, thực tập từ năm 3",
+    admission: "Stretch · biên −0,49 so với mốc 2025",
+    study: [
+      "Lập trình, kiến trúc máy tính, hệ điều hành, lập trình hệ thống và mạng.",
+      "Mật mã ứng dụng, an ninh mạng–hệ thống và phát triển ứng dụng web an toàn.",
+      "Phân tích mã độc, điều tra số, kiểm thử xâm nhập và ứng cứu sự cố.",
+    ],
+    careers: ["Security engineer", "Application security", "SOC / incident response", "Pentest", "Digital trust / IT audit"],
+    fit: [
+      "Khớp tư duy logic, tò mò đối kháng và khả năng đọc tài liệu tiếng Anh.",
+      "Có chiều sâu kỹ thuật nhưng vẫn mở cửa sang digital trust và Big4.",
+      "Lab, nghiên cứu sớm và doanh nghiệp tham gia xây chương trình là lợi thế rõ.",
+    ],
+    tradeoffs: [
+      "SOC và ứng cứu sự cố có thể trực ca hoặc on-call, xung đột ưu tiên WLB.",
+      "Cửa fresher hẹp hơn software phổ thông; cần lab, CTF, portfolio hoặc thực tập.",
+      "Chương trình còn mới nên dữ liệu cựu sinh viên đại diện chưa dày.",
+    ],
+    facts: [
+      { text: "Chương trình 100% tiếng Anh, được xây dựng với Viettel, Bkav và IBM.", source: "SoICT · IT-E15", url: "https://soict.hust.edu.vn/en/it-e15.html" },
+      { text: "Sinh viên có thể nghiên cứu từ năm hai, thực tập từ năm ba; thời lượng lab tương đương lý thuyết.", source: "SoICT · IT-E15", url: "https://soict.hust.edu.vn/en/it-e15.html" },
+      { text: "EY Digital Trust Hà Nội có cửa từ fresh graduate, nhưng đây không phải SOC hay pentest thuần.", source: "EY Careers", url: "https://careers.ey.com/ey/job/Ha-Noi-Graduate-to-Senior-Consultant-IT-Audit-%28Digital-Trust%29-in-Hanoi-Office/1369061533/" },
+    ],
+    unknowns: ["Điểm chuẩn và chỉ tiêu 2027", "Tỷ lệ đầu ra theo từng nhánh cyber", "Mức chấp nhận trực ca/on-call thực tế"],
+  },
+  {
+    code: "ET-E4",
+    school: "HUST",
+    name: "Kỹ thuật Điện tử–Viễn thông tiên tiến",
+    identity: "Chương trình điện tử–viễn thông bằng tiếng Anh, giữ lõi mạch–tín hiệu–truyền thông nhưng có lớp phần mềm và machine learning đủ để mở sang embedded, mạng, vi mạch và hệ thống số.",
+    teaching: "Tiếng Anh · 132 tín chỉ theo khung đã đối chiếu",
+    admission: "Likely · biên +8,95 so với mốc 2025",
+    study: [
+      "Mạch, điện tử tương tự–số, tín hiệu & hệ thống và trường điện từ.",
+      "Vi xử lý, hệ thống số, truyền thông số, mạng và hệ thống thông tin.",
+      "C/C++, cấu trúc dữ liệu, hệ điều hành, mạng máy tính và machine learning.",
+    ],
+    careers: ["Embedded / firmware", "Điện tử số", "Mạng / viễn thông", "IC design / DV", "IoT / software systems"],
+    fit: [
+      "Cân bằng tốt giữa tiếng Anh, kỹ thuật cứng và khoảng đệm tuyển sinh.",
+      "Giữ nhiều cửa FDI miền Bắc thay vì khóa quá sớm vào một nghề.",
+      "Là lựa chọn mạch tương đối linh hoạt nếu phép thử điện tử cho tín hiệu dương.",
+    ],
+    tradeoffs: [
+      "Không thể né mạch, tín hiệu và trường điện từ trong những năm đầu.",
+      "Một số lối ra nhà máy có ca, phòng sạch hoặc production support.",
+      "Muốn cạnh tranh software hoặc IC design phải tự xây portfolio chuyên sâu.",
+    ],
+    facts: [
+      { text: "Khung chương trình gồm cả mạch–trường điện từ–tín hiệu và C/C++, hệ điều hành, mạng, machine learning.", source: "SEEE · ET-E4", url: "https://seee.hust.edu.vn/en/dao-tao/et-e4/" },
+      { text: "Amkor Bắc Ninh công bố nhiều cửa điện tử–bán dẫn như FA, reliability, calibration, quality và MES.", source: "Amkor Việt Nam", url: "https://amkor.com/careers/vietnam/" },
+      { text: "Chuyển chương trình tại HUST vẫn phải đáp ứng điều kiện trúng tuyển của chương trình đích.", source: "HUST · QĐ 5445/2025", url: "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf" },
+    ],
+    unknowns: ["Điểm chuẩn, chỉ tiêu và học phí 2027", "Lộ trình chuyển tiếp riêng", "Tỷ lệ việc làm theo từng nhánh"],
+  },
+  {
+    code: "EP03",
+    school: "NEU",
+    name: "Phân tích dữ liệu kinh tế · EDA",
+    identity: "Chương trình định lượng bằng tiếng Anh đặt toán, thống kê, lập trình và học máy trong bối cảnh kinh tế–kinh doanh, thay vì đi sâu vào hệ thống máy tính như HUST.",
+    teaching: "Tiếng Anh · bối cảnh kinh tế–kinh doanh",
+    admission: "Likely theo proxy 2025 · biên khoảng +1,35",
+    study: [
+      "Toán, xác suất–thống kê, kinh tế lượng và phân tích chuỗi thời gian.",
+      "R, Python, SQL, xử lý dữ liệu, cấu trúc dữ liệu và học máy.",
+      "Phân tích dữ liệu kinh tế, tài chính và kinh doanh để hỗ trợ quyết định.",
+    ],
+    careers: ["Data / BI analyst", "Economic analyst", "Risk / pricing", "Forecasting", "Data science nếu bổ sung engineering"],
+    fit: [
+      "Tận dụng tiếng Anh và tư duy định lượng trong môi trường văn phòng.",
+      "Là đối trọng ngoài HUST mạnh nhất trong ma trận hiện tại.",
+      "Phù hợp nếu thích tìm ý nghĩa kinh tế trong dữ liệu hơn xây hệ thống.",
+    ],
+    tradeoffs: [
+      "Tín hiệu hứng thú dữ liệu hiện chưa mạnh; không chọn chỉ vì thị trường đang nói nhiều.",
+      "Ít chiều sâu hệ thống hơn IT-E7 và MI1; muốn ML/data engineering phải tự bổ sung.",
+      "Các tác vụ dashboard, SQL cơ bản và báo cáo dễ bị AI nén.",
+    ],
+    facts: [
+      { text: "Khoa Toán Kinh tế xác nhận mã EP03, chương trình học bằng tiếng Anh và tên hiện hành EDA.", source: "NEU · Khoa Toán Kinh tế", url: "https://mfe.neu.edu.vn/dseb-tong-quan-ve-chuong-trinh" },
+      { text: "Khung hợp nhất cho thấy lõi định lượng gồm học máy, R/Python/SQL và chuỗi thời gian.", source: "NEU · thông tin chương trình", url: "https://mfe.neu.edu.vn/dseb-tong-quan-ve-chuong-trinh" },
+      { text: "Điểm chuẩn EP03 năm 2025 được đối chiếu là 26,78; NEU không công bố mốc riêng cho tuyến SAT.", source: "VnExpress · điểm chuẩn NEU", url: "https://vnexpress.net/diem-chuan-dai-hoc-kinh-te-quoc-dan-nam-2025-2024-2023-5090961.html" },
+    ],
+    unknowns: ["Đề án và công thức tuyển sinh 2027", "Điểm chuẩn riêng tuyến SAT", "Đầu ra việc làm đại diện theo chương trình"],
+  },
+  {
+    code: "ET1",
+    school: "HUST",
+    name: "Kỹ thuật Điện tử–Viễn thông",
+    identity: "Chương trình chuẩn bằng tiếng Việt cung cấp nền mạch–tín hiệu–hệ thống rồi cho phép rẽ vào năm mô-đun, từ máy tính nhúng và vi mạch đến mạng, vô tuyến và đa phương tiện.",
+    teaching: "Tiếng Việt · 132 tín chỉ · 5 mô-đun",
+    admission: "Likely · biên +5,74 so với mốc 2025",
+    study: [
+      "Toán–khoa học cơ bản, lý thuyết mạch, tín hiệu, trường điện từ và vi xử lý.",
+      "Năm mô-đun: máy tính nhúng, vô tuyến, mạng, đa phương tiện và thiết kế vi mạch.",
+      "Nền chung đủ rộng để chưa phải khóa nghề ngay từ năm nhất.",
+    ],
+    careers: ["Embedded / firmware", "Phần cứng / IoT", "Mạng / vô tuyến", "IC design / DV", "Multimedia / machine vision"],
+    fit: [
+      "Neo kỹ thuật an toàn với khả năng rẽ hướng tốt trong HUST.",
+      "Có nhiều cửa FDI miền Bắc: embedded, FA, test, quality, MES và reliability.",
+      "Mô-đun đa phương tiện có thể nối kỹ thuật với xử lý ảnh và thế mạnh thị giác.",
+    ],
+    tradeoffs: [
+      "Không tận dụng tiếng Anh trong lớp học mạnh như IT-E7, IT-E15 hoặc ET-E4.",
+      "Hai năm đầu vẫn nặng mạch, tín hiệu và trường điện từ.",
+      "Độ rộng chương trình đòi hỏi tự xây chiều sâu và lọc các JD ca/phòng sạch.",
+    ],
+    facts: [
+      { text: "ET1 có 132 tín chỉ và năm mô-đun, gồm máy tính nhúng, đa phương tiện và thiết kế vi mạch.", source: "SEEE · ET1", url: "https://seee.hust.edu.vn/vi/dao-tao/et1" },
+      { text: "Khung chính thức có Lý thuyết mạch, Trường điện từ và Tín hiệu & hệ thống.", source: "SEEE · ET1", url: "https://seee.hust.edu.vn/vi/dao-tao/et1" },
+      { text: "Amkor và Samsung R&D tạo các cửa khác nhau; Samsung SRV là software/R&D, không phải chip design.", source: "Bản đồ việc làm FDI", url: "https://amkor.com/careers/vietnam/" },
+    ],
+    unknowns: ["Điểm chuẩn, chỉ tiêu và học phí 2027", "Phân bổ sinh viên theo mô-đun", "Đường chuyển tiếp quốc tế riêng"],
+  },
+  {
+    code: "MI1",
+    school: "HUST",
+    name: "Toán–Tin",
+    identity: "Chương trình chuẩn kết hợp toán ứng dụng và khoa học máy tính để tạo nền linh hoạt cho dữ liệu, định lượng, phần mềm, tính toán khoa học và nghiên cứu sau đại học.",
+    teaching: "Tiếng Việt · 132 tín chỉ · 4 hướng mô-đun",
+    admission: "Likely · biên +7,41 so với mốc 2025",
+    study: [
+      "Giải tích, đại số, xác suất–thống kê, toán rời rạc, tối ưu và phương pháp số.",
+      "Lập trình, cấu trúc dữ liệu, cơ sở dữ liệu, hệ điều hành, mạng và kiến trúc máy tính.",
+      "Bốn hướng: phần mềm, dữ liệu thông minh, tính toán khoa học và toán ứng dụng.",
+    ],
+    careers: ["Data science", "Quant / risk", "Software engineer", "Scientific computing", "AI/ML / nghiên cứu"],
+    fit: [
+      "Phù hợp tư duy logic và né rủi ro mạch–vật lý nếu phép thử điện tử thất bại.",
+      "Giữ nhiều cửa sang software, data, quant và học tiếp.",
+      "Là quyền chọn phòng thủ mạnh khi WLB và độ linh hoạt được ưu tiên.",
+    ],
+    tradeoffs: [
+      "Toán trừu tượng nặng; giỏi toán phổ thông không bảo đảm thích chương trình.",
+      "Không tận dụng tiếng Anh như ngôn ngữ lớp học hằng ngày.",
+      "Muốn software/data engineering phải tự bổ sung cloud, testing và triển khai.",
+    ],
+    facts: [
+      { text: "MI1 có 132 tín chỉ và kết hợp nền toán với cấu trúc dữ liệu, hệ điều hành, mạng và kiến trúc máy tính.", source: "FaMI · khung MI1", url: "https://fami.hust.edu.vn/co-van-hoc-tap/danh-muc-hoc-phan/ctdt-cu-nhan-toan-tin-cho-cac-khoa-tu-k70/" },
+      { text: "Bốn hướng gồm Tính toán & phần mềm, Dữ liệu thông minh, Tính toán khoa học và Toán ứng dụng.", source: "FaMI · khung MI1", url: "https://fami.hust.edu.vn/co-van-hoc-tap/danh-muc-hoc-phan/ctdt-cu-nhan-toan-tin-cho-cac-khoa-tu-k70/" },
+      { text: "Các cửa nghề FDI được ánh xạ từ JD hiện hành, không phải cam kết tuyển theo ngành học.", source: "Samsung R&D Việt Nam", url: "https://news.samsung.com/vn/samsung-bat-dau-xay-dung-trung-tam-nghien-cuu-va-phat-trien-moi-tai-viet-nam" },
+    ],
+    unknowns: ["Điểm chuẩn, chỉ tiêu và học phí 2027", "Tỷ lệ chọn từng mô-đun", "Đầu ra đại diện theo data, quant và software"],
+  },
+];
+
+export type SalaryCareerGroup = {
+  id: string;
+  label: string;
+  thesis: string;
+  benchmarks: {
+    role: string;
+    confidence: string;
+    source: string;
+    sourceUrl: string;
+    locator: string;
+    scope: string;
+    bands: { experience: string; value: string }[];
+    note: string;
+  }[];
+};
+
+export const salaryCareerGroups: SalaryCareerGroup[] = [
+  {
+    id: "embedded",
+    label: "Nhúng / firmware",
+    thesis: "Nguồn trực tiếp nhất là bảng median Embedded Engineer của ITviec. Đây là ảnh chụp thị trường, không phải lời hứa lương cho sinh viên của một chương trình cụ thể.",
+    benchmarks: [
+      {
+        role: "Embedded Engineer",
+        confidence: "DIRECT · MEDIAN",
+        source: "ITviec Vietnam IT Salary & Recruitment Market 2025–2026",
+        sourceUrl: "https://itviec.com/report/vietnam-it-salary-and-recruitment-market",
+        locator: "Software Development → Embedded Engineer",
+        scope: "Việt Nam · triệu VND/tháng · nguồn không nêu rõ gross/net hoặc bonus",
+        bands: [
+          { experience: "< 1 năm", value: "21,4" },
+          { experience: "1–2 năm", value: "23,9" },
+          { experience: "3–4 năm", value: "28,4" },
+          { experience: "5–8 năm", value: "39,4" },
+          { experience: "> 8 năm", value: "60,65" },
+        ],
+        note: "Median theo nhóm kinh nghiệm; không dùng để dự báo thu nhập cá nhân hoặc cộng thêm phụ cấp.",
+      },
+    ],
+  },
+  {
+    id: "software-ai",
+    label: "Software / AI",
+    thesis: "Manpower công bố dải lương cơ bản gross theo hai nhóm kinh nghiệm. Nhóm “dưới 5 năm” rất rộng và tuyệt đối không được gọi là fresher.",
+    benchmarks: [
+      {
+        role: "AI/ML Engineer",
+        confidence: "DIRECT",
+        source: "Manpower Vietnam Salary Guide 2026",
+        sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
+        locator: "Trang 22",
+        scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
+        bands: [
+          { experience: "Dưới 5 năm", value: "1.700–2.700 USD" },
+          { experience: "Từ 5 năm", value: "2.700–4.600 USD" },
+        ],
+        note: "Dải theo chức danh và thâm niên của nguồn; không phản ánh xác suất tìm được việc AI entry-level.",
+      },
+      {
+        role: "Full-stack Developer",
+        confidence: "ADJACENT · SOFTWARE",
+        source: "Manpower Vietnam Salary Guide 2026",
+        sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
+        locator: "Trang 22",
+        scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
+        bands: [
+          { experience: "Dưới 5 năm", value: "1.700–2.700 USD" },
+          { experience: "Từ 5 năm", value: "2.700–4.600 USD" },
+        ],
+        note: "Trực tiếp cho full-stack, chỉ là benchmark lân cận khi nói về Software Engineer nói chung.",
+      },
+    ],
+  },
+  {
+    id: "cyber",
+    label: "An ninh mạng",
+    thesis: "Các chức danh cyber khác nhau rất mạnh về thâm niên và điều kiện làm việc. Security Architect không phải vị trí đầu vào; DevSecOps là nhãn gộp lân cận.",
+    benchmarks: [
+      {
+        role: "Security Architect",
+        confidence: "DIRECT · SECTOR-SPECIFIC",
+        source: "Manpower Vietnam Salary Guide 2026",
+        sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
+        locator: "Trang 10 · Banking & Financial Services",
+        scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
+        bands: [
+          { experience: "Dưới 5 năm", value: "1.900–3.100 USD" },
+          { experience: "Từ 5 năm", value: "3.100–4.600 USD" },
+        ],
+        note: "Vai trò kiến trúc và phạm vi ngân hàng–tài chính; không đại diện cho SOC analyst mới vào nghề.",
+      },
+      {
+        role: "DevOps / DevSecOps Engineer",
+        confidence: "ADJACENT",
+        source: "Manpower Vietnam Salary Guide 2026",
+        sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
+        locator: "Trang 23 · Digital & Technology",
+        scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
+        bands: [
+          { experience: "Dưới 5 năm", value: "1.500–2.700 USD" },
+          { experience: "Từ 5 năm", value: "2.700–4.200 USD" },
+        ],
+        note: "Nhãn gộp DevOps/DevSecOps, không phải dải riêng cho toàn bộ thị trường an ninh mạng.",
+      },
+    ],
+  },
+];
+
 export const admissionZones = [
   {
     id: "stretch",
@@ -288,6 +594,173 @@ export const semesters = [
     meta: ["Offer hoặc hồ sơ", "Thesis/RA gate", "Không học để né thị trường"],
   },
 ] as const;
+
+export type PublicDocument = {
+  id: string;
+  category: "Tuyển sinh" | "Lương & thị trường";
+  title: string;
+  publisher: string;
+  year: number;
+  access: "hosted" | "source";
+  href: string;
+  canonicalUrl?: string;
+  detail: string;
+};
+
+export const publicDocuments: PublicDocument[] = [
+  {
+    id: "hust-xttn-2026",
+    category: "Tuyển sinh",
+    title: "QĐ 3030 — Xét tuyển tài năng 2026",
+    publisher: "Đại học Bách khoa Hà Nội",
+    year: 2026,
+    access: "hosted",
+    href: "/documents/HUST-QD-3030-XTTN-2026-official.pdf",
+    canonicalUrl: "https://www.hust.edu.vn/uploads/sys/tuyen-sinh/2026_03/qui-dinh-ve-xttn-nam-2026-ky.pdf",
+    detail: "Bản lưu nguyên vẹn của quyết định chính thức; dùng cho công thức XTTN và điểm thưởng ngoại ngữ.",
+  },
+  {
+    id: "hust-xttn-2025",
+    category: "Tuyển sinh",
+    title: "QĐ 3560 — Xét tuyển tài năng 2025",
+    publisher: "Đại học Bách khoa Hà Nội",
+    year: 2025,
+    access: "hosted",
+    href: "/documents/HUST-QD-3560-XTTN-2025-official.pdf",
+    canonicalUrl: "https://hust.edu.vn/uploads/sys/tuyen-sinh/2025_04/qd-dhbk_xttn_2025.pdf",
+    detail: "Quyết định chính thức dùng để hiểu khác biệt công thức giữa mốc 2025 và hồ sơ 2026.",
+  },
+  {
+    id: "hust-conversion-2025",
+    category: "Tuyển sinh",
+    title: "Phương án quy đổi điểm HUST 2025",
+    publisher: "Đại học Bách khoa Hà Nội",
+    year: 2025,
+    access: "source",
+    href: "https://ts.hust.edu.vn/index.php/b/thong-tin-chung",
+    detail: "Mở trang nguồn chính thức; bản PDF local chưa có provenance đủ mạnh để tái phân phối.",
+  },
+  {
+    id: "hust-cutoff-2025",
+    category: "Tuyển sinh",
+    title: "HUST công bố điểm chuẩn 2025",
+    publisher: "Đại học Bách khoa Hà Nội",
+    year: 2025,
+    access: "source",
+    href: "https://hust.edu.vn/vi/news/hoat-dong-chung/dai-hoc-bach-khoa-ha-noi-cong-bo-diem-chuan-xet-tuyen-dai-hoc-nam-2025-655575.html",
+    detail: "Thông báo điểm chuẩn chính thức; liên kết nguồn thay vì phát hành lại bản in trình duyệt.",
+  },
+  {
+    id: "hust-admissions-2024",
+    category: "Tuyển sinh",
+    title: "Thông tin tuyển sinh HUST 2024",
+    publisher: "Đại học Bách khoa Hà Nội",
+    year: 2024,
+    access: "source",
+    href: "https://ts.hust.edu.vn/vi/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2024",
+    detail: "Trang tuyển sinh chính thức dùng làm tài liệu lịch sử và đối chiếu mã chương trình.",
+  },
+  {
+    id: "hust-cutoff-government-2024",
+    category: "Tuyển sinh",
+    title: "Điểm chuẩn HUST 2024",
+    publisher: "Cổng Thông tin Chính phủ",
+    year: 2024,
+    access: "source",
+    href: "https://xaydungchinhsach.chinhphu.vn/diem-chuan-dai-hoc-bach-khoa-ha-noi-11924081717400873.htm",
+    detail: "Bài gốc của cơ quan nhà nước; không phát hành lại bản PDF được tạo từ trình duyệt.",
+  },
+  {
+    id: "itviec-2025-2026",
+    category: "Lương & thị trường",
+    title: "Vietnam IT Salary & Recruitment Market",
+    publisher: "ITviec",
+    year: 2026,
+    access: "source",
+    href: "https://itviec.com/report/vietnam-it-salary-and-recruitment-market",
+    detail: "Nguồn median Embedded Engineer theo kinh nghiệm; không sao chép biểu đồ hay báo cáo đầy đủ.",
+  },
+  {
+    id: "manpower-2026",
+    category: "Lương & thị trường",
+    title: "Vietnam Salary Guide 2026",
+    publisher: "Manpower Vietnam",
+    year: 2026,
+    access: "source",
+    href: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
+    detail: "Nguồn công khai cho các band AI/ML, full-stack, security architect và DevSecOps được trích có dẫn nguồn.",
+  },
+  {
+    id: "adecco-2026",
+    category: "Lương & thị trường",
+    title: "Vietnam Salary Guide 2026",
+    publisher: "Adecco Vietnam",
+    year: 2026,
+    access: "source",
+    href: "https://www.adecco.com/en-vn/salary-guide",
+    detail: "Chỉ liên kết: báo cáo cấm tái bản toàn bộ hoặc một phần khi chưa có phép.",
+  },
+  {
+    id: "reeracoen-2025",
+    category: "Lương & thị trường",
+    title: "Vietnam Salary Guide 2025",
+    publisher: "Reeracoen Vietnam",
+    year: 2025,
+    access: "source",
+    href: "https://www.reeracoen.com.vn/vi/articles/vietnam-salary-guide-2025-what-employers-and-jobseekers-need-to-know",
+    detail: "Chỉ liên kết tới trang nhà xuất bản do báo cáo hạn chế sao chép và tái bản.",
+  },
+  {
+    id: "michael-page-2026",
+    category: "Lương & thị trường",
+    title: "Talent Trends Vietnam 2026",
+    publisher: "Michael Page",
+    year: 2026,
+    access: "source",
+    href: "https://www.michaelpage.com.vn/recruitment-expertise/talent-trends",
+    detail: "Báo cáo xu hướng nhân tài; không có giấy phép tái phân phối nên chỉ mở nguồn gốc.",
+  },
+  {
+    id: "navigos-2026",
+    category: "Lương & thị trường",
+    title: "Navigos Group Talent Guide 2026",
+    publisher: "Navigos Group",
+    year: 2026,
+    access: "source",
+    href: "https://www.linkedin.com/posts/navigos-search_navigosgroup-navigossearch-recruitment-activity-7421381613973975040-9Ly9",
+    detail: "Chỉ liên kết: báo cáo yêu cầu xin phép khi sao chép hoặc tái xuất bản.",
+  },
+  {
+    id: "persol-2024",
+    category: "Lương & thị trường",
+    title: "Vietnam Salary Guide 2024",
+    publisher: "PERSOLKELLY Vietnam",
+    year: 2024,
+    access: "source",
+    href: "https://www.persolvietnam.com/salary-guides",
+    detail: "Mở kho báo cáo chính thức; bản local ghi All Rights Reserved.",
+  },
+  {
+    id: "persol-2025",
+    category: "Lương & thị trường",
+    title: "Vietnam Salary Guide 2025",
+    publisher: "PERSOL Vietnam",
+    year: 2025,
+    access: "source",
+    href: "https://www.persolvietnam.com/salary-guides",
+    detail: "Mở kho báo cáo chính thức; bản local ghi All Rights Reserved.",
+  },
+  {
+    id: "persol-2026",
+    category: "Lương & thị trường",
+    title: "Vietnam Salary Guide 2026",
+    publisher: "PERSOL Vietnam",
+    year: 2026,
+    access: "source",
+    href: "https://www.persolvietnam.com/salary-guides",
+    detail: "Chỉ liên kết vì báo cáo cấm tái phân phối khi chưa có chấp thuận bằng văn bản.",
+  },
+];
 
 export const publicSources = [
   {

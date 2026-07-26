@@ -21,4 +21,4 @@ npm run build
 
 ## Deploy
 
-The project is ready for Vercel's Next.js preset. Keep research source files private; this repository contains only publication-safe synthesized content and source links.
+The project is deployed with Vercel's Next.js preset. This public repository contains publication-safe synthesized content, two intact official HUST decisions, and publisher links for documents whose redistribution terms do not allow mirroring. Confidential, quarantined, and restricted derivative files remain excluded; see [`docs/README.md`](docs/README.md).

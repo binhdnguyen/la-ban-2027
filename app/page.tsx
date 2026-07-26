@@ -2,12 +2,15 @@ import type { CSSProperties } from "react";
 import {
   AlertTriangle,
   ArrowDown,
+  BadgeDollarSign,
   BookOpen,
   CheckCircle2,
   ChevronRight,
   ExternalLink,
   FileCheck2,
   FlaskConical,
+  GraduationCap,
+  Library,
   LockKeyhole,
   Route,
   ShieldCheck,
@@ -15,8 +18,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { DecisionStudio } from "@/components/decision-studio";
+import { DocumentLibrary } from "@/components/document-library";
 import { HeroIllustration } from "@/components/hero-illustration";
+import { ProgramAtlas } from "@/components/program-atlas";
 import { RoadmapStory } from "@/components/roadmap-story";
+import { SalaryStory } from "@/components/salary-story";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -125,8 +131,8 @@ export default function HomePage() {
         <section className="section-shell" id="decision">
           <SectionHeading
             chapter="Chương 02 · La bàn quyết định"
-            title="Mười hai lựa chọn. Hai lớp câu hỏi."
-            kicker="Ma trận 5 tiêu chí đo độ phù hợp theo rubric. Vùng tuyển sinh được trình bày riêng; không cộng xác suất đỗ vào điểm fit và không biến một tham chiếu lịch sử thành dự báo."
+            title="12 phương án đã sàng lọc. 6 ứng viên cần đọc sâu."
+            kicker="Tất cả 12 chương trình đều chọn được trong la bàn và ma trận. Sáu chương trình dẫn đầu được tách sang chương kế tiếp để đọc sâu; sáu phương án còn lại giữ vai trò đối chứng, không phải khuyến nghị ngang nhau."
             aside={<span className="evidence-tag evidence-tag--analysis"><Target aria-hidden="true" /> RUBRIC 5 × 20%</span>}
           />
           <DecisionStudio />
@@ -149,9 +155,29 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="section-shell program-section" id="programs">
+          <SectionHeading
+            chapter="Chương 03 · Top 6 chương trình"
+            title="Đọc ngành như một quyết định bốn năm, không phải một mã tuyển sinh."
+            kicker="Sáu dossier dưới đây giải thích học gì, mở ra nghề nào, hợp với hồ sơ ở đâu, đánh đổi điều gì và dữ kiện nào vẫn chưa xác minh. Đây là phần đọc sâu; thứ tự không thay thế quyết định cuối cùng."
+            aside={<span className="evidence-tag evidence-tag--analysis"><GraduationCap aria-hidden="true" /> 6 DOSSIER</span>}
+          />
+          <ProgramAtlas />
+        </section>
+
+        <section className="section-shell salary-section" id="salary">
+          <SectionHeading
+            chapter="Chương 04 · Thu nhập"
+            title="Nhìn dải lương. Không bán giấc mơ."
+            kicker="Mỗi con số giữ nguyên đơn vị, định nghĩa kinh nghiệm, phạm vi và nguồn. Không bình quân các báo cáo, không gọi dải dưới 5 năm là fresher và không biến salary guide thành xác suất có việc."
+            aside={<span className="evidence-tag evidence-tag--data"><BadgeDollarSign aria-hidden="true" /> NGUỒN 2025–2026</span>}
+          />
+          <SalaryStory />
+        </section>
+
         <section className="section-shell admission-section" id="admission">
           <SectionHeading
-            chapter="Chương 03 · Tuyển sinh"
+            chapter="Chương 05 · Tuyển sinh"
             title="Fit cao nhất lại nằm ở vùng khó nhất."
             kicker="Ba mã HUST có fit cao đều là Stretch. Vì vậy danh sách thực dụng phải có nguyện vọng với và các neo mà học sinh thật sự chấp nhận học."
             aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> MỐC 2025–2026</span>}
@@ -198,7 +224,7 @@ export default function HomePage() {
 
         <section className="section-shell section-shell--ink" id="roadmap">
           <SectionHeading
-            chapter="Chương 04 · Roadmap"
+            chapter="Chương 06 · Roadmap"
             title="Tám học kỳ để biến phỏng đoán thành bằng chứng."
             kicker="Năm nhất kiểm chứng mạch. Năm hai tạo artifact. Năm ba lọc môi trường làm việc. Năm bốn chọn offer hoặc học tiếp dựa trên vị trí đích."
             aside={<span className="evidence-tag"><Route aria-hidden="true" /> 2027 → 2031</span>}
@@ -208,13 +234,15 @@ export default function HomePage() {
 
         <section className="section-shell" id="evidence">
           <SectionHeading
-            chapter="Chương 05 · Bằng chứng"
-            title="Đẹp để đọc. Đủ thận trọng để tin."
-            kicker="Mỗi kết luận quan trọng phải quay lại được nguồn công khai. Khoảng trống được ghi là KXĐ; không dùng đồng thuận giữa các mô hình thay cho xác minh."
-            aside={<span className="evidence-tag evidence-tag--data"><FileCheck2 aria-hidden="true" /> NGUỒN CÔNG KHAI</span>}
+            chapter="Chương 07 · Tài liệu & bằng chứng"
+            title="Công khai nguồn. Tôn trọng quyền phân phối."
+            kicker="Hai quyết định HUST được phát hành nguyên vẹn. Các báo cáo và bài viết còn lại mở qua nguồn chính thức khi điều khoản không cho phép tái phân phối; tài liệu mật hoặc sai provenance bị loại khỏi bản công khai."
+            aside={<span className="evidence-tag evidence-tag--data"><Library aria-hidden="true" /> THƯ VIỆN CÔNG KHAI</span>}
           />
 
-          <div className="evidence-grid">
+          <DocumentLibrary />
+
+          <div className="evidence-grid evidence-grid--followup">
             <ul className="source-list">
               {publicSources.map((source) => (
                 <li key={source.url}>

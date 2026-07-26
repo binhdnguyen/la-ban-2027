@@ -6,10 +6,12 @@ import { BrandMark } from "./brand-mark";
 
 const chapters = [
   ["profile", "Hồ sơ"],
-  ["decision", "Lựa chọn"],
+  ["decision", "12 lựa chọn"],
+  ["programs", "Top 6"],
+  ["salary", "Thu nhập"],
   ["admission", "Tuyển sinh"],
   ["roadmap", "Lộ trình"],
-  ["evidence", "Bằng chứng"],
+  ["evidence", "Tài liệu"],
 ] as const;
 
 export function SiteHeader() {

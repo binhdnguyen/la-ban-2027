@@ -90,7 +90,7 @@ export function DecisionStudio() {
   return (
     <div className="decision-studio">
       <div className="program-tabs" role="tablist" aria-label="Chọn chương trình để xem hồ sơ">
-        {decisionPrograms.slice(0, 6).map((program) => (
+        {decisionPrograms.map((program) => (
           <button
             key={program.code}
             className={`program-tab ${schoolClass[program.school]}`}
