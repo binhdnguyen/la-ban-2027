@@ -19,7 +19,12 @@ type PublicCommentRow = {
   created_at: Date | string;
 };
 
-type AdminCommentRow = PublicCommentRow & {
+type CursorCommentRow = {
+  id: string;
+  cursor_created_at: string;
+};
+
+type AdminCommentRow = PublicCommentRow & CursorCommentRow & {
   status: CommentStatus;
   hidden_at: Date | string | null;
   hidden_reason: string | null;
@@ -74,12 +79,10 @@ export function mapPublicCommentRow(row: PublicCommentRow): PublicComment {
   };
 }
 
-export function mapCommentCursorRow(
-  row: Pick<PublicCommentRow, "id" | "created_at">,
-): CommentCursor {
+export function mapCommentCursorRow(row: CursorCommentRow): CommentCursor {
   return {
     id: row.id,
-    createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
+    createdAt: row.cursor_created_at,
   };
 }
 
@@ -99,7 +102,13 @@ export const commentsRepository = {
     const sql = getCommentsSql();
     const rows = cursor
       ? await sql`
-          SELECT id, program_code, display_name, body_markdown, created_at
+          SELECT
+            id,
+            program_code,
+            display_name,
+            body_markdown,
+            created_at,
+            created_at::text AS cursor_created_at
           FROM program_comments
           WHERE program_code = ${programCode}
             AND status = 'visible'
@@ -108,14 +117,20 @@ export const commentsRepository = {
           LIMIT ${limit + 1};
         `
       : await sql`
-          SELECT id, program_code, display_name, body_markdown, created_at
+          SELECT
+            id,
+            program_code,
+            display_name,
+            body_markdown,
+            created_at,
+            created_at::text AS cursor_created_at
           FROM program_comments
           WHERE program_code = ${programCode}
             AND status = 'visible'
           ORDER BY created_at DESC, id DESC
           LIMIT ${limit + 1};
         `;
-    const visibleRows = rows.slice(0, limit) as PublicCommentRow[];
+    const visibleRows = rows.slice(0, limit) as Array<PublicCommentRow & CursorCommentRow>;
     const comments = visibleRows.map(mapPublicCommentRow);
     const lastRow = visibleRows[visibleRows.length - 1];
 
@@ -219,6 +234,7 @@ export const commentsRepository = {
             c.body_markdown,
             c.status,
             c.created_at,
+            c.created_at::text AS cursor_created_at,
             c.hidden_at,
             c.hidden_reason,
             COUNT(r.id)::integer AS report_count,
@@ -249,6 +265,7 @@ export const commentsRepository = {
             c.body_markdown,
             c.status,
             c.created_at,
+            c.created_at::text AS cursor_created_at,
             c.hidden_at,
             c.hidden_reason,
             COUNT(r.id)::integer AS report_count,
