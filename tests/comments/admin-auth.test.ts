@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   AdminAuthorizationError,
   createAdminSessionToken,
+  readAdminSessionCookie,
   requireAdminSession,
   verifyAdminPassword,
   verifyAdminSessionToken,
@@ -67,6 +68,16 @@ describe("admin authentication", () => {
 
     expect(verifyAdminSessionToken(`${payload}!.${signature}`, sessionSecret, issuedAt)).toBe(false);
     expect(verifyAdminSessionToken(`${payload}.${signature}!`, sessionSecret, issuedAt)).toBe(false);
+  });
+
+  it("parses exactly one non-empty session cookie for pages and API routes", () => {
+    const token = createAdminSessionToken(sessionSecret, issuedAt);
+
+    expect(readAdminSessionCookie(null)).toBeNull();
+    expect(readAdminSessionCookie("comments_admin_session")).toBeNull();
+    expect(readAdminSessionCookie("comments_admin_session=")).toBeNull();
+    expect(readAdminSessionCookie(`comments_admin_session=${token}; comments_admin_session=${token}`)).toBeNull();
+    expect(readAdminSessionCookie(`other=value; comments_admin_session=${token}; next=value`)).toBe(token);
   });
 
   it("requires one unambiguous exact-name session cookie", () => {

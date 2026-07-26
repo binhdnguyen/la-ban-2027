@@ -62,8 +62,7 @@ function readSessionPayload(payload: string): AdminSessionPayload | null {
   }
 }
 
-function getCookieValue(request: Request, name: string): string | null {
-  const cookieHeader = request.headers.get("cookie");
+function getCookieValue(cookieHeader: string | null, name: string): string | null {
   if (!cookieHeader) {
     return null;
   }
@@ -89,6 +88,10 @@ function getCookieValue(request: Request, name: string): string | null {
   }
 
   return value;
+}
+
+export function readAdminSessionCookie(cookieHeader: string | null): string | null {
+  return getCookieValue(cookieHeader, ADMIN_SESSION_COOKIE_NAME);
 }
 
 export function verifyAdminPassword(candidate: string, configuredPassword: string): boolean {
@@ -120,7 +123,7 @@ export function verifyAdminSessionToken(token: string, secret: string, now = new
 }
 
 export function requireAdminSession(request: Request, secret = getCommentsEnv().adminSessionSecret): void {
-  const token = getCookieValue(request, ADMIN_SESSION_COOKIE_NAME);
+  const token = readAdminSessionCookie(request.headers.get("cookie"));
   if (!token || !verifyAdminSessionToken(token, secret)) {
     throw new AdminAuthorizationError();
   }

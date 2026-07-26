@@ -129,6 +129,25 @@ describe("AdminLogin", () => {
     expect(document.body.textContent).not.toContain("server detail must not render");
     expect(routerMocks.refresh).not.toHaveBeenCalled();
   });
+
+  it("keeps the password while login is pending, then clears it and refreshes once on success", async () => {
+    const pendingLogin = deferred<void>();
+    clientMocks.loginAdmin.mockReturnValueOnce(pendingLogin.promise);
+    await render(<AdminLogin />);
+
+    const password = setInput("#admin-password", "mat-khau-tam-thoi") as HTMLInputElement;
+    await submit(".admin-login form");
+    expect(password.value).toBe("mat-khau-tam-thoi");
+    expect(routerMocks.refresh).not.toHaveBeenCalled();
+
+    await act(async () => {
+      pendingLogin.resolve();
+      await pendingLogin.promise;
+    });
+
+    expect(password.value).toBe("");
+    expect(routerMocks.refresh).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("ModerationClient", () => {
@@ -145,18 +164,20 @@ describe("ModerationClient", () => {
     await render(<ModerationClient programCodes={["IT-E7"]} />);
     await flushReact();
     setInput(".moderation-toolbar select", "hidden");
-    await flushReact();
 
     expect(signals[0]?.aborted).toBe(true);
     expect(clientMocks.fetchAdminComments).toHaveBeenLastCalledWith("hidden", null, null, expect.any(AbortSignal));
 
-    await act(async () => {
-      newRequest.resolve(page([comment("hidden", "00000000-0000-4000-8000-000000000002")]));
-      await newRequest.promise;
-    });
+    // Resolve the old request immediately after the filter event, before yielding to React.
     await act(async () => {
       oldRequest.resolve(page([comment("visible", "00000000-0000-4000-8000-000000000003")]));
       await oldRequest.promise;
+    });
+    expect(document.body.textContent).not.toContain("00000000-0000-4000-8000-000000000003");
+
+    await act(async () => {
+      newRequest.resolve(page([comment("hidden", "00000000-0000-4000-8000-000000000002")]));
+      await newRequest.promise;
     });
 
     expect(document.body.textContent).toContain("00000000-0000-4000-8000-000000000002");
@@ -165,7 +186,9 @@ describe("ModerationClient", () => {
 
   it("does not change a card to hidden before the PATCH succeeds", async () => {
     const pendingUpdate = deferred<void>();
-    clientMocks.fetchAdminComments.mockResolvedValueOnce(page([comment("visible")]));
+    clientMocks.fetchAdminComments
+      .mockResolvedValueOnce(page([comment("visible")]))
+      .mockResolvedValueOnce(page([comment("hidden")]));
     clientMocks.updateAdminCommentStatus.mockReturnValueOnce(pendingUpdate.promise);
     await render(<ModerationClient programCodes={["IT-E7"]} />);
     await flushReact();
@@ -178,12 +201,15 @@ describe("ModerationClient", () => {
       pendingUpdate.resolve();
       await pendingUpdate.promise;
     });
+    await flushReact();
     expect(document.querySelector(".moderation-status")?.textContent).toContain("Đã ẩn");
   });
 
   it("requires in-page confirmation before restoring a hidden comment", async () => {
     const pendingUpdate = deferred<void>();
-    clientMocks.fetchAdminComments.mockResolvedValueOnce(page([comment("hidden")]));
+    clientMocks.fetchAdminComments
+      .mockResolvedValueOnce(page([comment("hidden")]))
+      .mockResolvedValueOnce(page([comment("visible")]));
     clientMocks.updateAdminCommentStatus.mockReturnValueOnce(pendingUpdate.promise);
     await render(<ModerationClient programCodes={["IT-E7"]} />);
     await flushReact();
@@ -208,6 +234,46 @@ describe("ModerationClient", () => {
       pendingUpdate.resolve();
       await pendingUpdate.promise;
     });
+    await flushReact();
     expect(document.body.textContent).toContain("Đang hiển thị");
+  });
+
+  it("refetches the current filter when a PATCH resolves after a filter change", async () => {
+    const pendingUpdate = deferred<void>();
+    const visibleFilterPage = deferred<AdminCommentPage>();
+    const finalVisiblePage = deferred<AdminCommentPage>();
+    const originalComment = comment("visible", "00000000-0000-4000-8000-000000000004");
+    const currentVisibleComment = comment("visible", "00000000-0000-4000-8000-000000000005");
+    clientMocks.fetchAdminComments
+      .mockResolvedValueOnce(page([originalComment]))
+      .mockReturnValueOnce(visibleFilterPage.promise)
+      .mockReturnValueOnce(finalVisiblePage.promise);
+    clientMocks.updateAdminCommentStatus.mockReturnValueOnce(pendingUpdate.promise);
+    await render(<ModerationClient programCodes={["IT-E7"]} />);
+    await flushReact();
+
+    setInput('[id^="hide-reason-"]', "Nội dung không phù hợp");
+    await submit(".moderation-actions form");
+    setInput(".moderation-toolbar select", "visible");
+
+    await act(async () => {
+      visibleFilterPage.resolve(page([currentVisibleComment]));
+      await visibleFilterPage.promise;
+    });
+    expect(document.body.textContent).toContain(currentVisibleComment.id);
+
+    await act(async () => {
+      pendingUpdate.resolve();
+      await pendingUpdate.promise;
+    });
+    expect(clientMocks.fetchAdminComments).toHaveBeenLastCalledWith("visible", null, null, expect.any(AbortSignal));
+
+    await act(async () => {
+      finalVisiblePage.resolve(page([currentVisibleComment]));
+      await finalVisiblePage.promise;
+    });
+    expect(document.body.textContent).toContain(currentVisibleComment.id);
+    expect(document.body.textContent).not.toContain(originalComment.id);
+    expect(document.querySelector(".moderation-status")?.textContent).toContain("Đang hiển thị");
   });
 });

@@ -27,6 +27,11 @@ type ModerationClientProps = {
 };
 
 type ActionError = { id: string; message: string } | null;
+type ActiveFilters = {
+  status: AdminCommentFilter;
+  programCode: string | null;
+  generation: number;
+};
 
 function mergeComments(current: AdminComment[], incoming: AdminComment[]): AdminComment[] {
   const commentsById = new Map(current.map((comment) => [comment.id, comment]));
@@ -54,12 +59,6 @@ function unavailableMessage(error: unknown): string {
   return "Dịch vụ bình luận hiện không khả dụng. Vui lòng thử lại sau.";
 }
 
-function matchesFilter(comment: AdminComment, status: AdminCommentFilter): boolean {
-  if (status === "all") return true;
-  if (status === "reported") return comment.reportCount > 0;
-  return comment.status === status;
-}
-
 export function ModerationClient({ programCodes }: ModerationClientProps) {
   const router = useRouter();
   const [statusFilter, setStatusFilter] = useState<AdminCommentFilter>("all");
@@ -76,9 +75,10 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
   const [loggingOut, setLoggingOut] = useState(false);
   const requestIdRef = useRef(0);
   const requestControllerRef = useRef<AbortController | null>(null);
+  const filtersRef = useRef<ActiveFilters>({ status: "all", programCode: null, generation: 0 });
 
   const loadPage = useCallback(
-    async (cursor: string | null, append: boolean) => {
+    async (filters: ActiveFilters, cursor: string | null, append: boolean) => {
       requestControllerRef.current?.abort();
       const controller = new AbortController();
       requestControllerRef.current = controller;
@@ -94,37 +94,64 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
       setPageError(null);
 
       try {
-        const page = await fetchAdminComments(statusFilter, programFilter, cursor, controller.signal);
-        if (requestId !== requestIdRef.current) return;
+        const page = await fetchAdminComments(filters.status, filters.programCode, cursor, controller.signal);
+        if (requestId !== requestIdRef.current || filters.generation !== filtersRef.current.generation) return;
 
         setComments((current) => (append ? mergeComments(current, page.comments) : page.comments));
         setNextCursor(page.nextCursor);
       } catch (error) {
-        if (isAdminRequestAbort(error) || requestId !== requestIdRef.current) return;
+        if (
+          isAdminRequestAbort(error) ||
+          requestId !== requestIdRef.current ||
+          filters.generation !== filtersRef.current.generation
+        ) return;
         if (error instanceof AdminClientError && error.code === "UNAUTHORIZED") {
           router.refresh();
           return;
         }
         setPageError(unavailableMessage(error));
       } finally {
-        if (requestId === requestIdRef.current) {
+        if (requestId === requestIdRef.current && filters.generation === filtersRef.current.generation) {
           setLoading(false);
           setLoadingMore(false);
         }
       }
     },
-    [programFilter, router, statusFilter],
+    [router],
   );
 
-  useEffect(() => {
-    let active = true;
-    queueMicrotask(() => {
-      if (active) void loadPage(null, false);
-    });
-    return () => {
-      active = false;
-      requestControllerRef.current?.abort();
+  function startReplacementLoad(status: AdminCommentFilter, programCode: string | null) {
+    requestControllerRef.current?.abort();
+    ++requestIdRef.current;
+    const filters: ActiveFilters = {
+      status,
+      programCode,
+      generation: filtersRef.current.generation + 1,
     };
+    filtersRef.current = filters;
+    setComments([]);
+    setNextCursor(null);
+    setLoadingMore(false);
+    setLoading(true);
+    setPageError(null);
+    setActionError(null);
+    setRestoreConfirmationId(null);
+    setStatusFilter(status);
+    setProgramFilter(programCode);
+    void loadPage(filters, null, false);
+  }
+
+  function reloadCurrentFilter() {
+    const filters = filtersRef.current;
+    void loadPage(filters, null, false);
+  }
+
+  useEffect(() => {
+    const initialFilters = filtersRef.current;
+    queueMicrotask(() => {
+      if (filtersRef.current === initialFilters) void loadPage(initialFilters, null, false);
+    });
+    return () => requestControllerRef.current?.abort();
   }, [loadPage]);
 
   async function changeStatus(comment: AdminComment, status: AdminCommentStatus, reason?: string) {
@@ -133,20 +160,11 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
 
     try {
       await updateAdminCommentStatus(comment.id, status, reason);
-      setComments((current) =>
-        current.flatMap((currentComment) => {
-          if (currentComment.id !== comment.id) return [currentComment];
-          const updatedComment: AdminComment = {
-            ...currentComment,
-            status,
-            hiddenAt: status === "hidden" ? new Date().toISOString() : null,
-            hiddenReason: status === "hidden" ? reason?.trim() ?? null : null,
-          };
-          return matchesFilter(updatedComment, statusFilter) ? [updatedComment] : [];
-        }),
-      );
       setHideReasons((current) => ({ ...current, [comment.id]: "" }));
       setRestoreConfirmationId(null);
+      // Re-read the current filter after server confirmation. This avoids both optimistic
+      // moderation and applying a completed mutation through a stale filter closure.
+      reloadCurrentFilter();
     } catch (error) {
       if (error instanceof AdminClientError && error.code === "UNAUTHORIZED") {
         router.refresh();
@@ -196,7 +214,7 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
             <span>Trạng thái</span>
             <select
               value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value as AdminCommentFilter)}
+              onChange={(event) => startReplacementLoad(event.target.value as AdminCommentFilter, filtersRef.current.programCode)}
             >
               <option value="all">Tất cả</option>
               <option value="visible">Đang hiển thị</option>
@@ -206,7 +224,10 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
           </label>
           <label>
             <span>Chương trình</span>
-            <select value={programFilter ?? ""} onChange={(event) => setProgramFilter(event.target.value || null)}>
+            <select
+              value={programFilter ?? ""}
+              onChange={(event) => startReplacementLoad(filtersRef.current.status, event.target.value || null)}
+            >
               <option value="">Tất cả chương trình</option>
               {programCodes.map((programCode) => (
                 <option key={programCode} value={programCode}>
@@ -226,7 +247,7 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
         <div className="moderation-feedback moderation-feedback--error" role="alert">
           <ShieldAlert aria-hidden="true" />
           <p>{pageError}</p>
-          <button type="button" onClick={() => void loadPage(null, false)} disabled={loading}>
+          <button type="button" onClick={reloadCurrentFilter} disabled={loading}>
             Thử lại
           </button>
         </div>
@@ -332,7 +353,12 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
       </div>
 
       {nextCursor ? (
-        <button className="moderation-more" type="button" onClick={() => void loadPage(nextCursor, true)} disabled={loadingMore}>
+        <button
+          className="moderation-more"
+          type="button"
+          onClick={() => void loadPage(filtersRef.current, nextCursor, true)}
+          disabled={loadingMore}
+        >
           <RefreshCw aria-hidden="true" />
           {loadingMore ? "Đang tải thêm…" : "Tải thêm bình luận"}
         </button>
