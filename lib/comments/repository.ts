@@ -173,15 +173,26 @@ export const commentsRepository = {
     return mapPublicCommentRow(rows[0] as PublicCommentRow);
   },
 
-  async insertReport(input: InsertReportInput): Promise<{ created: boolean }> {
+  async insertReport(input: InsertReportInput): Promise<{ created: boolean; reportable: boolean }> {
     const rows = await getCommentsSql()`
-      INSERT INTO comment_reports (comment_id, reason, detail, reporter_key_hash)
-      VALUES (${input.commentId}::uuid, ${input.reason}, ${input.detail}, ${input.reporterKeyHash})
-      ON CONFLICT (comment_id, reporter_key_hash) DO NOTHING
-      RETURNING id;
+      WITH reportable_comment AS (
+        SELECT id
+        FROM program_comments
+        WHERE id = ${input.commentId}::uuid AND status = 'visible'
+      ), inserted_report AS (
+        INSERT INTO comment_reports (comment_id, reason, detail, reporter_key_hash)
+        SELECT id, ${input.reason}, ${input.detail}, ${input.reporterKeyHash}
+        FROM reportable_comment
+        ON CONFLICT (comment_id, reporter_key_hash) DO NOTHING
+        RETURNING id
+      )
+      SELECT
+        EXISTS (SELECT 1 FROM reportable_comment) AS reportable,
+        EXISTS (SELECT 1 FROM inserted_report) AS created;
     `;
+    const row = rows[0] as { created: boolean; reportable: boolean } | undefined;
 
-    return { created: rows.length > 0 };
+    return { created: Boolean(row?.created), reportable: Boolean(row?.reportable) };
   },
 
   async incrementRateLimit(
