@@ -285,4 +285,27 @@ describe("CommentPanel request races", () => {
     expect(tab.defaultPrevented).toBe(true);
     expect(document.activeElement).toBe(closeButton);
   });
+
+  it("wraps Shift+Tab from close to the last rendered mobile control", async () => {
+    clientMocks.fetchComments.mockResolvedValueOnce(page([]));
+    await render(
+      <CommentPanel program={programA} opener={null} onClose={vi.fn()} onVisibleCountChange={vi.fn()} />,
+    );
+    await flushReact();
+
+    const closeButton = document.querySelector<HTMLButtonElement>('[aria-label="Đóng bảng bình luận"]');
+    const previewTab = document.querySelector<HTMLButtonElement>('[role="tab"][aria-controls="comment-preview-pane"]');
+    const composePane = document.querySelector<HTMLElement>(".comment-form__compose");
+    const submitButton = document.querySelector<HTMLButtonElement>('.comment-form button[type="submit"]');
+    if (!closeButton || !previewTab || !composePane || !submitButton) throw new Error("Expected mobile dialog controls");
+    composePane.style.display = "none";
+    submitButton.disabled = true;
+
+    closeButton.focus();
+    const tab = new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true });
+    act(() => closeButton.dispatchEvent(tab));
+
+    expect(tab.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(previewTab);
+  });
 });

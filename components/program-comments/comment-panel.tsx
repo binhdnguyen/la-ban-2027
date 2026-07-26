@@ -46,6 +46,18 @@ function mergeOlderComments(current: PublicComment[], older: PublicComment[]): P
   return [...current, ...older.filter((comment) => !knownIds.has(comment.id))];
 }
 
+function isRendered(element: HTMLElement): boolean {
+  if (typeof element.checkVisibility === "function") {
+    return element.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true });
+  }
+
+  for (let current: HTMLElement | null = element; current; current = current.parentElement) {
+    const style = getComputedStyle(current);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+  }
+  return true;
+}
+
 type ConfirmedCommentRevision = {
   programCode: string;
   revision: number;
@@ -246,6 +258,7 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
       .filter((element) => {
         const closedDetails = element.closest("details:not([open])");
         return (
+          isRendered(element) &&
           !element.matches(":disabled") &&
           element.tabIndex >= 0 &&
           (!closedDetails || (element.tagName === "SUMMARY" && element.parentElement === closedDetails))
