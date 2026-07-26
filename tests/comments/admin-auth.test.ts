@@ -1,6 +1,9 @@
+import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
+  AdminAuthorizationError,
   createAdminSessionToken,
+  requireAdminSession,
   verifyAdminPassword,
   verifyAdminSessionToken,
 } from "@/lib/comments/admin-auth";
@@ -36,5 +39,56 @@ describe("admin authentication", () => {
 
   it("rejects invalid base64 and JSON without leaking parse failures", () => {
     expect(verifyAdminSessionToken("not-base64.not-a-signature", sessionSecret, issuedAt)).toBe(false);
+  });
+
+  it("rejects a noncanonical signature that decodes to the same HMAC bytes", () => {
+    const token = createAdminSessionToken(sessionSecret, issuedAt);
+    const [payload, signature] = token.split(".") as [string, string];
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    const finalIndex = alphabet.indexOf(signature.at(-1) ?? "");
+    const equivalentIndex = Math.floor(finalIndex / 4) * 4 + ((finalIndex + 1) % 4);
+    const noncanonicalSignature = `${signature.slice(0, -1)}${alphabet[equivalentIndex]}`;
+
+    expect(Buffer.from(noncanonicalSignature, "base64url")).toEqual(Buffer.from(signature, "base64url"));
+    expect(verifyAdminSessionToken(`${payload}.${noncanonicalSignature}`, sessionSecret, issuedAt)).toBe(false);
+  });
+
+  it("returns generic failure for a correctly signed payload with invalid JSON", () => {
+    const payload = Buffer.from("not JSON").toString("base64url");
+    const signature = createHmac("sha256", sessionSecret).update(payload).digest("base64url");
+
+    expect(() => verifyAdminSessionToken(`${payload}.${signature}`, sessionSecret, issuedAt)).not.toThrow();
+    expect(verifyAdminSessionToken(`${payload}.${signature}`, sessionSecret, issuedAt)).toBe(false);
+  });
+
+  it("rejects base64url characters outside the canonical alphabet", () => {
+    const token = createAdminSessionToken(sessionSecret, issuedAt);
+    const [payload, signature] = token.split(".") as [string, string];
+
+    expect(verifyAdminSessionToken(`${payload}!.${signature}`, sessionSecret, issuedAt)).toBe(false);
+    expect(verifyAdminSessionToken(`${payload}.${signature}!`, sessionSecret, issuedAt)).toBe(false);
+  });
+
+  it("requires one unambiguous exact-name session cookie", () => {
+    const token = createAdminSessionToken(sessionSecret, issuedAt);
+    const request = (cookie: string | null) => new Request("https://example.test/api/admin/comments", {
+      headers: cookie === null ? undefined : { cookie },
+    });
+
+    expect(() => requireAdminSession(request(null), sessionSecret)).toThrow(AdminAuthorizationError);
+    expect(() => requireAdminSession(request("other=value; comments_admin_session_extra=value"), sessionSecret))
+      .toThrow(AdminAuthorizationError);
+    expect(() => requireAdminSession(request("comments_admin_session"), sessionSecret)).toThrow(AdminAuthorizationError);
+    expect(() => requireAdminSession(
+      request(`comments_admin_session; comments_admin_session=${token}`),
+      sessionSecret,
+    )).toThrow(AdminAuthorizationError);
+    expect(() => requireAdminSession(request("comments_admin_session="), sessionSecret)).toThrow(AdminAuthorizationError);
+    expect(() => requireAdminSession(request(`other=value; comments_admin_session=${token}; next=value`), sessionSecret))
+      .not.toThrow();
+    expect(() => requireAdminSession(
+      request(`comments_admin_session=${token}; comments_admin_session=${token}`),
+      sessionSecret,
+    )).toThrow(AdminAuthorizationError);
   });
 });

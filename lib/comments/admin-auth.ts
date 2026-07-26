@@ -30,8 +30,8 @@ function hasValidSignature(payload: string, signature: string, secret: string): 
     return false;
   }
 
-  const expected = Buffer.from(base64UrlHmac(payload, secret), "base64url");
-  const received = Buffer.from(signature, "base64url");
+  const expected = Buffer.from(base64UrlHmac(payload, secret), "ascii");
+  const received = Buffer.from(signature, "ascii");
   return received.length === expected.length && timingSafeEqual(received, expected);
 }
 
@@ -68,18 +68,27 @@ function getCookieValue(request: Request, name: string): string | null {
     return null;
   }
 
+  let value: string | null = null;
   for (const cookie of cookieHeader.split(";")) {
     const separator = cookie.indexOf("=");
     if (separator === -1) {
+      if (cookie.trim() === name) {
+        return null;
+      }
+      continue;
+    }
+    if (cookie.slice(0, separator).trim() !== name) {
       continue;
     }
 
-    if (cookie.slice(0, separator).trim() === name) {
-      return cookie.slice(separator + 1).trim() || null;
+    const candidate = cookie.slice(separator + 1).trim();
+    if (!candidate || value !== null) {
+      return null;
     }
+    value = candidate;
   }
 
-  return null;
+  return value;
 }
 
 export function verifyAdminPassword(candidate: string, configuredPassword: string): boolean {
