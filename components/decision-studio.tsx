@@ -1,7 +1,10 @@
 "use client";
 
 import { BriefcaseBusiness, ExternalLink, Info } from "lucide-react";
-import { type CSSProperties, useMemo, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
+import { CommentPanel } from "@/components/program-comments/comment-panel";
+import { CommentTrigger } from "@/components/program-comments/comment-trigger";
+import { fetchCommentCounts } from "@/components/program-comments/client";
 import {
   PolarAngleAxis,
   PolarGrid,
@@ -16,6 +19,7 @@ import {
   type DecisionProgram,
   type School,
 } from "@/lib/site-data";
+import type { CommentCounts, ProgramSummary } from "@/lib/comments/types";
 
 const schoolClass: Record<School, string> = {
   HUST: "school-hust",
@@ -61,6 +65,24 @@ export function DecisionStudio() {
   const [selectedCode, setSelectedCode] = useState("IT-E7");
   const [school, setSchool] = useState<SchoolFilter>("ALL");
   const [sortKey, setSortKey] = useState<SortKey>("composite");
+  const [commentCounts, setCommentCounts] = useState<CommentCounts>({});
+  const [commentProgram, setCommentProgram] = useState<ProgramSummary | null>(null);
+  const [commentOpener, setCommentOpener] = useState<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchCommentCounts(controller.signal)
+      .then((counts) => {
+        setCommentCounts((current) => ({ ...counts, ...current }));
+      })
+      .catch(() => undefined);
+
+    return () => controller.abort();
+  }, []);
+
+  const handleVisibleCountChange = useCallback((code: string, count: number) => {
+    setCommentCounts((current) => ({ ...current, [code]: count }));
+  }, []);
 
   const selected =
     decisionPrograms.find((program) => program.code === selectedCode) ?? decisionPrograms[0];
@@ -92,20 +114,39 @@ export function DecisionStudio() {
     <div className="decision-studio">
       <div className="program-tabs" role="tablist" aria-label="Chọn chương trình để xem hồ sơ">
         {decisionPrograms.map((program) => (
-          <button
-            key={program.code}
-            className={`program-tab ${schoolClass[program.school]}`}
-            type="button"
-            role="tab"
-            aria-selected={selected.code === program.code}
-            aria-controls="program-dossier"
-            onClick={() => setSelectedCode(program.code)}
-          >
-            <strong>{program.code}</strong>
-            <small>{program.school} · {program.composite.toFixed(1).replace(".", ",")}</small>
-          </button>
+          <div className={`program-tab-shell ${schoolClass[program.school]}`} key={program.code}>
+            <button
+              className="program-tab"
+              type="button"
+              role="tab"
+              aria-selected={selected.code === program.code}
+              aria-controls="program-dossier"
+              onClick={() => setSelectedCode(program.code)}
+            >
+              <strong>{program.code}</strong>
+              <small>{program.school} · {program.composite.toFixed(1).replace(".", ",")}</small>
+            </button>
+            <CommentTrigger
+              programCode={program.code}
+              count={commentCounts[program.code]}
+              onClick={(event) => {
+                setCommentOpener(event.currentTarget);
+                setCommentProgram({ code: program.code, name: program.name, school: program.school });
+              }}
+            />
+          </div>
         ))}
       </div>
+
+      <CommentPanel
+        program={commentProgram}
+        opener={commentOpener}
+        onClose={() => {
+          setCommentProgram(null);
+          setCommentOpener(null);
+        }}
+        onVisibleCountChange={handleVisibleCountChange}
+      />
 
       <div className={`decision-grid ${schoolClass[selected.school]}`}>
         <article className="dossier" id="program-dossier" role="tabpanel" aria-live="polite">
