@@ -575,15 +575,16 @@
   .salary-lookup__program-note { display: grid; grid-template-columns: 20px 1fr; gap: .65rem; padding: .8rem 1.2rem; border-bottom: 1px solid var(--warning); background: color-mix(in srgb, var(--ochre-soft) 52%, var(--surface)); }
   .salary-lookup__program-note svg { width: 18px; height: 18px; margin-top: .1rem; color: var(--warning); }
   .salary-lookup__program-note p { color: var(--ink-soft); font-size: .76rem; }
-  .salary-lookup__match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-  .salary-lookup__match-grid article { display: flex; flex-direction: column; min-height: 280px; padding: 1.1rem; border-right: 1px solid var(--line); }
-  .salary-lookup__match-grid article:last-child { border-right: 0; }
+  .salary-lookup__match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1px; background: var(--line); }
+  .salary-lookup__match-grid article { display: flex; flex-direction: column; min-height: 280px; padding: 1.1rem; background: var(--surface); }
   .salary-lookup__match-grid .data-label { color: var(--iris); font-size: .6rem; }
   .salary-lookup__match-grid h5 { margin-top: .55rem; font: 800 1.25rem/1.05 var(--font-display); }
   .salary-lookup__value { display: grid; gap: .35rem; margin-top: 1rem; padding: .8rem; border-left: 4px solid var(--iris); background: var(--surface-2); }
   .salary-lookup__value span { color: var(--ink-soft); font: 600 .68rem var(--font-mono); }
   .salary-lookup__value strong { font: 800 clamp(1.35rem, 2.5vw, 2rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
   .salary-lookup__match-grid article > p { margin-top: .8rem; color: var(--ink-soft); font-size: .72rem; }
+  .salary-lookup__match-grid .salary-lookup__caveat { display: grid; grid-template-columns: 16px 1fr; gap: .45rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+  .salary-lookup__caveat svg { width: 15px; height: 15px; margin-top: .1rem; color: var(--warning); }
   .salary-lookup__match-grid article > a { display: flex; justify-content: space-between; gap: .8rem; align-items: start; margin-top: auto; padding-top: 1rem; color: var(--ink); font-size: .7rem; }
   .salary-lookup__match-grid article > a:hover { color: var(--iris); }
   .salary-lookup__match-grid article > a span { font-weight: 700; }
@@ -602,9 +603,8 @@
   .salary-panel__header { display: grid; grid-template-columns: minmax(0, .65fr) minmax(280px, .35fr); gap: 2rem; align-items: end; padding: clamp(1.4rem, 3vw, 2.4rem); border-bottom: 1px solid var(--line); }
   .salary-panel__header h3 { max-width: 14ch; margin-top: .65rem; font-size: clamp(2rem, 4vw, 4rem); }
   .salary-panel__header > p { color: var(--ink-soft); }
-  .salary-benchmark-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
-  .salary-benchmark { padding: clamp(1.2rem, 2.6vw, 2rem); border-right: 1px solid var(--line); }
-  .salary-benchmark:last-child { border-right: 0; }
+  .salary-benchmark-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: var(--line); }
+  .salary-benchmark { padding: clamp(1.2rem, 2.6vw, 2rem); background: var(--surface); }
   .salary-benchmark__heading { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
   .salary-benchmark__heading > svg { width: 34px; height: 34px; color: var(--iris); stroke-width: 1.4; }
   .salary-benchmark__heading .data-label { color: var(--iris); font-size: .62rem; }
@@ -815,8 +815,7 @@
   .salary-lookup__fields { grid-template-columns: 1fr; }
   .salary-lookup__fields button { grid-column: auto; }
   .salary-lookup__results > header { display: grid; align-items: start; }
-  .salary-lookup__match-grid article { min-height: 250px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .salary-lookup__match-grid article:last-child { border-bottom: 0; }
+  .salary-lookup__match-grid article { min-height: 250px; }
   .salary-story__tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; scroll-snap-type: x mandatory; }
   .salary-story__tabs button { min-width: max-content; scroll-snap-align: start; }
   .salary-band { grid-template-columns: 1fr; }

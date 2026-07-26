@@ -2,7 +2,11 @@
 
 import { BadgeDollarSign, ExternalLink, Info, Search } from "lucide-react";
 import { type FormEvent, useMemo, useState } from "react";
-import { salaryCareerGroups, type SalaryCareerGroup } from "@/lib/site-data";
+import {
+  decisionPrograms,
+  salaryCareerGroups,
+  type SalaryCareerGroup,
+} from "@/lib/site-data";
 
 type SalaryBenchmark = SalaryCareerGroup["benchmarks"][number];
 type SalaryBand = SalaryBenchmark["bands"][number];
@@ -12,23 +16,34 @@ type SalaryMatch = {
   benchmark: SalaryBenchmark;
   band: SalaryBand;
   score: number;
+  strongMatch: boolean;
 };
 
-const lookupSuggestions = [
-  "IT-E7",
-  "IT-E15",
-  "ET-E4",
-  "ET1",
-  "MI1",
-  "Embedded Engineer",
-  "Firmware Engineer",
-  "AI/ML Engineer",
-  "Full-stack Developer",
-  "Security Architect",
-  "DevSecOps Engineer",
-];
+const programCodes = decisionPrograms.map((program) => program.code);
+const lookupSuggestions = Array.from(
+  new Set([
+    ...programCodes,
+    ...salaryCareerGroups.map((group) => group.label),
+    ...salaryCareerGroups.flatMap((group) =>
+      group.benchmarks.map((benchmark) => benchmark.role),
+    ),
+  ]),
+).sort((first, second) => first.localeCompare(second, "vi"));
 
-const programCodes = ["IT-E7", "IT-E15", "ET-E4", "ET1", "MI1"];
+const benchmarkCount = salaryCareerGroups.reduce(
+  (total, group) => total + group.benchmarks.length,
+  0,
+);
+const titleCount = new Set(
+  salaryCareerGroups.flatMap((group) =>
+    group.benchmarks.map((benchmark) => benchmark.role),
+  ),
+).size;
+const sourceCount = new Set(
+  salaryCareerGroups.flatMap((group) =>
+    group.benchmarks.map((benchmark) => benchmark.source),
+  ),
+).size;
 
 function normalize(value: string) {
   return value
@@ -39,16 +54,47 @@ function normalize(value: string) {
     .trim();
 }
 
+function isStrongMatch(query: string, benchmark: SalaryBenchmark) {
+  return [benchmark.role, ...benchmark.keywords]
+    .map(normalize)
+    .some((candidate) => candidate === query);
+}
+
 function relevanceScore(query: string, group: SalaryCareerGroup, benchmark: SalaryBenchmark) {
-  const candidates = [group.label, benchmark.role, ...group.keywords, ...benchmark.keywords].map(normalize);
-  const genericTokens = new Set(["developer", "engineer", "it", "ky", "su"]);
-  const tokens = query.split(" ").filter((token) => token.length > 1 && !genericTokens.has(token));
-  const exact = candidates.some((candidate) => candidate === query) ? 100 : 0;
-  const phrase = candidates.some((candidate) => candidate.includes(query) || query.includes(candidate)) ? 45 : 0;
-  const tokenCoverage = tokens.filter((token) =>
+  const role = normalize(benchmark.role);
+  const groupLabel = normalize(group.label);
+  const aliases = [...group.keywords, ...benchmark.keywords].map(normalize);
+  const candidates = [role, groupLabel, ...aliases];
+  const rawTokens = query.split(" ").filter((token) => token.length > 1);
+  const genericTokens = new Set([
+    "analyst",
+    "chuyen",
+    "developer",
+    "engineer",
+    "expert",
+    "it",
+    "ky",
+    "manager",
+    "specialist",
+    "su",
+    "vien",
+  ]);
+  const specificTokens = rawTokens.filter((token) => !genericTokens.has(token));
+  const tokens = specificTokens.length > 0 ? specificTokens : rawTokens;
+  const exactRole = role === query ? 180 : 0;
+  const exactAlias = aliases.some((candidate) => candidate === query) ? 150 : 0;
+  const exactGroup = groupLabel === query ? 110 : 0;
+  const phrase = candidates.some(
+    (candidate) => candidate.includes(query) || query.includes(candidate),
+  )
+    ? 70
+    : 0;
+  const matchedTokens = tokens.filter((token) =>
     candidates.some((candidate) => candidate.split(" ").includes(token)),
   ).length;
-  const baseScore = exact + phrase + tokenCoverage * 8;
+  const tokenCoverage = tokens.length > 0 ? matchedTokens / tokens.length : 0;
+  const tokenScore = matchedTokens * 12 + Math.round(tokenCoverage * 24);
+  const baseScore = exactRole + exactAlias + exactGroup + phrase + tokenScore;
   const confidenceBonus = benchmark.confidence.startsWith("DIRECT") ? 2 : 0;
 
   return baseScore > 0 ? baseScore + confidenceBonus : 0;
@@ -56,8 +102,10 @@ function relevanceScore(query: string, group: SalaryCareerGroup, benchmark: Sala
 
 function findSalaryMatches(query: string, years: number): SalaryMatch[] {
   const normalizedQuery = normalize(query);
-
-  return salaryCareerGroups
+  const hasStrongBenchmark = salaryCareerGroups.some((group) =>
+    group.benchmarks.some((benchmark) => isStrongMatch(normalizedQuery, benchmark)),
+  );
+  const ranked = salaryCareerGroups
     .flatMap((group) =>
       group.benchmarks.map((benchmark) => {
         const band = benchmark.bands.find(
@@ -70,13 +118,20 @@ function findSalaryMatches(query: string, years: number): SalaryMatch[] {
               benchmark,
               band,
               score: relevanceScore(normalizedQuery, group, benchmark),
+              strongMatch: isStrongMatch(normalizedQuery, benchmark),
             }
           : null;
       }),
     )
     .filter((match): match is SalaryMatch => match !== null && match.score > 0)
-    .sort((first, second) => second.score - first.score)
-    .slice(0, 3);
+    .sort((first, second) => second.score - first.score);
+  const strongMatches = ranked.filter((match) => match.strongMatch);
+  const topScore = ranked[0]?.score ?? 0;
+  const candidates = hasStrongBenchmark
+    ? strongMatches
+    : ranked.filter((match) => match.score >= Math.max(24, topScore - 72));
+
+  return candidates.slice(0, 6);
 }
 
 export function SalaryStory() {
@@ -116,7 +171,7 @@ export function SalaryStory() {
           <span className="data-label"><Search aria-hidden="true" /> TRA CỨU NHANH</span>
           <h3>Tìm benchmark gần nhất trong kho dữ liệu.</h3>
           <p id="salary-lookup-help">
-            Nhập mã chương trình hoặc nghề và số năm kinh nghiệm. Công cụ chỉ ghép với các nguồn đã kiểm chứng đang có; không nội suy mức lương còn thiếu.
+            Tra cứu {titleCount} chức danh qua {benchmarkCount} benchmark từ {sourceCount} báo cáo có thể công bố số liệu, theo mã chương trình, tên nghề Việt–Anh và số năm kinh nghiệm. Công cụ không nội suy ô còn thiếu.
           </p>
         </div>
 
@@ -130,7 +185,7 @@ export function SalaryStory() {
                 list="salary-lookup-options"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Ví dụ: IT-E7, AI/ML, embedded"
+                placeholder="Ví dụ: IT-E7, data engineer, tự động hóa"
                 aria-describedby="salary-lookup-help"
                 required
               />
@@ -170,7 +225,7 @@ export function SalaryStory() {
                   <p className="eyebrow">“{lookup.query}” · {lookup.years} năm kinh nghiệm</p>
                   <h4>{matches.length} benchmark liên quan nhất</h4>
                 </div>
-                <span>Việt Nam · dữ liệu hiện có</span>
+                <span>Phạm vi, đơn vị và năm giữ nguyên theo từng nguồn</span>
               </header>
 
               {isProgramLookup ? (
@@ -184,7 +239,7 @@ export function SalaryStory() {
 
               <div className="salary-lookup__match-grid">
                 {matches.map(({ group, benchmark, band }) => (
-                  <article key={`${group.id}-${benchmark.role}`}>
+                  <article key={`${group.id}-${benchmark.role}-${benchmark.source}-${benchmark.locator}`}>
                     <span className="data-label">{group.label} · {benchmark.confidence}</span>
                     <h5>{benchmark.role}</h5>
                     <div className="salary-lookup__value">
@@ -192,6 +247,7 @@ export function SalaryStory() {
                       <strong>{band.value}</strong>
                     </div>
                     <p>{benchmark.scope}</p>
+                    <p className="salary-lookup__caveat"><Info aria-hidden="true" />{benchmark.note}</p>
                     <a href={benchmark.sourceUrl} target="_blank" rel="noreferrer">
                       <span>{benchmark.source}<small>{benchmark.locator}</small></span>
                       <ExternalLink aria-hidden="true" />
@@ -204,8 +260,8 @@ export function SalaryStory() {
             <div className="salary-lookup__empty">
               <Search aria-hidden="true" />
               <div>
-                <h4>Chưa có benchmark đủ gần.</h4>
-                <p>Thử “IT-E7”, “embedded”, “AI/ML”, “full-stack”, “cyber” hoặc “DevSecOps”. Không có kết quả nghĩa là kho dữ liệu hiện tại chưa đủ, không phải nghề đó không có thu nhập.</p>
+                <h4>Chưa có benchmark cho đúng nghề và thâm niên.</h4>
+                <p>Thử mã chương trình hoặc tên chức danh đầy đủ bằng tiếng Việt hay tiếng Anh. Kết quả trống cũng có thể do nguồn không công bố ô kinh nghiệm đó hoặc không cho phép đưa số liệu vào website; không có nghĩa nghề này không có thu nhập.</p>
               </div>
             </div>
           )}

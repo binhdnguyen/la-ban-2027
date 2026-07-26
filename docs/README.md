@@ -25,6 +25,15 @@ The website links to the publisher rather than mirroring local copies when redis
 
 Selected Manpower salary facts are cited with the full issuer name and page, as permitted by that guide. ITviec median figures are summarized with attribution; no chart or report is mirrored.
 
+## Searchable salary dataset
+
+The public lookup contains 31 source-specific benchmarks covering 30 exact report titles from two sources whose numeric facts can be published with attribution:
+
+- Manpower Vietnam Salary Guide 2026 — exact job-title rows, original USD unit, gross monthly base-salary definition, national scope, and `<5 years` / `5+ years` bands.
+- ITviec Vietnam IT Salary & Recruitment Market 2025–2026 — exact published experience cells, original monthly median in million VND, with gross/net explicitly marked as unstated.
+
+The lookup does not average reports, convert currencies, fill blank ITviec cells, or relabel Manpower’s `<5 years` band as fresher. Adecco, Reeracoen, PERSOL, Navigos, Michael Page, and Talentnet–Mercer remain discoverable in the source library, but their numeric tables are not copied into the public lookup under the current evidence and redistribution policy.
+
 ## Excluded from publication
 
 - Confidential Talentnet–Mercer compensation material
