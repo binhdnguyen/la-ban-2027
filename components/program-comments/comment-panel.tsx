@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleAlert, X } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { CommentForm } from "@/components/program-comments/comment-form";
 import { CommentList } from "@/components/program-comments/comment-list";
@@ -238,6 +238,32 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
     [restoreOpenerFocus, unlockBodyScroll],
   );
 
+  function handleDialogKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+
+    const dialog = event.currentTarget;
+    const focusable = [...dialog.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, summary, [tabindex]")]
+      .filter((element) => {
+        const closedDetails = element.closest("details:not([open])");
+        return (
+          !element.matches(":disabled") &&
+          element.tabIndex >= 0 &&
+          (!closedDetails || (element.tagName === "SUMMARY" && element.parentElement === closedDetails))
+        );
+      });
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function closePanel() {
     activeProgramCodeRef.current = null;
     loadControllerRef.current?.abort();
@@ -321,6 +347,7 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
       ref={dialogRef}
       className={`comment-dialog ${schoolClass}`}
       aria-labelledby="comment-panel-title"
+      onKeyDown={handleDialogKeyDown}
       onCancel={(event) => {
         event.preventDefault();
         closePanel();

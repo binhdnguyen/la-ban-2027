@@ -266,4 +266,23 @@ describe("CommentPanel request races", () => {
     expect(document.activeElement).toBe(opener);
     expect(document.querySelector<HTMLDialogElement>(".comment-dialog")?.open).toBe(false);
   });
+
+  it("wraps forward Tab from the final Report control to the close button", async () => {
+    clientMocks.fetchComments.mockResolvedValueOnce(page([comment(programA.code)]));
+    await render(
+      <CommentPanel program={programA} opener={null} onClose={vi.fn()} onVisibleCountChange={vi.fn()} />,
+    );
+    await flushReact();
+
+    const closeButton = document.querySelector<HTMLButtonElement>('[aria-label="Đóng bảng bình luận"]');
+    const reportSummary = document.querySelector<HTMLElement>(".comment-report summary");
+    if (!closeButton || !reportSummary) throw new Error("Expected dialog focus controls");
+
+    reportSummary.focus();
+    const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+    act(() => reportSummary.dispatchEvent(tab));
+
+    expect(tab.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(closeButton);
+  });
 });
