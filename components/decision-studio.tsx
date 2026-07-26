@@ -1,5 +1,6 @@
 "use client";
 
+import { BriefcaseBusiness, ExternalLink, Info } from "lucide-react";
 import { type CSSProperties, useMemo, useState } from "react";
 import {
   PolarAngleAxis,
@@ -114,6 +115,21 @@ export function DecisionStudio() {
             <strong>{selected.composite.toFixed(1).replace(".", ",")}</strong>
             <span>ĐIỂM TỔNG HỢP<br />RUBRIC / 100</span>
           </div>
+          <section className="dossier__demand" aria-label={`Ảnh chụp nhu cầu tuyển dụng gần ${selected.code}`}>
+            <div className="dossier__demand-heading">
+              <span><BriefcaseBusiness aria-hidden="true" /> NHU CẦU QUAN SÁT</span>
+              <span data-fidelity={selected.demand.fidelity}>{selected.demand.fidelity}</span>
+            </div>
+            <div className="dossier__demand-value">
+              <strong>{selected.demand.count}</strong>
+              <span>{selected.demand.role}<small>{selected.demand.geography}</small></span>
+            </div>
+            <a href={selected.demand.sourceUrl} target="_blank" rel="noreferrer">
+              <span>{selected.demand.platform} · snapshot {selected.demand.observedAt}</span>
+              <ExternalLink aria-hidden="true" />
+            </a>
+            <p>{selected.demand.note}</p>
+          </section>
           <p className="dossier__verdict">{selected.verdict}</p>
           <ul className="dossier__notes">
             <li>{selected.feasibility}</li>
@@ -190,7 +206,7 @@ export function DecisionStudio() {
 
       <div className="table-wrap" tabIndex={0} aria-label="Ma trận 12 chương trình, có thể cuộn ngang">
         <table className="data-table">
-          <caption className="sr-only">Ma trận quyết định 12 chương trình, năm tiêu chí và vùng tuyển sinh</caption>
+          <caption className="sr-only">Ma trận quyết định 12 chương trình, năm tiêu chí, ảnh chụp tin tuyển dụng và vùng tuyển sinh</caption>
           <thead>
             <tr>
               <th scope="col">Chương trình</th>
@@ -199,6 +215,7 @@ export function DecisionStudio() {
               <th scope="col">Sở thích</th>
               <th scope="col">Quốc tế</th>
               <th scope="col">WLB</th>
+              <th scope="col">Tin tuyển quan sát</th>
               <th scope="col">Vùng tuyển sinh</th>
             </tr>
           </thead>
@@ -224,12 +241,22 @@ export function DecisionStudio() {
                 <td className="score-cell">{program.scores["Phù hợp sở thích"]}</td>
                 <td className="score-cell">{program.scores["Quốc tế · FDI"]}</td>
                 <td className="score-cell">{program.scores["Work-life balance"]}</td>
+                <td>
+                  <a className="demand-cell" href={program.demand.sourceUrl} target="_blank" rel="noreferrer">
+                    <strong>{program.demand.count}</strong>
+                    <span>{program.demand.role}<small>{program.demand.geography} · {program.demand.observedAt} · {program.demand.fidelity}</small></span>
+                  </a>
+                </td>
                 <td>{program.feasibility}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <p className="demand-method-note">
+        <Info aria-hidden="true" />
+        <span><strong>Cách đọc:</strong> đây là số tin hiển thị của một truy vấn nghề đại diện tại ngày ghi nhận, không phải số người cần tuyển, xác suất có việc hay thống kê riêng của chương trình. Nhiều chương trình dùng chung một lối ra nên không cộng các số trong bảng.</span>
+      </p>
     </div>
   );
 }
