@@ -52,6 +52,14 @@ describe("readMutationJson", () => {
     await expect(readMutationJson(request)).resolves.toEqual({ body: "ok" });
   });
 
+  it("rejects a missing origin when Host does not produce an origin", async () => {
+    const request = mutationRequest({ "content-type": "application/json" });
+
+    await expect(readMutationJson(request)).rejects.toMatchObject({
+      code: "BAD_ORIGIN",
+    } satisfies Partial<RequestSecurityError>);
+  });
+
   it("rejects a foreign origin", async () => {
     const request = mutationRequest({
       origin: "https://attacker.test",

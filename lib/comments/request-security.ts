@@ -55,7 +55,10 @@ function getHostOrigin(request: Request): string | null {
 
 export function requireSameOrigin(request: Request): void {
   const origin = request.headers.get("origin");
-  if (origin !== new URL(request.url).origin && origin !== getHostOrigin(request)) {
+  if (
+    origin === null ||
+    (origin !== new URL(request.url).origin && origin !== getHostOrigin(request))
+  ) {
     throw new RequestSecurityError("BAD_ORIGIN");
   }
 }
