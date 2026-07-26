@@ -398,14 +398,21 @@ export type SalaryCareerGroup = {
   id: string;
   label: string;
   thesis: string;
+  keywords: string[];
   benchmarks: {
     role: string;
     confidence: string;
+    keywords: string[];
     source: string;
     sourceUrl: string;
     locator: string;
     scope: string;
-    bands: { experience: string; value: string }[];
+    bands: {
+      experience: string;
+      value: string;
+      minYears: number;
+      maxYears: number | null;
+    }[];
     note: string;
   }[];
 };
@@ -415,20 +422,22 @@ export const salaryCareerGroups: SalaryCareerGroup[] = [
     id: "embedded",
     label: "Nhúng / firmware",
     thesis: "Nguồn trực tiếp nhất là bảng median Embedded Engineer của ITviec. Đây là ảnh chụp thị trường, không phải lời hứa lương cho sinh viên của một chương trình cụ thể.",
+    keywords: ["embedded", "firmware", "nhúng", "aiot", "iot", "it-e7", "et-e4", "et1"],
     benchmarks: [
       {
         role: "Embedded Engineer",
         confidence: "DIRECT · MEDIAN",
+        keywords: ["embedded engineer", "firmware engineer", "kỹ sư nhúng", "aiot", "iot", "it-e7", "et-e4", "et1"],
         source: "ITviec Vietnam IT Salary & Recruitment Market 2025–2026",
         sourceUrl: "https://itviec.com/report/vietnam-it-salary-and-recruitment-market",
         locator: "Software Development → Embedded Engineer",
         scope: "Việt Nam · triệu VND/tháng · nguồn không nêu rõ gross/net hoặc bonus",
         bands: [
-          { experience: "< 1 năm", value: "21,4" },
-          { experience: "1–2 năm", value: "23,9" },
-          { experience: "3–4 năm", value: "28,4" },
-          { experience: "5–8 năm", value: "39,4" },
-          { experience: "> 8 năm", value: "60,65" },
+          { experience: "< 1 năm", value: "21,4", minYears: 0, maxYears: 1 },
+          { experience: "1–2 năm", value: "23,9", minYears: 1, maxYears: 3 },
+          { experience: "3–4 năm", value: "28,4", minYears: 3, maxYears: 5 },
+          { experience: "5–8 năm", value: "39,4", minYears: 5, maxYears: 9 },
+          { experience: "> 8 năm", value: "60,65", minYears: 9, maxYears: null },
         ],
         note: "Median theo nhóm kinh nghiệm; không dùng để dự báo thu nhập cá nhân hoặc cộng thêm phụ cấp.",
       },
@@ -438,30 +447,33 @@ export const salaryCareerGroups: SalaryCareerGroup[] = [
     id: "software-ai",
     label: "Software / AI",
     thesis: "Manpower công bố dải lương cơ bản gross theo hai nhóm kinh nghiệm. Nhóm “dưới 5 năm” rất rộng và tuyệt đối không được gọi là fresher.",
+    keywords: ["software", "phần mềm", "ai", "ml", "machine learning", "it-e7", "mi1"],
     benchmarks: [
       {
         role: "AI/ML Engineer",
         confidence: "DIRECT",
+        keywords: ["ai engineer", "ml engineer", "machine learning", "trí tuệ nhân tạo", "data", "it-e7", "mi1"],
         source: "Manpower Vietnam Salary Guide 2026",
         sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
         locator: "Trang 22",
         scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
         bands: [
-          { experience: "Dưới 5 năm", value: "1.700–2.700 USD" },
-          { experience: "Từ 5 năm", value: "2.700–4.600 USD" },
+          { experience: "Dưới 5 năm", value: "1.700–2.700 USD", minYears: 0, maxYears: 5 },
+          { experience: "Từ 5 năm", value: "2.700–4.600 USD", minYears: 5, maxYears: null },
         ],
         note: "Dải theo chức danh và thâm niên của nguồn; không phản ánh xác suất tìm được việc AI entry-level.",
       },
       {
         role: "Full-stack Developer",
         confidence: "ADJACENT · SOFTWARE",
+        keywords: ["full-stack", "full stack", "software engineer", "developer", "lập trình viên", "it-e7", "mi1"],
         source: "Manpower Vietnam Salary Guide 2026",
         sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
         locator: "Trang 22",
         scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
         bands: [
-          { experience: "Dưới 5 năm", value: "1.700–2.700 USD" },
-          { experience: "Từ 5 năm", value: "2.700–4.600 USD" },
+          { experience: "Dưới 5 năm", value: "1.700–2.700 USD", minYears: 0, maxYears: 5 },
+          { experience: "Từ 5 năm", value: "2.700–4.600 USD", minYears: 5, maxYears: null },
         ],
         note: "Trực tiếp cho full-stack, chỉ là benchmark lân cận khi nói về Software Engineer nói chung.",
       },
@@ -471,30 +483,33 @@ export const salaryCareerGroups: SalaryCareerGroup[] = [
     id: "cyber",
     label: "An ninh mạng",
     thesis: "Các chức danh cyber khác nhau rất mạnh về thâm niên và điều kiện làm việc. Security Architect không phải vị trí đầu vào; DevSecOps là nhãn gộp lân cận.",
+    keywords: ["cyber", "cybersecurity", "security", "an ninh mạng", "it-e15"],
     benchmarks: [
       {
         role: "Security Architect",
         confidence: "DIRECT · SECTOR-SPECIFIC",
+        keywords: ["security architect", "kiến trúc sư bảo mật", "cybersecurity", "an ninh mạng", "it-e15"],
         source: "Manpower Vietnam Salary Guide 2026",
         sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
         locator: "Trang 10 · Banking & Financial Services",
         scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
         bands: [
-          { experience: "Dưới 5 năm", value: "1.900–3.100 USD" },
-          { experience: "Từ 5 năm", value: "3.100–4.600 USD" },
+          { experience: "Dưới 5 năm", value: "1.900–3.100 USD", minYears: 0, maxYears: 5 },
+          { experience: "Từ 5 năm", value: "3.100–4.600 USD", minYears: 5, maxYears: null },
         ],
         note: "Vai trò kiến trúc và phạm vi ngân hàng–tài chính; không đại diện cho SOC analyst mới vào nghề.",
       },
       {
         role: "DevOps / DevSecOps Engineer",
         confidence: "ADJACENT",
+        keywords: ["devops", "devsecops", "cloud security", "security engineer", "an ninh mạng", "it-e15"],
         source: "Manpower Vietnam Salary Guide 2026",
         sourceUrl: "https://www.manpower.com.vn/vi/insights/vietnam-salary-guide/2026",
         locator: "Trang 23 · Digital & Technology",
         scope: "Việt Nam · USD/tháng · lương cơ bản gross, chưa gồm thưởng",
         bands: [
-          { experience: "Dưới 5 năm", value: "1.500–2.700 USD" },
-          { experience: "Từ 5 năm", value: "2.700–4.200 USD" },
+          { experience: "Dưới 5 năm", value: "1.500–2.700 USD", minYears: 0, maxYears: 5 },
+          { experience: "Từ 5 năm", value: "2.700–4.200 USD", minYears: 5, maxYears: null },
         ],
         note: "Nhãn gộp DevOps/DevSecOps, không phải dải riêng cho toàn bộ thị trường an ninh mạng.",
       },
