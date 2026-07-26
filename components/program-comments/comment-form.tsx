@@ -76,10 +76,11 @@ export function CommentForm({ programCode, onPublished, onStatusChange }: Commen
     }
 
     const submittedProgramCode = programCode;
+    const submittedBodyMarkdown = draft.bodyMarkdown;
     const input: BrowserCreateCommentInput = {
       programCode: submittedProgramCode,
       displayName: draft.displayName,
-      bodyMarkdown: draft.bodyMarkdown,
+      bodyMarkdown: submittedBodyMarkdown,
       honeypot,
       formStartedAt,
     };
@@ -91,7 +92,9 @@ export function CommentForm({ programCode, onPublished, onStatusChange }: Commen
 
     try {
       const result = await publishComment(input);
-      setDraft((current) => ({ ...current, bodyMarkdown: "" }));
+      setDraft((current) =>
+        current.bodyMarkdown === submittedBodyMarkdown ? { ...current, bodyMarkdown: "" } : current,
+      );
       setHoneypot("");
       setFormStartedAt(Date.now());
       setMobilePane("compose");

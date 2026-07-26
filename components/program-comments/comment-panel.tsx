@@ -46,6 +46,40 @@ function mergeOlderComments(current: PublicComment[], older: PublicComment[]): P
   return [...current, ...older.filter((comment) => !knownIds.has(comment.id))];
 }
 
+type ConfirmedCommentRevision = {
+  programCode: string;
+  revision: number;
+};
+
+function reconcileFirstPageComments(
+  previous: PublicComment[],
+  fresh: PublicComment[],
+  programCode: string,
+  requestStartRevision: number,
+  confirmedRevisions: Map<string, ConfirmedCommentRevision>,
+): PublicComment[] {
+  const freshIds = new Set(fresh.map((comment) => comment.id));
+  const locallyConfirmedAfterRequest = previous.filter((comment) => {
+    const confirmation = confirmedRevisions.get(comment.id);
+    return (
+      confirmation?.programCode === programCode &&
+      confirmation.revision > requestStartRevision &&
+      !freshIds.has(comment.id)
+    );
+  });
+
+  for (const [commentId, confirmation] of confirmedRevisions) {
+    if (
+      confirmation.programCode === programCode &&
+      (confirmation.revision <= requestStartRevision || freshIds.has(commentId))
+    ) {
+      confirmedRevisions.delete(commentId);
+    }
+  }
+
+  return [...locallyConfirmedAfterRequest, ...fresh];
+}
+
 export function CommentPanel({ program, opener, onClose, onVisibleCountChange }: CommentPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const loadControllerRef = useRef<AbortController | null>(null);
@@ -53,12 +87,25 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
   const scrollLockedRef = useRef(false);
   const lastOpenerRef = useRef<HTMLButtonElement | null>(null);
   const activeProgramCodeRef = useRef<string | null>(null);
-  const confirmedCommentIdsRef = useRef(new Set<string>());
+  const confirmedCommentRevisionsRef = useRef(new Map<string, ConfirmedCommentRevision>());
   const visibleCountsRef = useRef<Record<string, number>>({});
-  const countRevisionsRef = useRef<Record<string, number>>({});
+  const publicationRevisionsRef = useRef<Record<string, number>>({});
+  const programStatesRef = useRef<Record<string, ProgramCommentState>>({});
   const [programStates, setProgramStates] = useState<Record<string, ProgramCommentState>>({});
   const [statusMessage, setStatusMessage] = useState("");
   const activeState = program ? programStates[program.code] ?? emptyProgramState : emptyProgramState;
+
+  const updateProgramState = useCallback(
+    (programCode: string, update: (previous: ProgramCommentState) => ProgramCommentState) => {
+      const current = programStatesRef.current;
+      const nextState = update(current[programCode] ?? emptyProgramState);
+      const next = { ...current, [programCode]: nextState };
+      programStatesRef.current = next;
+      setProgramStates(next);
+      return nextState;
+    },
+    [],
+  );
 
   const lockBodyScroll = useCallback(() => {
     if (scrollLockedRef.current) return;
@@ -86,17 +133,14 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
     async (programCode: string) => {
       loadControllerRef.current?.abort();
       const controller = new AbortController();
-      const countRevision = countRevisionsRef.current[programCode] ?? 0;
+      const requestStartRevision = publicationRevisionsRef.current[programCode] ?? 0;
       loadControllerRef.current = controller;
-      setProgramStates((current) => ({
-        ...current,
-        [programCode]: {
-          ...(current[programCode] ?? emptyProgramState),
-          phase: "loading",
-          error: "",
-          isLoadingMore: false,
-          loadMoreError: "",
-        },
+      updateProgramState(programCode, (previous) => ({
+        ...previous,
+        phase: "loading",
+        error: "",
+        isLoadingMore: false,
+        loadMoreError: "",
       }));
       setProgramStatus(programCode, `Đang tải bình luận về ${programCode}…`);
 
@@ -105,55 +149,46 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
         if (controller.signal.aborted) return;
 
         const resolvedVisibleCount =
-          (countRevisionsRef.current[programCode] ?? 0) === countRevision
+          (publicationRevisionsRef.current[programCode] ?? 0) === requestStartRevision
             ? page.visibleCount
             : visibleCountsRef.current[programCode] ?? page.visibleCount;
         visibleCountsRef.current[programCode] = resolvedVisibleCount;
-        setProgramStates((current) => {
-          const previous = current[programCode] ?? emptyProgramState;
-          const pageIds = new Set(page.comments.map((comment) => comment.id));
-          const confirmedComments = previous.comments.filter(
-            (comment) => confirmedCommentIdsRef.current.has(comment.id) && !pageIds.has(comment.id),
-          );
-          for (const comment of page.comments) confirmedCommentIdsRef.current.delete(comment.id);
-
-          return {
-            ...current,
-            [programCode]: {
-              ...page,
-              comments: [...confirmedComments, ...page.comments],
-              visibleCount: resolvedVisibleCount,
-              phase: "ready",
-              error: "",
-              isLoadingMore: false,
-              loadMoreError: "",
-            },
-          };
-        });
-        onVisibleCountChange(programCode, resolvedVisibleCount);
+        const nextState = updateProgramState(programCode, (previous) => ({
+          ...page,
+          comments: reconcileFirstPageComments(
+            previous.comments,
+            page.comments,
+            programCode,
+            requestStartRevision,
+            confirmedCommentRevisionsRef.current,
+          ),
+          visibleCount: resolvedVisibleCount,
+          phase: "ready",
+          error: "",
+          isLoadingMore: false,
+          loadMoreError: "",
+        }));
+        onVisibleCountChange(programCode, nextState.visibleCount);
         setProgramStatus(
           programCode,
-          page.visibleCount === 0
+          nextState.comments.length === 0
             ? `Chưa có bình luận về ${programCode}.`
-            : `Đã tải ${page.comments.length} bình luận về ${programCode}.`,
+            : `Đã tải ${nextState.comments.length} bình luận về ${programCode}.`,
         );
       } catch (error) {
         if (isCommentRequestAbort(error)) return;
         const message = loadingErrorMessage(error);
-        setProgramStates((current) => ({
-          ...current,
-          [programCode]: {
-            ...(current[programCode] ?? emptyProgramState),
-            phase: "error",
-            error: message,
-            isLoadingMore: false,
-            loadMoreError: "",
-          },
+        updateProgramState(programCode, (previous) => ({
+          ...previous,
+          phase: "error",
+          error: message,
+          isLoadingMore: false,
+          loadMoreError: "",
         }));
         setProgramStatus(programCode, message);
       }
     },
-    [onVisibleCountChange, setProgramStatus],
+    [onVisibleCountChange, setProgramStatus, updateProgramState],
   );
 
   useLayoutEffect(() => {
@@ -215,25 +250,20 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
 
   function handlePublished(result: { comment: PublicComment; visibleCount: number }) {
     const programCode = result.comment.programCode;
-    confirmedCommentIdsRef.current.add(result.comment.id);
+    const revision = (publicationRevisionsRef.current[programCode] ?? 0) + 1;
+    publicationRevisionsRef.current[programCode] = revision;
+    confirmedCommentRevisionsRef.current.set(result.comment.id, { programCode, revision });
     visibleCountsRef.current[programCode] = result.visibleCount;
-    countRevisionsRef.current[programCode] = (countRevisionsRef.current[programCode] ?? 0) + 1;
-    setProgramStates((current) => {
-      const previous = current[programCode] ?? emptyProgramState;
-      return {
-        ...current,
-        [programCode]: {
-          ...previous,
-          comments: [result.comment, ...previous.comments.filter((comment) => comment.id !== result.comment.id)],
-          visibleCount: result.visibleCount,
-          phase: previous.phase === "loading" ? "loading" : "ready",
-          error: "",
-          isLoadingMore: false,
-          loadMoreError: "",
-        },
-      };
-    });
-    onVisibleCountChange(programCode, result.visibleCount);
+    const nextState = updateProgramState(programCode, (previous) => ({
+      ...previous,
+      comments: [result.comment, ...previous.comments.filter((comment) => comment.id !== result.comment.id)],
+      visibleCount: result.visibleCount,
+      phase: previous.phase,
+      error: previous.error,
+      isLoadingMore: false,
+      loadMoreError: "",
+    }));
+    onVisibleCountChange(programCode, nextState.visibleCount);
   }
 
   async function handleLoadMore() {
@@ -242,15 +272,12 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
     const cursor = activeState.nextCursor;
     loadControllerRef.current?.abort();
     const controller = new AbortController();
-    const countRevision = countRevisionsRef.current[programCode] ?? 0;
+    const requestStartRevision = publicationRevisionsRef.current[programCode] ?? 0;
     loadControllerRef.current = controller;
-    setProgramStates((current) => ({
-      ...current,
-      [programCode]: {
-        ...(current[programCode] ?? emptyProgramState),
-        isLoadingMore: true,
-        loadMoreError: "",
-      },
+    updateProgramState(programCode, (previous) => ({
+      ...previous,
+      isLoadingMore: true,
+      loadMoreError: "",
     }));
     setProgramStatus(programCode, `Đang tải thêm bình luận về ${programCode}…`);
 
@@ -258,39 +285,30 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
       const page = await fetchComments(programCode, cursor, controller.signal);
       if (controller.signal.aborted) return;
       const resolvedVisibleCount =
-        (countRevisionsRef.current[programCode] ?? 0) === countRevision
+        (publicationRevisionsRef.current[programCode] ?? 0) === requestStartRevision
           ? page.visibleCount
           : visibleCountsRef.current[programCode] ?? page.visibleCount;
       visibleCountsRef.current[programCode] = resolvedVisibleCount;
 
-      setProgramStates((current) => {
-        const previous = current[programCode] ?? emptyProgramState;
-        return {
-          ...current,
-          [programCode]: {
-            ...previous,
-            comments: mergeOlderComments(previous.comments, page.comments),
-            nextCursor: page.nextCursor,
-            visibleCount: resolvedVisibleCount,
-            phase: "ready",
-            error: "",
-            isLoadingMore: false,
-            loadMoreError: "",
-          },
-        };
-      });
-      onVisibleCountChange(programCode, resolvedVisibleCount);
-      setProgramStatus(programCode, `Đã tải thêm ${page.comments.length} bình luận về ${programCode}.`);
+      const nextState = updateProgramState(programCode, (previous) => ({
+        ...previous,
+        comments: mergeOlderComments(previous.comments, page.comments),
+        nextCursor: page.nextCursor,
+        visibleCount: resolvedVisibleCount,
+        phase: "ready",
+        error: "",
+        isLoadingMore: false,
+        loadMoreError: "",
+      }));
+      onVisibleCountChange(programCode, nextState.visibleCount);
+      setProgramStatus(programCode, `Đã tải thêm ${nextState.comments.length} bình luận về ${programCode}.`);
     } catch (error) {
       if (isCommentRequestAbort(error)) return;
       const message = loadingErrorMessage(error);
-      setProgramStates((current) => ({
-        ...current,
-        [programCode]: {
-          ...(current[programCode] ?? emptyProgramState),
-          isLoadingMore: false,
-          loadMoreError: message,
-        },
+      updateProgramState(programCode, (previous) => ({
+        ...previous,
+        isLoadingMore: false,
+        loadMoreError: message,
       }));
       setProgramStatus(programCode, message);
     }
