@@ -39,10 +39,14 @@ async function readBoundedBody(request: Request): Promise<string> {
   }
 }
 
-export async function readMutationJson(request: Request): Promise<unknown> {
+export function requireSameOrigin(request: Request): void {
   if (request.headers.get("origin") !== new URL(request.url).origin) {
     throw new RequestSecurityError("BAD_ORIGIN");
   }
+}
+
+export async function readMutationJson(request: Request): Promise<unknown> {
+  requireSameOrigin(request);
 
   const contentType = request.headers.get("content-type")?.split(";", 1)[0]?.trim().toLowerCase();
   if (contentType !== "application/json") {
