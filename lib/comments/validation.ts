@@ -106,10 +106,10 @@ export function validateReportInput(value: unknown): ReportCommentInput {
     throw new ValidationError("Lý do báo cáo không hợp lệ.", "reason");
   }
 
-  if (input.detail !== null && typeof input.detail !== "string") {
+  if (input.detail !== undefined && input.detail !== null && typeof input.detail !== "string") {
     throw new ValidationError("Chi tiết báo cáo không hợp lệ.", "detail");
   }
-  const detail = input.detail === null ? null : normalizeText(input.detail);
+  const detail = input.detail === undefined || input.detail === null ? null : normalizeText(input.detail);
   if (detail && unicodeLength(detail) > MAX_REPORT_DETAIL_LENGTH) {
     throw new ValidationError("Chi tiết báo cáo không được quá 500 ký tự Unicode.", "detail");
   }

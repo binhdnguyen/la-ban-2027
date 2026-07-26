@@ -151,6 +151,17 @@ describe("AdminLogin", () => {
 });
 
 describe("ModerationClient", () => {
+  it("renders a valid 60-character unbroken display name in a dedicated wrapping element", async () => {
+    const longName = "A".repeat(60);
+    clientMocks.fetchAdminComments.mockResolvedValueOnce(
+      page([{ ...comment("visible"), displayName: longName }]),
+    );
+    await render(<ModerationClient programCodes={["IT-E7"]} />);
+    await flushReact();
+
+    expect(document.querySelector(".moderation-card__identity h3")?.textContent).toBe(longName);
+  });
+
   it("aborts and ignores an old response when a filter changes", async () => {
     const oldRequest = deferred<AdminCommentPage>();
     const newRequest = deferred<AdminCommentPage>();
@@ -182,6 +193,58 @@ describe("ModerationClient", () => {
 
     expect(document.body.textContent).toContain("00000000-0000-4000-8000-000000000002");
     expect(document.body.textContent).not.toContain("00000000-0000-4000-8000-000000000003");
+  });
+
+  it("tracks concurrent moderation actions independently by comment", async () => {
+    const pendingA = deferred<void>();
+    const pendingB = deferred<void>();
+    const commentA = comment("visible", "00000000-0000-4000-8000-000000000006");
+    const commentB = comment("visible", "00000000-0000-4000-8000-000000000007");
+    clientMocks.fetchAdminComments.mockResolvedValue(page([commentA, commentB]));
+    clientMocks.updateAdminCommentStatus
+      .mockReturnValueOnce(pendingA.promise)
+      .mockReturnValueOnce(pendingB.promise);
+    await render(<ModerationClient programCodes={["IT-E7"]} />);
+    await flushReact();
+
+    const inputA = setInput(`#hide-reason-${commentA.id}`, "Ẩn bình luận A");
+    const inputB = setInput(`#hide-reason-${commentB.id}`, "Ẩn bình luận B");
+    const formA = inputA.closest("form");
+    const formB = inputB.closest("form");
+    const buttonA = formA?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const buttonB = formB?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!formA || !formB || !buttonA || !buttonB) throw new Error("Expected moderation forms");
+
+    await act(async () => {
+      formA.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      await Promise.resolve();
+    });
+    expect(buttonA.disabled).toBe(true);
+
+    await act(async () => {
+      formB.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      await Promise.resolve();
+    });
+    expect(buttonA.disabled).toBe(true);
+    expect(buttonB.disabled).toBe(true);
+    act(() => buttonA.click());
+    expect(clientMocks.updateAdminCommentStatus).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      pendingA.resolve();
+      await pendingA.promise;
+    });
+    await flushReact();
+    expect(buttonA.disabled).toBe(false);
+    expect(buttonB.disabled).toBe(true);
+
+    await act(async () => {
+      pendingB.resolve();
+      await pendingB.promise;
+    });
+    await flushReact();
+    expect(buttonA.disabled).toBe(false);
+    expect(buttonB.disabled).toBe(false);
   });
 
   it("does not change a card to hidden before the PATCH succeeds", async () => {

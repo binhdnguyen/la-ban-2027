@@ -157,7 +157,7 @@ export function CommentList({
           <li className="comment-item" key={comment.id}>
             <article>
               <header className="comment-item__meta">
-                <strong>{comment.displayName ?? "Ẩn danh"}</strong>
+                <strong className="comment-item__author">{comment.displayName ?? "Ẩn danh"}</strong>
                 <time dateTime={comment.createdAt}>{dateFormatter.format(new Date(comment.createdAt))}</time>
               </header>
               <MarkdownContent markdown={comment.bodyMarkdown} />

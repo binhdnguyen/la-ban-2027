@@ -4,6 +4,8 @@ import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
 const clientMocks = vi.hoisted(() => ({
   fetchComments: vi.fn(),
   publishComment: vi.fn(),
@@ -51,8 +53,12 @@ function comment(programCode: string, id = `${programCode}-comment`): PublicComm
   };
 }
 
-function page(comments: PublicComment[], visibleCount = comments.length): CommentPage {
-  return { comments, visibleCount, nextCursor: null };
+function page(
+  comments: PublicComment[],
+  visibleCount = comments.length,
+  nextCursor: string | null = null,
+): CommentPage {
+  return { comments, visibleCount, nextCursor };
 }
 
 let root: Root | null = null;
@@ -153,7 +159,49 @@ describe("CommentForm async draft handling", () => {
   });
 });
 
+describe("CommentPanel display names", () => {
+  it("renders a valid 60-character unbroken display name in a dedicated wrapping element", async () => {
+    const longName = "A".repeat(60);
+    clientMocks.fetchComments.mockResolvedValueOnce(
+      page([{ ...comment(programA.code), displayName: longName }]),
+    );
+    await render(
+      <CommentPanel program={programA} opener={null} onClose={vi.fn()} onVisibleCountChange={vi.fn()} />,
+    );
+    await flushReact();
+
+    expect(document.querySelector(".comment-item__author")?.textContent).toBe(longName);
+  });
+});
+
 describe("CommentPanel request races", () => {
+  it("announces only the deduplicated comments added by the next page", async () => {
+    const existing = comment(programA.code, "existing-comment");
+    const added = comment(programA.code, "added-comment");
+    clientMocks.fetchComments
+      .mockResolvedValueOnce(page([existing], 2, "next-page"))
+      .mockResolvedValueOnce(page([existing, added], 2));
+    await render(
+      <CommentPanel program={programA} opener={null} onClose={vi.fn()} onVisibleCountChange={vi.fn()} />,
+    );
+    await flushReact();
+
+    const loadMoreButton = [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+      (button) => button.textContent === "Xem thêm",
+    );
+    if (!loadMoreButton) throw new Error("Expected load-more button");
+    await act(async () => {
+      loadMoreButton.click();
+      await Promise.resolve();
+    });
+    await flushReact();
+
+    expect(document.querySelector('[aria-live="polite"]')?.textContent).toContain(
+      `Đã tải thêm 1 bình luận về ${programA.code}.`,
+    );
+    expect(document.querySelectorAll(".comment-item")).toHaveLength(2);
+  });
+
   it("keeps a list-load error and retry after a successful publish", async () => {
     clientMocks.fetchComments.mockRejectedValueOnce(new Error("offline"));
     clientMocks.publishComment.mockResolvedValueOnce({

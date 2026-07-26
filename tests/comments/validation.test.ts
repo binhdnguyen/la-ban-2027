@@ -81,6 +81,28 @@ describe("validateReportInput", () => {
     });
   });
 
+  it("normalizes an omitted detail to null for a standard reason", () => {
+    expect(validateReportInput({ reason: "spam", honeypot: "" })).toEqual({
+      reason: "spam",
+      detail: null,
+      honeypot: "",
+    });
+  });
+
+  it("normalizes an explicit null detail to null for a standard reason", () => {
+    expect(validateReportInput({ reason: "harmful", detail: null, honeypot: "" })).toEqual({
+      reason: "harmful",
+      detail: null,
+      honeypot: "",
+    });
+  });
+
+  it("requires a nonempty detail when the reason is other", () => {
+    expect(() => validateReportInput({ reason: "other", honeypot: "" })).toThrowError(
+      /vui lòng nhập chi tiết/i,
+    );
+  });
+
   it("rejects an unsupported reason", () => {
     expect(() => validateReportInput({ reason: "dislike", detail: "", honeypot: "" })).toThrow();
   });

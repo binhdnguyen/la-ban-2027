@@ -70,7 +70,8 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
   const [pageError, setPageError] = useState<string | null>(null);
   const [hideReasons, setHideReasons] = useState<Record<string, string>>({});
   const [actionError, setActionError] = useState<ActionError>(null);
-  const [activeActionId, setActiveActionId] = useState<string | null>(null);
+  const activeActionIdsRef = useRef(new Set<string>());
+  const [activeActionIds, setActiveActionIds] = useState<ReadonlySet<string>>(() => new Set());
   const [restoreConfirmationId, setRestoreConfirmationId] = useState<string | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
   const requestIdRef = useRef(0);
@@ -155,7 +156,9 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
   }, [loadPage]);
 
   async function changeStatus(comment: AdminComment, status: AdminCommentStatus, reason?: string) {
-    setActiveActionId(comment.id);
+    if (activeActionIdsRef.current.has(comment.id)) return;
+    activeActionIdsRef.current.add(comment.id);
+    setActiveActionIds(new Set(activeActionIdsRef.current));
     setActionError(null);
 
     try {
@@ -176,7 +179,8 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
         setActionError({ id: comment.id, message: unavailableMessage(error) });
       }
     } finally {
-      setActiveActionId(null);
+      activeActionIdsRef.current.delete(comment.id);
+      setActiveActionIds(new Set(activeActionIdsRef.current));
     }
   }
 
@@ -260,12 +264,12 @@ export function ModerationClient({ programCodes }: ModerationClientProps) {
         ) : null}
         {comments.map((comment) => {
           const actionErrorForComment = actionError?.id === comment.id ? actionError.message : null;
-          const isActing = activeActionId === comment.id;
+          const isActing = activeActionIds.has(comment.id);
           const showingRestoreConfirmation = restoreConfirmationId === comment.id;
           return (
             <article className="moderation-card" key={comment.id}>
               <header className="moderation-card__header">
-                <div>
+                <div className="moderation-card__identity">
                   <p className="eyebrow">{comment.programCode}</p>
                   <h3>{comment.displayName?.trim() || "Người dùng ẩn danh"}</h3>
                   <time dateTime={comment.createdAt}>Đăng lúc {timeLabel(comment.createdAt)}</time>

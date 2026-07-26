@@ -329,9 +329,12 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
           : visibleCountsRef.current[programCode] ?? page.visibleCount;
       visibleCountsRef.current[programCode] = resolvedVisibleCount;
 
-      const nextState = updateProgramState(programCode, (previous) => ({
-        ...previous,
-        comments: mergeOlderComments(previous.comments, page.comments),
+      const previousState = programStatesRef.current[programCode] ?? emptyProgramState;
+      const comments = mergeOlderComments(previousState.comments, page.comments);
+      const addedCount = comments.length - previousState.comments.length;
+      const nextState = updateProgramState(programCode, () => ({
+        ...previousState,
+        comments,
         nextCursor: page.nextCursor,
         visibleCount: resolvedVisibleCount,
         phase: "ready",
@@ -340,7 +343,7 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
         loadMoreError: "",
       }));
       onVisibleCountChange(programCode, nextState.visibleCount);
-      setProgramStatus(programCode, `Đã tải thêm ${nextState.comments.length} bình luận về ${programCode}.`);
+      setProgramStatus(programCode, `Đã tải thêm ${addedCount} bình luận về ${programCode}.`);
     } catch (error) {
       if (isCommentRequestAbort(error)) return;
       const message = loadingErrorMessage(error);

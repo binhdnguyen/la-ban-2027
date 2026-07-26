@@ -538,8 +538,9 @@
   .comment-list > ol { display: grid; gap: .8rem; list-style: none; }
   .comment-item { min-width: 0; }
   .comment-item > article { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-left: 4px solid var(--school-color, var(--iris)); background: var(--surface); }
-  .comment-item__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
-  .comment-item__meta strong { font-family: var(--font-display); }
+  .comment-item__meta { display: flex; min-width: 0; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
+  .comment-item__meta > * { min-width: 0; }
+  .comment-item__author { max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-display); }
   .comment-item__meta time { color: var(--ink-soft); font: 500 .68rem var(--font-mono); }
   .comment-list__more { justify-self: center; min-width: 132px; }
 
@@ -1161,8 +1162,9 @@
   .moderation-list { display: grid; gap: 1rem; min-width: 0; }
   .moderation-state { padding: 1rem; border-left: 4px solid var(--iris); background: var(--surface-2); color: var(--ink-soft); }
   .moderation-card { min-width: 0; padding: clamp(1rem, 2.4vw, 1.5rem); border: 1px solid var(--line); border-left: 5px solid var(--iris); background: var(--surface); }
-  .moderation-card__header { display: flex; justify-content: space-between; gap: 1rem; align-items: start; padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
-  .moderation-card__header h3 { margin-top: .28rem; font-size: 1.35rem; }
+  .moderation-card__header { display: flex; min-width: 0; justify-content: space-between; gap: 1rem; align-items: start; padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
+  .moderation-card__identity { min-width: 0; max-width: 100%; }
+  .moderation-card__identity h3 { max-width: 100%; margin-top: .28rem; overflow-wrap: anywhere; font-size: 1.35rem; }
   .moderation-card__header time { display: block; margin-top: .45rem; color: var(--ink-soft); font: 500 .68rem var(--font-mono); }
   .moderation-status { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .4rem; min-height: 30px; padding: .28rem .5rem; border: 1px solid currentColor; font: 700 .65rem var(--font-mono); }
   .moderation-status svg { width: 15px; height: 15px; }
