@@ -39,8 +39,23 @@ async function readBoundedBody(request: Request): Promise<string> {
   }
 }
 
+function getHostOrigin(request: Request): string | null {
+  const host = request.headers.get("host");
+  const protocol = new URL(request.url).protocol;
+  if (!host || (protocol !== "http:" && protocol !== "https:")) {
+    return null;
+  }
+
+  try {
+    return new URL(`${protocol}//${host}`).origin;
+  } catch {
+    return null;
+  }
+}
+
 export function requireSameOrigin(request: Request): void {
-  if (request.headers.get("origin") !== new URL(request.url).origin) {
+  const origin = request.headers.get("origin");
+  if (origin !== new URL(request.url).origin && origin !== getHostOrigin(request)) {
     throw new RequestSecurityError("BAD_ORIGIN");
   }
 }

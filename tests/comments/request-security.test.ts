@@ -38,6 +38,20 @@ describe("readMutationJson", () => {
     await expect(readMutationJson(request)).resolves.toEqual({ body: "ok" });
   });
 
+  it("accepts a browser origin when Next normalizes the request URL host", async () => {
+    const request = new Request("http://localhost:3101/api/comments", {
+      method: "POST",
+      headers: {
+        origin: "http://127.0.0.1:3101",
+        host: "127.0.0.1:3101",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ body: "ok" }),
+    });
+
+    await expect(readMutationJson(request)).resolves.toEqual({ body: "ok" });
+  });
+
   it("rejects a foreign origin", async () => {
     const request = mutationRequest({
       origin: "https://attacker.test",
