@@ -890,32 +890,40 @@
   .university-shortlist__school > header > span { color: var(--school-color); font: 800 .72rem var(--font-mono); letter-spacing: .14em; }
   .university-shortlist__school > header h4 { margin-top: .45rem; font: 800 clamp(1.25rem, 2vw, 1.7rem)/1.05 var(--font-display); letter-spacing: -.025em; }
   .university-shortlist__school > header p { margin-top: .7rem; color: var(--ink-soft); font-size: .78rem; }
-  .university-shortlist__school ol { list-style: none; }
+  .university-shortlist__disclaimer { padding: 1rem 1.2rem; border: 2px solid var(--ink); border-top: 0; color: var(--ink-soft); background: var(--surface); font-size: .8rem; }
+  .university-shortlist__school ul { list-style: none; }
   .university-shortlist__school li + li { border-top: 1px solid var(--line); }
-  .university-shortlist__school button { display: grid; grid-template-columns: 32px minmax(0, 1fr) 18px; gap: .65rem; align-items: start; width: 100%; min-height: 116px; padding: .85rem .8rem; border: 0; background: transparent; text-align: left; cursor: pointer; transition: background-color 160ms ease, box-shadow 160ms ease; }
+  .university-shortlist__school button { display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: .65rem; align-items: start; width: 100%; min-height: 132px; padding: .85rem .8rem; border: 0; background: transparent; text-align: left; cursor: pointer; transition: background-color 160ms ease, box-shadow 160ms ease; }
   .university-shortlist__school button:hover { background: color-mix(in srgb, var(--school-color) 7%, var(--surface)); }
   .university-shortlist__school button[aria-pressed="true"] { background: color-mix(in srgb, var(--school-color) 12%, var(--surface)); box-shadow: inset 5px 0 0 var(--school-color); }
-  .university-shortlist__rank { padding-top: .18rem; color: var(--ink-soft); font: 600 .66rem var(--font-mono); }
-  .university-shortlist__option { min-width: 0; }
+  .university-shortlist__option { display: grid; min-width: 0; gap: .25rem; }
   .university-shortlist__option strong { display: block; color: var(--school-color); font: 800 .8rem var(--font-mono); letter-spacing: .04em; }
-  .university-shortlist__option > span { display: block; margin-top: .2rem; font: 750 .86rem/1.25 var(--font-body); }
-  .university-shortlist__option small,
-  .university-shortlist__detail-title > strong { display: inline-flex; width: fit-content; margin-top: .5rem; padding: .18rem .35rem; font: 700 .58rem/1.25 var(--font-mono); letter-spacing: .02em; }
-  .university-shortlist [data-status="stretch"] { background: color-mix(in srgb, var(--critical) 12%, transparent); color: var(--critical); }
-  .university-shortlist [data-status="likely"] { background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--good); }
-  .university-shortlist [data-status="conditional"] { background: color-mix(in srgb, var(--warning) 12%, transparent); color: var(--warning); }
+  .university-shortlist__option > span { display: block; font: 750 .86rem/1.25 var(--font-body); }
+  .university-shortlist__status { display: inline-flex; align-items: flex-start; gap: .3rem; width: fit-content; max-width: 100%; margin-top: .25rem; padding: .25rem .38rem; font: 700 .64rem/1.35 var(--font-mono); letter-spacing: .01em; }
+  .university-shortlist__status svg { flex: 0 0 auto; width: 14px; height: 14px; margin-top: .02rem; }
+  .university-shortlist__status > span { min-width: 0; overflow-wrap: anywhere; }
+  .university-shortlist [data-status="stretch"] { background: color-mix(in srgb, var(--critical) 16%, var(--surface)); color: var(--critical); }
+  .university-shortlist [data-status="likely"] { background: color-mix(in srgb, var(--good) 16%, var(--surface)); color: var(--good); }
+  .university-shortlist [data-status="conditional"] { background: color-mix(in srgb, var(--warning) 18%, var(--surface)); color: var(--warning); }
+  .university-shortlist__evidence-depth { display: block; margin-top: .2rem; color: var(--ink-soft); font: 600 .6rem/1.35 var(--font-mono); letter-spacing: .01em; }
   .university-shortlist__school button > svg { align-self: center; width: 17px; height: 17px; color: var(--ink-soft); transition: color 160ms ease, transform 160ms ease; }
   .university-shortlist__school button:hover > svg,
   .university-shortlist__school button[aria-pressed="true"] > svg { color: var(--school-color); transform: translateX(3px); }
-  .university-shortlist__detail { display: grid; grid-template-columns: minmax(240px, .8fr) repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 1rem; border: 2px solid var(--ink); border-left: 8px solid var(--school-color); background: var(--surface); }
+  .university-shortlist__detail { display: grid; grid-template-columns: minmax(240px, .8fr) repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 1rem; border: 2px solid var(--ink); border-left: 8px solid var(--school-color); background: var(--surface); scroll-margin-top: calc(var(--header-height) + 16px); }
+  .university-shortlist__detail:focus-visible { outline-color: var(--school-color); }
   .university-shortlist__detail > div { min-width: 0; padding: 1.2rem; }
   .university-shortlist__detail > div + div { border-left: 1px solid var(--line); }
   .university-shortlist__detail .data-label { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink-soft); font-size: .62rem; letter-spacing: .08em; }
   .university-shortlist__detail .data-label svg { width: 14px; height: 14px; }
   .university-shortlist__detail h4 { margin-top: .55rem; font: 800 clamp(1.15rem, 2vw, 1.65rem)/1.08 var(--font-display); letter-spacing: -.02em; }
   .university-shortlist__detail h4 span { display: block; margin-bottom: .28rem; color: var(--school-color); font: 800 .75rem var(--font-mono); letter-spacing: .05em; }
-  .university-shortlist__detail > div > p:last-child { margin-top: .5rem; color: var(--ink-soft); font-size: .8rem; }
+  .university-shortlist__detail > div > p:last-child:not(.university-shortlist__evidence-depth) { margin-top: .5rem; color: var(--ink-soft); font-size: .8rem; }
+  .university-shortlist__detail .university-shortlist__evidence-depth { margin-top: .65rem; }
   .university-shortlist__method { max-width: 100ch; margin-top: .75rem; color: var(--ink-soft); font: 500 .68rem/1.55 var(--font-mono); }
+  .university-shortlist__empty { display: grid; grid-template-columns: 30px 1fr; gap: .9rem; align-items: start; padding: 1.25rem; border: 2px solid var(--ink); background: var(--surface-2); }
+  .university-shortlist__empty svg { width: 24px; height: 24px; color: var(--warning); }
+  .university-shortlist__empty h3 { font-size: 1.35rem; }
+  .university-shortlist__empty p { margin-top: .35rem; color: var(--ink-soft); font-size: .82rem; }
 
   .roadmap-shell { display: grid; grid-template-columns: minmax(220px, .33fr) 1fr; gap: clamp(1.4rem, 4vw, 4rem); }
   .roadmap-index { position: sticky; top: calc(var(--header-height) + 24px); align-self: start; display: grid; gap: .45rem; }

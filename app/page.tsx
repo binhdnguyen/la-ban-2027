@@ -177,8 +177,8 @@ export default function HomePage() {
         <section className="section-shell admission-section" id="admission">
           <SectionHeading
             chapter="Chương 05 · Tuyển sinh"
-            title="Ba trường. Mười lăm phương án phải đọc bằng cùng một thước đo."
-            kicker="Phân vùng HUST dưới đây dùng mốc 2025 làm tham chiếu. Bảng sau đó giữ năm lựa chọn đáng cân nhắc nhất tại HUST, NEU và FTU — có đủ mã, tên và điểm phải kiểm tra trước mùa tuyển sinh 2027."
+            title="Ba trường. Mười lăm phương án phải đọc theo đúng loại bằng chứng."
+            kicker="Phân vùng HUST dưới đây dùng mốc 2025 làm tham chiếu. Bảng sau đó giữ các chương trình đang được đối chiếu tại HUST, NEU và FTU — có đủ mã, tên và điểm phải kiểm tra trước mùa tuyển sinh 2027."
             aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> MỐC 2025–2026</span>}
           />
 

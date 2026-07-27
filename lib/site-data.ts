@@ -1091,11 +1091,18 @@ export const admissionZones = [
   },
 ] as const;
 
+export type UniversityShortlistEvidenceDepth =
+  | "rubric-demand"
+  | "hust-master"
+  | "school-consolidated";
+
 export type UniversityShortlistOption = {
   code: string;
   name: string;
   status: string;
   statusTone: "stretch" | "likely" | "conditional";
+  evidenceDepth: UniversityShortlistEvidenceDepth;
+  decisionProgramCode?: string;
   reason: string;
   caution: string;
 };
@@ -1111,46 +1118,55 @@ export const universityShortlists: UniversityShortlist[] = [
   {
     school: "HUST",
     name: "Đại học Bách khoa Hà Nội",
-    summary: "Chiều sâu kỹ thuật mạnh nhất; ba lựa chọn đầu có rủi ro tuyển sinh rõ.",
+    summary: "Chiều sâu kỹ thuật mạnh; các nhãn tuyển sinh là proxy lịch sử nội bộ HUST.",
     options: [
       {
         code: "IT-E7",
         name: "Công nghệ thông tin Global ICT (AI & Big Data / AIoT)",
-        status: "Stretch · biên +0,01",
+        status: "HUST proxy 2025 · biên cơ học +0,01 · Stretch [phân tích] · 2027 KXĐ",
         statusTone: "stretch",
-        reason: "Điểm phù hợp tổng hợp cao nhất, học 100% bằng tiếng Anh và giữ nhiều cửa rẽ giữa phần mềm, AI, dữ liệu và AIoT.",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "IT-E7",
+        reason: "[PHÂN TÍCH] Phù hợp cao trong rubric HUST, học 100% bằng tiếng Anh và giữ nhiều cửa rẽ giữa phần mềm, AI, dữ liệu và AIoT.",
         caution: "Mốc 81,83 gần như trùng điểm tham chiếu 2025; lộ trình 3+2 Aizu không đồng nghĩa chuyển tiếp hoặc học bổng tự động.",
       },
       {
         code: "IT2",
         name: "Công nghệ thông tin: Kỹ thuật máy tính",
-        status: "Stretch · biên −2,81",
+        status: "HUST proxy 2025 · biên cơ học −2,81 · Stretch [phân tích] · 2027 KXĐ",
         statusTone: "stretch",
+        evidenceDepth: "hust-master",
         reason: "Nền máy tính rộng với ba hướng Hệ nhúng & IoT, Mạng máy tính và An toàn thông tin; phù hợp tư duy logic và tránh mạch analog nặng.",
         caution: "Điểm tham chiếu 2025 cao hơn hồ sơ 2,81 điểm và chương trình dạy bằng tiếng Việt, nên đây là nguyện vọng tham vọng chứ không phải neo.",
       },
       {
         code: "IT-E15",
         name: "An toàn không gian số",
-        status: "Stretch · biên −0,49",
+        status: "HUST proxy 2025 · biên cơ học −0,49 · Stretch [phân tích] · 2027 KXĐ",
         statusTone: "stretch",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "IT-E15",
         reason: "Khớp tò mò về cyber, học 100% bằng tiếng Anh, có nghiên cứu từ năm hai và thực tập từ năm ba.",
-        caution: "Cửa fresher hẹp hơn software phổ thông; SOC và ứng cứu sự cố có thể kéo theo trực ca hoặc on-call trái ưu tiên WLB.",
+        caution: "Tò mò cyber chưa được mini-project kiểm chứng; cửa fresher hẹp hơn software phổ thông, còn SOC và ứng cứu sự cố có thể kéo theo trực ca hoặc on-call trái ưu tiên WLB.",
       },
       {
         code: "ET-E4",
         name: "Kỹ thuật Điện tử – Viễn thông tiên tiến",
-        status: "Likely · biên +8,95",
+        status: "HUST proxy 2025 · biên cơ học +8,95 · Likely [phân tích] · 2027 KXĐ",
         statusTone: "likely",
-        reason: "Phương án cân bằng tốt nhất giữa tiếng Anh, kỹ thuật cứng, embedded và khoảng đệm tuyển sinh; vẫn mở sang IC, mạng và phần mềm.",
-        caution: "Không thể né mạch, tín hiệu và trường điện từ trong giai đoạn nền; cần hoàn thành phép thử hứng thú mạch trước khi chốt.",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "ET-E4",
+        reason: "[PHÂN TÍCH] Phương án cân bằng giữa tiếng Anh, kỹ thuật cứng, embedded và khoảng đệm tuyển sinh; vẫn mở sang IC, mạng và phần mềm.",
+        caution: "Tín hiệu vi điều khiển dương sơ bộ; vẫn cần kiểm chứng mạch, tín hiệu và trường điện từ ở mức học thuật.",
       },
       {
         code: "ET1",
         name: "Kỹ thuật Điện tử – Viễn thông",
-        status: "Likely · biên +5,74",
+        status: "HUST proxy 2025 · biên cơ học +5,74 · Likely [phân tích] · 2027 KXĐ",
         statusTone: "likely",
-        reason: "Neo kỹ thuật thực dụng với năm mô-đun, cho phép rẽ sang máy tính nhúng, vi mạch, mạng, vô tuyến hoặc đa phương tiện.",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "ET1",
+        reason: "[PHÂN TÍCH] Neo kỹ thuật thực dụng với năm mô-đun, cho phép rẽ sang máy tính nhúng, vi mạch, mạng, vô tuyến hoặc đa phương tiện.",
         caution: "Chương trình dạy bằng tiếng Việt và vẫn có lõi mạch–tín hiệu; muốn cạnh tranh software hoặc IC cần tự xây portfolio chuyên sâu.",
       },
     ],
@@ -1158,98 +1174,139 @@ export const universityShortlists: UniversityShortlist[] = [
   {
     school: "NEU",
     name: "Đại học Kinh tế Quốc dân",
-    summary: "Đối trọng data và business-tech; SAT 1500 quy đổi 28,125 theo khung hiện hành.",
+    summary: "Đối trọng data và business-tech; SAT 1500 chỉ được dùng làm proxy quy đổi theo mốc chung 2025.",
     options: [
       {
         code: "EP03",
         name: "Phân tích dữ liệu kinh tế (EDA)",
-        status: "Likely · biên +1,35",
-        statusTone: "likely",
-        reason: "Lựa chọn định lượng nhất trong khối kinh tế NEU, kết hợp học máy, R, Python, SQL và bối cảnh kinh tế–kinh doanh bằng tiếng Anh.",
-        caution: "Ít chiều sâu hệ thống hơn HUST; cần kiểm chứng hứng thú thật với data thay vì chọn theo độ nóng của thị trường.",
+        status: "Proxy quy đổi 2025 · +1,35 · không có mốc riêng SAT · 2027 KXĐ",
+        statusTone: "conditional",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "EP03",
+        reason: "[PHÂN TÍCH] Lựa chọn định lượng trong khối kinh tế NEU, kết hợp học máy, R, Python, SQL và bối cảnh kinh tế–kinh doanh bằng tiếng Anh.",
+        caution: "Phép thử dữ liệu DA1 có câu trả lời “Muốn tiếp tục? = không”; không nên chọn theo độ nóng của thị trường và cần kiểm chứng lại hứng thú thật với data.",
       },
       {
         code: "EP06",
         name: "Phân tích kinh doanh (Business Analytics)",
-        status: "Likely · biên +0,63",
-        statusTone: "likely",
-        reason: "Cửa business-tech và quốc tế rõ, dạy bằng tiếng Anh và có cơ hội chuyển tiếp 2+2 sang CSUSB, Griffith hoặc Macquarie.",
+        status: "Proxy quy đổi 2025 · +0,63 · không có mốc riêng SAT · 2027 KXĐ",
+        statusTone: "conditional",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "EP06",
+        reason: "[PHÂN TÍCH] Cửa business-tech và quốc tế rõ, dạy bằng tiếng Anh và có cơ hội chuyển tiếp 2+2 sang CSUSB, Griffith hoặc Macquarie.",
         caution: "Công việc BA nặng stakeholder; chi phí và điều kiện giai đoạn chuyển tiếp có thể vượt trần gia đình nên phải hỏi trực tiếp AEP.",
       },
       {
         code: "7340405",
         name: "Hệ thống thông tin quản lý (MIS)",
-        status: "Likely · biên +0,63",
-        statusTone: "likely",
-        reason: "Phương án chi phí thấp cho hướng BA, Product Owner và hệ thống doanh nghiệp, đồng thời có bằng chứng việc làm cụ thể hơn các mã NEU khác.",
+        status: "Proxy quy đổi 2025 · +0,63 · không có mốc riêng SAT · 2027 KXĐ",
+        statusTone: "conditional",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "MIS",
+        reason: "[PHÂN TÍCH] Phương án chi phí thấp cho hướng BA, Product Owner và hệ thống doanh nghiệp; không có dữ liệu outcome đại diện theo chương trình.",
         caution: "Dạy bằng tiếng Việt và thiên cầu nối IT–kinh doanh hơn kỹ thuật sâu, nên không tận dụng tối đa IELTS 8.0.",
       },
       {
         code: "EP09",
         name: "Fintech và Ngân hàng số",
-        status: "Likely · biên +1,84",
+        status: "Cấu hình 2025–2026 · proxy +1,84 · cần xác nhận 2027",
         statusTone: "conditional",
-        reason: "Lựa chọn chuyên danh nhất nếu mục tiêu đã khóa vào tài chính số, ngân hàng số hoặc sản phẩm công nghệ tài chính.",
+        evidenceDepth: "school-consolidated",
+        reason: "[PHÂN TÍCH] Lựa chọn chuyên danh nếu mục tiêu đã khóa vào tài chính số, ngân hàng số hoặc sản phẩm công nghệ tài chính.",
         caution: "Cấu trúc mã và ngành Fintech đang được NEU tái tổ chức; phải xác nhận lại tên, mã và chương trình 2027 trước khi đăng ký.",
       },
       {
         code: "EP14",
         name: "Logistics và Quản lý chuỗi cung ứng tích hợp chứng chỉ quốc tế (LSIC)",
-        status: "Biên tham chiếu +0,44",
+        status: "Proxy mốc chung 2025 · +0,44 · không có mốc riêng SAT · 2027 KXĐ",
         statusTone: "conditional",
-        reason: "Chương trình tiếng Anh đúng đích Supply Chain Analyst, có giáo trình quốc tế và lớp nghiệp vụ logistics–chuỗi cung ứng rõ.",
-        caution: "Đây là lựa chọn domain-first, kém linh hoạt nếu chưa chắc thích SCM; khoảng đệm tham chiếu cũng mỏng hơn bốn phương án trên.",
+        evidenceDepth: "school-consolidated",
+        reason: "[PHÂN TÍCH] Chương trình tiếng Anh đúng đích Supply Chain Analyst, có giáo trình quốc tế và lớp nghiệp vụ logistics–chuỗi cung ứng rõ.",
+        caution: "Đây là lựa chọn domain-first, kém linh hoạt nếu chưa chắc thích SCM; mini-project logistics DA3 có câu trả lời “Muốn tiếp tục? = không”.",
       },
     ],
   },
   {
     school: "FTU",
     name: "Đại học Ngoại thương",
-    summary: "Mạnh ở business-side quốc tế và FDI; chưa có điểm chuẩn riêng công khai cho tuyến SAT.",
+    summary: "Mạnh ở business-side quốc tế và FDI; chưa có điểm chuẩn riêng công khai cho tuyến PT4/SAT.",
     options: [
       {
         code: "NTHKD05",
         name: "Kinh doanh quốc tế và Phân tích dữ liệu kinh doanh (i-Hons)",
-        status: "KXĐ · không có mốc riêng SAT",
+        status: "KXĐ · không có mốc riêng PT4/SAT",
         statusTone: "conditional",
-        reason: "Chương trình FTU gần business-tech nhất, có analytics, machine learning và Big Data trong khung, đồng thời tận dụng tốt môi trường tiếng Anh.",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "i-Hons",
+        reason: "[PHÂN TÍCH] Chương trình FTU gần business-tech nhất, có analytics, machine learning và Big Data trong khung, đồng thời tận dụng tốt môi trường tiếng Anh.",
         caution: "Trang chính thức chỉ nói có cơ hội nhận bằng UQ, không cam kết song bằng; điều kiện, tổng tín chỉ và chi phí liên quan vẫn phải xác minh.",
       },
       {
         code: "NTHKT03",
         name: "Logistics toàn cầu và Đổi mới chuỗi cung ứng (G-LOGSI)",
-        status: "KXĐ · không có mốc riêng SAT",
+        status: "KXĐ · không có mốc riêng PT4/SAT",
         statusTone: "conditional",
-        reason: "Ứng viên FTU trực tiếp nhất cho SCM tại FDI, kết hợp dữ liệu, AI và kinh tế lượng với thương mại quốc tế và vận hành chuỗi cung ứng.",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "G-LOGSI",
+        reason: "[PHÂN TÍCH] Ứng viên FTU trực tiếp cho SCM tại FDI, kết hợp dữ liệu, AI và kinh tế lượng với thương mại quốc tế và vận hành chuỗi cung ứng.",
         caution: "Mini-project logistics trước đó cho tín hiệu phù hợp thấp; mã, chỉ tiêu và học phí 2027 vẫn cần đối chiếu đề án mới.",
       },
       {
         code: "NTHKT02",
         name: "Kinh tế đối ngoại chất lượng cao",
-        status: "Mốc chung 2025: 27,5",
+        status: "Mốc công bố chung 2025: 27,5 · vị thế PT4/SAT KXĐ",
         statusTone: "conditional",
-        reason: "Phương án FTU cân bằng về thương hiệu, môi trường tiếng Anh, chi phí và cửa nghề thương mại–FDI; phù hợp làm lựa chọn rộng.",
-        caution: "Đây vẫn là business thuần hơn technical; mốc 27,5 là điểm công bố chung, không phải điểm chuẩn riêng tuyến SAT và IELTS.",
+        evidenceDepth: "rubric-demand",
+        decisionProgramCode: "KTĐN-CLC",
+        reason: "[PHÂN TÍCH] Phương án FTU cân bằng về thương hiệu, môi trường tiếng Anh, chi phí và cửa nghề thương mại–FDI; phù hợp làm lựa chọn rộng.",
+        caution: "Đây vẫn là business thuần hơn technical; mốc 27,5 là điểm công bố chung, không phải điểm chuẩn riêng tuyến PT4/SAT.",
       },
       {
         code: "NTHKD06",
         name: "Kinh doanh quốc tế chất lượng cao",
-        status: "Mốc chung 2025: 27,5",
+        status: "Mốc công bố chung 2025: 27,5 · vị thế PT4/SAT KXĐ",
         statusTone: "conditional",
-        reason: "Tên ngành khớp trực tiếp môi trường FDI, thương mại và kinh doanh quốc tế, với mức phí và mốc tham chiếu tương tự KTĐN chất lượng cao.",
+        evidenceDepth: "school-consolidated",
+        reason: "[PHÂN TÍCH] Tên ngành khớp trực tiếp môi trường FDI, thương mại và kinh doanh quốc tế, với mức phí và mốc tham chiếu tương tự KTĐN chất lượng cao.",
         caution: "Ít định lượng và kỹ thuật hơn i-Hons; chỉ nên đặt cao nếu chấp nhận hướng business-facing và giao tiếp stakeholder thường xuyên.",
       },
       {
         code: "NTHKT01",
         name: "Kinh tế đối ngoại tiên tiến",
-        status: "Stretch · mốc chung 2025: 28,5",
-        statusTone: "stretch",
-        reason: "Chương trình quốc tế mạnh và có giá trị nếu mục tiêu đã nghiêng rõ sang thương mại, kinh tế đối ngoại hoặc học tiếp ở nước ngoài.",
-        caution: "Mốc 2025 cao nhất FTU và không có dữ liệu riêng tuyến SAT; nghiên cứu hiện chỉ chốt 'mạnh nhưng không chắc', không được coi là an toàn.",
+        status: "Mốc công bố chung 2025: 28,5 · vị thế PT4/SAT KXĐ",
+        statusTone: "conditional",
+        evidenceDepth: "school-consolidated",
+        reason: "[PHÂN TÍCH] Chương trình quốc tế có giá trị nếu mục tiêu đã nghiêng rõ sang thương mại, kinh tế đối ngoại hoặc học tiếp ở nước ngoài.",
+        caution: "Mốc 2025 cao nhất FTU và không có dữ liệu riêng tuyến PT4/SAT; nghiên cứu hiện chỉ chốt “mạnh nhưng không chắc”, không được coi là an toàn.",
       },
     ],
   },
 ];
+
+export function validateUniversityShortlists(groups: UniversityShortlist[]) {
+  const decisionProgramCodes = new Set(decisionPrograms.map((program) => program.code));
+  const mappedDecisionProgramCodes = new Set<string>();
+
+  for (const group of groups) {
+    for (const option of group.options) {
+      if (option.statusTone === "conditional" && option.status.startsWith("Likely")) {
+        throw new Error(`Conditional shortlist option ${option.code} cannot begin with Likely.`);
+      }
+
+      if (option.decisionProgramCode) {
+        if (!decisionProgramCodes.has(option.decisionProgramCode)) {
+          throw new Error(`Unknown decision program ${option.decisionProgramCode}.`);
+        }
+        if (mappedDecisionProgramCodes.has(option.decisionProgramCode)) {
+          throw new Error(`Duplicate decision program mapping ${option.decisionProgramCode}.`);
+        }
+        mappedDecisionProgramCodes.add(option.decisionProgramCode);
+      }
+    }
+  }
+}
+
+validateUniversityShortlists(universityShortlists);
 
 export const semesters = [
   {
