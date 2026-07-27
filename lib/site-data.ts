@@ -1058,9 +1058,9 @@ export const admissionZones = [
     description: "Biên khoảng ≤ 0",
     color: "#d63c76",
     items: [
-      { code: "IT2", cutoff: 84.64, margin: -2.81, composite: 73.4 },
-      { code: "IT-E15", cutoff: 82.32, margin: -0.49, composite: 71.6 },
-      { code: "IT-E7", cutoff: 81.82, margin: 0.01, composite: 75.2 },
+      { code: "IT2", name: "Công nghệ thông tin: Kỹ thuật máy tính", cutoff: 84.64, margin: -2.81, composite: 73.4 },
+      { code: "IT-E15", name: "An toàn không gian số", cutoff: 82.32, margin: -0.49, composite: 71.6 },
+      { code: "IT-E7", name: "Công nghệ thông tin Global ICT (AI & Big Data / AIoT)", cutoff: 81.82, margin: 0.01, composite: 75.2 },
     ],
   },
   {
@@ -1069,8 +1069,8 @@ export const admissionZones = [
     description: "Biên khoảng +3 đến +5",
     color: "#a35d00",
     items: [
-      { code: "EE2", cutoff: 78.83, margin: 3.0, composite: 60.0 },
-      { code: "MS2", cutoff: 77.2, margin: 4.63, composite: 58.6 },
+      { code: "EE2", name: "Kỹ thuật Điều khiển & Tự động hóa", cutoff: 78.83, margin: 3.0, composite: 60.0 },
+      { code: "MS2", name: "Kỹ thuật Vi điện tử & Công nghệ nano", cutoff: 77.2, margin: 4.63, composite: 58.6 },
     ],
   },
   {
@@ -1079,19 +1079,177 @@ export const admissionZones = [
     description: "Biên khoảng ≥ +5,5",
     color: "#137a4e",
     items: [
-      { code: "ET1", cutoff: 76.09, margin: 5.74, composite: 67.6 },
-      { code: "ME1", cutoff: 75.04, margin: 6.79, composite: 61.2 },
-      { code: "MI1", cutoff: 74.42, margin: 7.41, composite: 67.0 },
-      { code: "MI2", cutoff: 73.93, margin: 7.9, composite: 60.6 },
-      { code: "ET-E4", cutoff: 72.88, margin: 8.95, composite: 69.2 },
-      { code: "EE1", cutoff: 72.88, margin: 8.95, composite: 53.4 },
-      { code: "EE-E18", cutoff: 65.71, margin: 16.12, composite: 52.2 },
-      { code: "ET-E5", cutoff: 58.62, margin: 23.21, composite: 62.8 },
+      { code: "ET1", name: "Kỹ thuật Điện tử – Viễn thông", cutoff: 76.09, margin: 5.74, composite: 67.6 },
+      { code: "ME1", name: "Kỹ thuật Cơ điện tử", cutoff: 75.04, margin: 6.79, composite: 61.2 },
+      { code: "MI1", name: "Toán – Tin", cutoff: 74.42, margin: 7.41, composite: 67.0 },
+      { code: "MI2", name: "Hệ thống Thông tin quản lý", cutoff: 73.93, margin: 7.9, composite: 60.6 },
+      { code: "ET-E4", name: "Kỹ thuật Điện tử – Viễn thông tiên tiến", cutoff: 72.88, margin: 8.95, composite: 69.2 },
+      { code: "EE1", name: "Kỹ thuật Điện", cutoff: 72.88, margin: 8.95, composite: 53.4 },
+      { code: "EE-E18", name: "Hệ thống điện & Năng lượng tái tạo tiên tiến", cutoff: 65.71, margin: 16.12, composite: 52.2 },
+      { code: "ET-E5", name: "Kỹ thuật Y sinh tiên tiến", cutoff: 58.62, margin: 23.21, composite: 62.8 },
     ],
   },
 ] as const;
 
-export const recommendedPreferenceList = ["IT-E7", "IT-E15", "ET-E4", "ET1", "MI1"];
+export type UniversityShortlistOption = {
+  code: string;
+  name: string;
+  status: string;
+  statusTone: "stretch" | "likely" | "conditional";
+  reason: string;
+  caution: string;
+};
+
+export type UniversityShortlist = {
+  school: School;
+  name: string;
+  summary: string;
+  options: UniversityShortlistOption[];
+};
+
+export const universityShortlists: UniversityShortlist[] = [
+  {
+    school: "HUST",
+    name: "Đại học Bách khoa Hà Nội",
+    summary: "Chiều sâu kỹ thuật mạnh nhất; ba lựa chọn đầu có rủi ro tuyển sinh rõ.",
+    options: [
+      {
+        code: "IT-E7",
+        name: "Công nghệ thông tin Global ICT (AI & Big Data / AIoT)",
+        status: "Stretch · biên +0,01",
+        statusTone: "stretch",
+        reason: "Điểm phù hợp tổng hợp cao nhất, học 100% bằng tiếng Anh và giữ nhiều cửa rẽ giữa phần mềm, AI, dữ liệu và AIoT.",
+        caution: "Mốc 81,83 gần như trùng điểm tham chiếu 2025; lộ trình 3+2 Aizu không đồng nghĩa chuyển tiếp hoặc học bổng tự động.",
+      },
+      {
+        code: "IT2",
+        name: "Công nghệ thông tin: Kỹ thuật máy tính",
+        status: "Stretch · biên −2,81",
+        statusTone: "stretch",
+        reason: "Nền máy tính rộng với ba hướng Hệ nhúng & IoT, Mạng máy tính và An toàn thông tin; phù hợp tư duy logic và tránh mạch analog nặng.",
+        caution: "Điểm tham chiếu 2025 cao hơn hồ sơ 2,81 điểm và chương trình dạy bằng tiếng Việt, nên đây là nguyện vọng tham vọng chứ không phải neo.",
+      },
+      {
+        code: "IT-E15",
+        name: "An toàn không gian số",
+        status: "Stretch · biên −0,49",
+        statusTone: "stretch",
+        reason: "Khớp tò mò về cyber, học 100% bằng tiếng Anh, có nghiên cứu từ năm hai và thực tập từ năm ba.",
+        caution: "Cửa fresher hẹp hơn software phổ thông; SOC và ứng cứu sự cố có thể kéo theo trực ca hoặc on-call trái ưu tiên WLB.",
+      },
+      {
+        code: "ET-E4",
+        name: "Kỹ thuật Điện tử – Viễn thông tiên tiến",
+        status: "Likely · biên +8,95",
+        statusTone: "likely",
+        reason: "Phương án cân bằng tốt nhất giữa tiếng Anh, kỹ thuật cứng, embedded và khoảng đệm tuyển sinh; vẫn mở sang IC, mạng và phần mềm.",
+        caution: "Không thể né mạch, tín hiệu và trường điện từ trong giai đoạn nền; cần hoàn thành phép thử hứng thú mạch trước khi chốt.",
+      },
+      {
+        code: "ET1",
+        name: "Kỹ thuật Điện tử – Viễn thông",
+        status: "Likely · biên +5,74",
+        statusTone: "likely",
+        reason: "Neo kỹ thuật thực dụng với năm mô-đun, cho phép rẽ sang máy tính nhúng, vi mạch, mạng, vô tuyến hoặc đa phương tiện.",
+        caution: "Chương trình dạy bằng tiếng Việt và vẫn có lõi mạch–tín hiệu; muốn cạnh tranh software hoặc IC cần tự xây portfolio chuyên sâu.",
+      },
+    ],
+  },
+  {
+    school: "NEU",
+    name: "Đại học Kinh tế Quốc dân",
+    summary: "Đối trọng data và business-tech; SAT 1500 quy đổi 28,125 theo khung hiện hành.",
+    options: [
+      {
+        code: "EP03",
+        name: "Phân tích dữ liệu kinh tế (EDA)",
+        status: "Likely · biên +1,35",
+        statusTone: "likely",
+        reason: "Lựa chọn định lượng nhất trong khối kinh tế NEU, kết hợp học máy, R, Python, SQL và bối cảnh kinh tế–kinh doanh bằng tiếng Anh.",
+        caution: "Ít chiều sâu hệ thống hơn HUST; cần kiểm chứng hứng thú thật với data thay vì chọn theo độ nóng của thị trường.",
+      },
+      {
+        code: "EP06",
+        name: "Phân tích kinh doanh (Business Analytics)",
+        status: "Likely · biên +0,63",
+        statusTone: "likely",
+        reason: "Cửa business-tech và quốc tế rõ, dạy bằng tiếng Anh và có cơ hội chuyển tiếp 2+2 sang CSUSB, Griffith hoặc Macquarie.",
+        caution: "Công việc BA nặng stakeholder; chi phí và điều kiện giai đoạn chuyển tiếp có thể vượt trần gia đình nên phải hỏi trực tiếp AEP.",
+      },
+      {
+        code: "7340405",
+        name: "Hệ thống thông tin quản lý (MIS)",
+        status: "Likely · biên +0,63",
+        statusTone: "likely",
+        reason: "Phương án chi phí thấp cho hướng BA, Product Owner và hệ thống doanh nghiệp, đồng thời có bằng chứng việc làm cụ thể hơn các mã NEU khác.",
+        caution: "Dạy bằng tiếng Việt và thiên cầu nối IT–kinh doanh hơn kỹ thuật sâu, nên không tận dụng tối đa IELTS 8.0.",
+      },
+      {
+        code: "EP09",
+        name: "Fintech và Ngân hàng số",
+        status: "Likely · biên +1,84",
+        statusTone: "conditional",
+        reason: "Lựa chọn chuyên danh nhất nếu mục tiêu đã khóa vào tài chính số, ngân hàng số hoặc sản phẩm công nghệ tài chính.",
+        caution: "Cấu trúc mã và ngành Fintech đang được NEU tái tổ chức; phải xác nhận lại tên, mã và chương trình 2027 trước khi đăng ký.",
+      },
+      {
+        code: "EP14",
+        name: "Logistics và Quản lý chuỗi cung ứng tích hợp chứng chỉ quốc tế (LSIC)",
+        status: "Biên tham chiếu +0,44",
+        statusTone: "conditional",
+        reason: "Chương trình tiếng Anh đúng đích Supply Chain Analyst, có giáo trình quốc tế và lớp nghiệp vụ logistics–chuỗi cung ứng rõ.",
+        caution: "Đây là lựa chọn domain-first, kém linh hoạt nếu chưa chắc thích SCM; khoảng đệm tham chiếu cũng mỏng hơn bốn phương án trên.",
+      },
+    ],
+  },
+  {
+    school: "FTU",
+    name: "Đại học Ngoại thương",
+    summary: "Mạnh ở business-side quốc tế và FDI; chưa có điểm chuẩn riêng công khai cho tuyến SAT.",
+    options: [
+      {
+        code: "NTHKD05",
+        name: "Kinh doanh quốc tế và Phân tích dữ liệu kinh doanh (i-Hons)",
+        status: "KXĐ · không có mốc riêng SAT",
+        statusTone: "conditional",
+        reason: "Chương trình FTU gần business-tech nhất, có analytics, machine learning và Big Data trong khung, đồng thời tận dụng tốt môi trường tiếng Anh.",
+        caution: "Trang chính thức chỉ nói có cơ hội nhận bằng UQ, không cam kết song bằng; điều kiện, tổng tín chỉ và chi phí liên quan vẫn phải xác minh.",
+      },
+      {
+        code: "NTHKT03",
+        name: "Logistics toàn cầu và Đổi mới chuỗi cung ứng (G-LOGSI)",
+        status: "KXĐ · không có mốc riêng SAT",
+        statusTone: "conditional",
+        reason: "Ứng viên FTU trực tiếp nhất cho SCM tại FDI, kết hợp dữ liệu, AI và kinh tế lượng với thương mại quốc tế và vận hành chuỗi cung ứng.",
+        caution: "Mini-project logistics trước đó cho tín hiệu phù hợp thấp; mã, chỉ tiêu và học phí 2027 vẫn cần đối chiếu đề án mới.",
+      },
+      {
+        code: "NTHKT02",
+        name: "Kinh tế đối ngoại chất lượng cao",
+        status: "Mốc chung 2025: 27,5",
+        statusTone: "conditional",
+        reason: "Phương án FTU cân bằng về thương hiệu, môi trường tiếng Anh, chi phí và cửa nghề thương mại–FDI; phù hợp làm lựa chọn rộng.",
+        caution: "Đây vẫn là business thuần hơn technical; mốc 27,5 là điểm công bố chung, không phải điểm chuẩn riêng tuyến SAT và IELTS.",
+      },
+      {
+        code: "NTHKD06",
+        name: "Kinh doanh quốc tế chất lượng cao",
+        status: "Mốc chung 2025: 27,5",
+        statusTone: "conditional",
+        reason: "Tên ngành khớp trực tiếp môi trường FDI, thương mại và kinh doanh quốc tế, với mức phí và mốc tham chiếu tương tự KTĐN chất lượng cao.",
+        caution: "Ít định lượng và kỹ thuật hơn i-Hons; chỉ nên đặt cao nếu chấp nhận hướng business-facing và giao tiếp stakeholder thường xuyên.",
+      },
+      {
+        code: "NTHKT01",
+        name: "Kinh tế đối ngoại tiên tiến",
+        status: "Stretch · mốc chung 2025: 28,5",
+        statusTone: "stretch",
+        reason: "Chương trình quốc tế mạnh và có giá trị nếu mục tiêu đã nghiêng rõ sang thương mại, kinh tế đối ngoại hoặc học tiếp ở nước ngoài.",
+        caution: "Mốc 2025 cao nhất FTU và không có dữ liệu riêng tuyến SAT; nghiên cứu hiện chỉ chốt 'mạnh nhưng không chắc', không được coi là an toàn.",
+      },
+    ],
+  },
+];
 
 export const semesters = [
   {

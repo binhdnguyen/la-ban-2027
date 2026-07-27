@@ -5,7 +5,6 @@ import {
   BadgeDollarSign,
   BookOpen,
   CheckCircle2,
-  ChevronRight,
   ExternalLink,
   FileCheck2,
   FlaskConical,
@@ -25,6 +24,7 @@ import { RoadmapStory } from "@/components/roadmap-story";
 import { SalaryStory } from "@/components/salary-story";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
+import { UniversityShortlist } from "@/components/university-shortlist";
 import {
   admissionZones,
   careerTopThree,
@@ -33,7 +33,6 @@ import {
   profileFacts,
   profileSignals,
   publicSources,
-  recommendedPreferenceList,
 } from "@/lib/site-data";
 
 function formatNumber(value: number) {
@@ -178,8 +177,8 @@ export default function HomePage() {
         <section className="section-shell admission-section" id="admission">
           <SectionHeading
             chapter="Chương 05 · Tuyển sinh"
-            title="Fit cao nhất lại nằm ở vùng khó nhất."
-            kicker="Ba mã HUST có fit cao đều là Stretch. Vì vậy danh sách thực dụng phải có nguyện vọng với và các neo mà học sinh thật sự chấp nhận học."
+            title="Ba trường. Mười lăm phương án phải đọc bằng cùng một thước đo."
+            kicker="Phân vùng HUST dưới đây dùng mốc 2025 làm tham chiếu. Bảng sau đó giữ năm lựa chọn đáng cân nhắc nhất tại HUST, NEU và FTU — có đủ mã, tên và điểm phải kiểm tra trước mùa tuyển sinh 2027."
             aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> MỐC 2025–2026</span>}
           />
 
@@ -193,7 +192,7 @@ export default function HomePage() {
                 <div className="admission-lane__items">
                   {zone.items.map((item) => (
                     <div className="admission-item" key={item.code}>
-                      <strong>{item.code}</strong>
+                      <strong>{item.code} · {item.name}</strong>
                       <span>Mốc 2025: {formatNumber(item.cutoff)}</span>
                       <span>Biên: {item.margin > 0 ? "+" : ""}{formatNumber(item.margin)}</span>
                       <span>Fit: {item.composite.toFixed(1).replace(".", ",")}</span>
@@ -204,18 +203,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="preference-board">
-            <div>
-              <span className="evidence-tag evidence-tag--recommendation"><Route aria-hidden="true" /> DANH SÁCH C</span>
-              <h3>2 nguyện vọng với + 3 neo khả thi</h3>
-              <p>Thứ tự reach trước không làm giảm cơ hội nguyện vọng sau. Mỗi mã vẫn phải là chương trình thật sự chấp nhận học.</p>
-            </div>
-            <ol>
-              {recommendedPreferenceList.map((code, index) => (
-                <li key={code}><span>{String(index + 1).padStart(2, "0")}</span><strong>{code}</strong><ChevronRight aria-hidden="true" /></li>
-              ))}
-            </ol>
-          </div>
+          <UniversityShortlist />
 
           <div className="admission-note">
             <strong>Không có đường vòng “vào thấp rồi chuyển IT”.</strong> Quy chế đào tạo HUST 2025 yêu cầu vẫn đáp ứng điều kiện trúng tuyển của chương trình đích khi chuyển ngành hoặc học chương trình thứ hai.
