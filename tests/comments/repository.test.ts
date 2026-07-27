@@ -90,6 +90,18 @@ it("uses a text cursor projection without changing public comment dates", async 
   expect(decodeCommentCursor(page.nextCursor)).toEqual({ id, createdAt: preciseTimestamp });
 });
 
+it("lists public comments oldest first and pages forward from the cursor", async () => {
+  const queries = mockSqlRows([]);
+  const cursor = { id, createdAt: preciseTimestamp };
+
+  await commentsRepository.listVisible("IT-E7", null, 20);
+  await commentsRepository.listVisible("IT-E7", cursor, 20);
+
+  expect(queries[0]).toContain("ORDER BY created_at ASC, id ASC");
+  expect(queries[1]).toContain("AND (created_at, id) >");
+  expect(queries[1]).toContain("ORDER BY created_at ASC, id ASC");
+});
+
 it("uses a text cursor projection for admin pagination", async () => {
   const queries = mockSqlRows([
     {

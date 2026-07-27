@@ -43,13 +43,17 @@ function deferred<T>(): Deferred<T> {
 const programA: ProgramSummary = { code: "IT-E7", name: "Global ICT", school: "HUST" };
 const programB: ProgramSummary = { code: "EP03", name: "Kinh tế học", school: "NEU" };
 
-function comment(programCode: string, id = `${programCode}-comment`): PublicComment {
+function comment(
+  programCode: string,
+  id = `${programCode}-comment`,
+  createdAt = "2026-07-26T00:00:00.000Z",
+): PublicComment {
   return {
     id,
     programCode,
     displayName: "Người học",
     bodyMarkdown: `Bình luận ${programCode}`,
-    createdAt: "2026-07-26T00:00:00.000Z",
+    createdAt,
   };
 }
 
@@ -171,6 +175,53 @@ describe("CommentPanel display names", () => {
     await flushReact();
 
     expect(document.querySelector(".comment-item__author")?.textContent).toBe(longName);
+  });
+});
+
+describe("CommentPanel chronological order", () => {
+  it("renders oldest first while merging a publication and the next page", async () => {
+    const oldest = {
+      ...comment(programA.code, "oldest-comment", "2026-07-26T00:00:00.000Z"),
+      displayName: "Cũ nhất",
+    };
+    const middle = {
+      ...comment(programA.code, "middle-comment", "2026-07-26T01:00:00.000Z"),
+      displayName: "Ở giữa",
+    };
+    const newest = {
+      ...comment(programA.code, "newest-comment", "2026-07-26T02:00:00.000Z"),
+      displayName: "Mới nhất",
+    };
+    clientMocks.fetchComments
+      .mockResolvedValueOnce(page([oldest], 2, "next-page"))
+      .mockResolvedValueOnce(page([middle], 3));
+    clientMocks.publishComment.mockResolvedValueOnce({ comment: newest, visibleCount: 3 });
+    await render(
+      <CommentPanel program={programA} opener={null} onClose={vi.fn()} onVisibleCountChange={vi.fn()} />,
+    );
+    await flushReact();
+
+    expect(document.querySelector("#comment-stream-title")?.textContent).toBe("Cũ nhất trước");
+    setTextArea("Bình luận mới");
+    await submitComment();
+    await flushReact();
+    expect(
+      [...document.querySelectorAll(".comment-item__author")].map((element) => element.textContent),
+    ).toEqual(["Cũ nhất", "Mới nhất"]);
+
+    const loadMoreButton = [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+      (button) => button.textContent === "Xem thêm",
+    );
+    if (!loadMoreButton) throw new Error("Expected load-more button");
+    await act(async () => {
+      loadMoreButton.click();
+      await Promise.resolve();
+    });
+    await flushReact();
+
+    expect(
+      [...document.querySelectorAll(".comment-item__author")].map((element) => element.textContent),
+    ).toEqual(["Cũ nhất", "Ở giữa", "Mới nhất"]);
   });
 });
 

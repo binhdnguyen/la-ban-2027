@@ -41,9 +41,19 @@ function loadingErrorMessage(error: unknown): string {
   return "Không thể tải bình luận lúc này. Vui lòng thử lại.";
 }
 
-function mergeOlderComments(current: PublicComment[], older: PublicComment[]): PublicComment[] {
-  const knownIds = new Set(current.map((comment) => comment.id));
-  return [...current, ...older.filter((comment) => !knownIds.has(comment.id))];
+function compareCommentsChronologically(left: PublicComment, right: PublicComment): number {
+  if (left.createdAt !== right.createdAt) return left.createdAt < right.createdAt ? -1 : 1;
+  if (left.id === right.id) return 0;
+  return left.id < right.id ? -1 : 1;
+}
+
+function mergeCommentsChronologically(...groups: PublicComment[][]): PublicComment[] {
+  const commentsById = new Map<string, PublicComment>();
+  for (const comments of groups) {
+    for (const comment of comments) commentsById.set(comment.id, comment);
+  }
+
+  return [...commentsById.values()].sort(compareCommentsChronologically);
 }
 
 function isRendered(element: HTMLElement): boolean {
@@ -89,7 +99,7 @@ function reconcileFirstPageComments(
     }
   }
 
-  return [...locallyConfirmedAfterRequest, ...fresh];
+  return mergeCommentsChronologically(fresh, locallyConfirmedAfterRequest);
 }
 
 export function CommentPanel({ program, opener, onClose, onVisibleCountChange }: CommentPanelProps) {
@@ -295,7 +305,7 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
     visibleCountsRef.current[programCode] = result.visibleCount;
     const nextState = updateProgramState(programCode, (previous) => ({
       ...previous,
-      comments: [result.comment, ...previous.comments.filter((comment) => comment.id !== result.comment.id)],
+      comments: mergeCommentsChronologically(previous.comments, [result.comment]),
       visibleCount: result.visibleCount,
       phase: previous.phase,
       error: previous.error,
@@ -330,7 +340,7 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
       visibleCountsRef.current[programCode] = resolvedVisibleCount;
 
       const previousState = programStatesRef.current[programCode] ?? emptyProgramState;
-      const comments = mergeOlderComments(previousState.comments, page.comments);
+      const comments = mergeCommentsChronologically(previousState.comments, page.comments);
       const addedCount = comments.length - previousState.comments.length;
       const nextState = updateProgramState(programCode, () => ({
         ...previousState,
@@ -397,7 +407,7 @@ export function CommentPanel({ program, opener, onClose, onVisibleCountChange }:
                 <div className="comment-stream__heading">
                   <div>
                     <p className="eyebrow">DÒNG BÌNH LUẬN</p>
-                    <h3 id="comment-stream-title">Mới nhất trước</h3>
+                    <h3 id="comment-stream-title">Cũ nhất trước</h3>
                   </div>
                   {activeState.phase === "ready" ? <span>{activeState.visibleCount} bình luận</span> : null}
                 </div>

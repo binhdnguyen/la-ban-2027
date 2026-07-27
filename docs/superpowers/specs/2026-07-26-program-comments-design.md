@@ -78,8 +78,8 @@ Màu HUST, NEU và FTU tiếp tục chỉ biểu thị nhận diện trường, 
 - Mobile: panel gần toàn màn hình, vừa viewport và không làm trang cuộn ngang.
 - Header hiển thị mã, tên chương trình, số bình luận visible và nút đóng.
 - Form gửi nằm trước danh sách.
-- Danh sách là flat list, sắp xếp mới nhất trước.
-- Tải 20 bình luận mỗi trang bằng cursor; nút **“Xem thêm”** tải trang kế tiếp.
+- Danh sách là flat list, sắp xếp cũ nhất trước theo `(created_at, id)` tăng dần.
+- Tải 20 bình luận mỗi trang bằng cursor; nút **“Xem thêm”** tải các bình luận mới hơn ở trang kế tiếp.
 - Mỗi item hiển thị tên hoặc “Ẩn danh”, `<time datetime>`, Markdown đã sanitize và nút **“Báo cáo”**.
 - Thời gian hiển thị theo locale `vi-VN`; timestamp ISO vẫn nằm trong thuộc tính `datetime`.
 

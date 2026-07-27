@@ -112,8 +112,8 @@ export const commentsRepository = {
           FROM program_comments
           WHERE program_code = ${programCode}
             AND status = 'visible'
-            AND (created_at, id) < (${cursor.createdAt}::timestamptz, ${cursor.id}::uuid)
-          ORDER BY created_at DESC, id DESC
+            AND (created_at, id) > (${cursor.createdAt}::timestamptz, ${cursor.id}::uuid)
+          ORDER BY created_at ASC, id ASC
           LIMIT ${limit + 1};
         `
       : await sql`
@@ -127,7 +127,7 @@ export const commentsRepository = {
           FROM program_comments
           WHERE program_code = ${programCode}
             AND status = 'visible'
-          ORDER BY created_at DESC, id DESC
+          ORDER BY created_at ASC, id ASC
           LIMIT ${limit + 1};
         `;
     const visibleRows = rows.slice(0, limit) as Array<PublicCommentRow & CursorCommentRow>;
