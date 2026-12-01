@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, ExternalLink, FileText, Link2, ShieldAlert } from "lucide-react";
+import { ChevronDown, Download, ExternalLink, FileText, Link2, ShieldAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import { publicDocuments } from "@/lib/site-data";
 
@@ -10,6 +10,7 @@ const filters: DocumentFilter[] = ["Tất cả", "Tuyển sinh", "Lương & th�
 
 export function DocumentLibrary() {
   const [filter, setFilter] = useState<DocumentFilter>("Tất cả");
+  const [expanded, setExpanded] = useState(false);
   const documents = useMemo(
     () => publicDocuments.filter((document) => filter === "Tất cả" || document.category === filter),
     [filter],
@@ -28,7 +29,10 @@ export function DocumentLibrary() {
               key={value}
               type="button"
               aria-pressed={filter === value}
-              onClick={() => setFilter(value)}
+              onClick={() => {
+                setFilter(value);
+                setExpanded(true);
+              }}
             >
               {value}
             </button>
@@ -36,7 +40,18 @@ export function DocumentLibrary() {
         </div>
       </div>
 
-      <div className="document-grid">
+      <button
+        className="document-library__toggle"
+        type="button"
+        aria-expanded={expanded}
+        aria-controls="document-library-grid"
+        onClick={() => setExpanded((value) => !value)}
+      >
+        <span>{expanded ? "Thu gọn danh sách" : `Mở danh sách ${documents.length} tài liệu`}</span>
+        <ChevronDown aria-hidden="true" />
+      </button>
+
+      <div className="document-grid" id="document-library-grid" hidden={!expanded}>
         {documents.map((document) => (
           <article className="document-card" key={document.id}>
             <div className="document-card__meta">

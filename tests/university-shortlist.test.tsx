@@ -165,8 +165,8 @@ describe("UniversityShortlist", () => {
   it("keeps the audited EP09, NTHKT01, MIS, ET-E4, EP03, and EP14 wording", () => {
     const optionByCode = new Map(allOptions().map(({ option }) => [option.code, option]));
 
-    expect(optionByCode.get("EP09")?.status).toBe("Cấu hình 2025–2026 · proxy +1,84 · cần xác nhận 2027");
-    expect(optionByCode.get("NTHKT01")?.status).toBe("Mốc công bố chung 2025: 28,5 · vị thế PT4/SAT KXĐ");
+    expect(optionByCode.get("EP09")?.status).toBe("Cấu hình 2025–2026 · proxy 2026 +1,27 · cần xác nhận 2027");
+    expect(optionByCode.get("NTHKT01")?.status).toBe("Mốc công bố 2026 (A00): 29,70 · vị thế PT4/SAT KXĐ");
     expect(optionByCode.get("7340405")?.reason).toContain("không có dữ liệu outcome đại diện theo chương trình");
     expect(optionByCode.get("ET-E4")?.caution).toBe(
       "Tín hiệu vi điều khiển dương sơ bộ; vẫn cần kiểm chứng mạch, tín hiệu và trường điện từ ở mức học thuật.",

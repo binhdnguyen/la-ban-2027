@@ -114,9 +114,9 @@ export function UniversityShortlist({ groups = universityShortlists }: Universit
       </header>
 
       <p className="university-shortlist__disclaimer">
-        Các nhãn tuyển sinh dưới đây không so sánh ngang giữa trường. HUST là vùng phân tích từ một mốc XTTN
-        lịch sử; NEU là proxy SAT quy đổi; FTU chỉ có mốc công bố chung, không có điểm riêng tuyến PT4/SAT. Tất
-        cả phải tính lại theo đề án 2027.
+        Các nhãn tuyển sinh dưới đây không so sánh ngang giữa trường. HUST chỉ còn mốc diện 1.2 năm 2026 để tham
+        chiếu vì năm 2027 bỏ xét tuyển tài năng; NEU là proxy SAT quy đổi; FTU chỉ có mốc công bố theo tổ hợp, không
+        có điểm riêng tuyến PT4/SAT. Tất cả phải tính lại theo đề án 2027.
       </p>
 
       <div className="university-shortlist__schools">

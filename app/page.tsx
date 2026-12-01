@@ -4,7 +4,9 @@ import {
   ArrowDown,
   BadgeDollarSign,
   BookOpen,
+  CalendarClock,
   CheckCircle2,
+  Cpu,
   ExternalLink,
   FileCheck2,
   FlaskConical,
@@ -26,6 +28,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
 import { UniversityShortlist } from "@/components/university-shortlist";
 import {
+  admissions2027,
   admissionZones,
   careerTopThree,
   caveats,
@@ -33,6 +36,7 @@ import {
   profileFacts,
   profileSignals,
   publicSources,
+  semiconductorAppendix,
 } from "@/lib/site-data";
 
 function formatNumber(value: number) {
@@ -47,7 +51,7 @@ export default function HomePage() {
       <main id="main-content">
         <section className="hero" id="top">
           <div className="hero__copy">
-            <p className="eyebrow hero__index">Hồ sơ ẩn danh · cập nhật 2026-07-26</p>
+            <p className="eyebrow hero__index">Hồ sơ ẩn danh · cập nhật 2026-12-01</p>
             <h1>
               Chọn nền tảng.
               <span className="hero__accent">Giữ quyền rẽ.</span>
@@ -177,12 +181,45 @@ export default function HomePage() {
         <section className="section-shell admission-section" id="admission">
           <SectionHeading
             chapter="Chương 05 · Tuyển sinh"
-            title="Ba trường. Mười lăm phương án phải đọc theo đúng loại bằng chứng."
-            kicker="Phân vùng HUST dưới đây dùng mốc 2025 làm tham chiếu. Bảng sau đó giữ các chương trình đang được đối chiếu tại HUST, NEU và FTU — có đủ mã, tên và điểm phải kiểm tra trước mùa tuyển sinh 2027."
-            aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> MỐC 2025–2026</span>}
+            title="Ba trường. Mười lăm phương án phải đọc bằng cùng một thước đo."
+            kicker="HUST đã công bố phương án tuyển sinh 2027 và bỏ xét tuyển tài năng, nên mốc 81,83 không còn áp dụng. Các làn phân vùng bên dưới chỉ là tham chiếu lịch sử năm 2026; bảng năm lựa chọn mỗi trường ghi rõ điều gì đã đổi và điều gì còn chờ đề án."
+            aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> CẬP NHẬT 2026-12-01</span>}
           />
 
-          <div className="admission-lanes">
+          <div className="admission-update" aria-labelledby="admission-update-title">
+            <header className="admission-update__intro">
+              <span className="evidence-tag evidence-tag--data"><CalendarClock aria-hidden="true" /> HUST · CÔNG BỐ {admissions2027.publishedAt}</span>
+              <h3 id="admission-update-title">Tuyển sinh HUST 2027: luật chơi đã đổi.</h3>
+              <p>
+                Vị thế của SAT 1500 ở từng mã HUST năm 2027 hiện <strong>không xác minh được</strong>: trường chưa công bố công thức quy đổi SAT và ngưỡng điểm. TSA trở thành cửa thứ hai đáng chuẩn bị ngay, vì cả HUST và NEU đều dùng.
+              </p>
+            </header>
+            <div className="admission-update__changes">
+              {admissions2027.changes.map((change) => (
+                <article key={change.title}>
+                  <h4>{change.title}</h4>
+                  <p>{change.detail}</p>
+                </article>
+              ))}
+            </div>
+            <ol className="admission-update__timeline" aria-label="Mốc thời gian tuyển sinh 2027">
+              {admissions2027.timeline.map((step) => (
+                <li key={step.label}>
+                  <strong>{step.date}</strong>
+                  <span>{step.label}</span>
+                </li>
+              ))}
+            </ol>
+            <a className="admission-update__source" href={admissions2027.sourceUrl} target="_blank" rel="noreferrer">
+              Đọc phương án gốc trên hust.edu.vn <ExternalLink aria-hidden="true" />
+            </a>
+          </div>
+
+          <p className="admission-lanes__caption">
+            Tham chiếu lịch sử · phân vùng theo điểm chuẩn diện 1.2 năm 2026 so với mốc 81,83. Không dùng làm phân vùng 2027.
+          </p>
+
+          <div className="admission-lanes admission-lanes--historical">
             {admissionZones.map((zone) => (
               <article className="admission-lane" key={zone.id}>
                 <div className="admission-lane__label" style={{ "--lane-color": zone.color } as CSSProperties}>
@@ -193,9 +230,10 @@ export default function HomePage() {
                   {zone.items.map((item) => (
                     <div className="admission-item" key={item.code}>
                       <strong>{item.code} · {item.name}</strong>
-                      <span>Mốc 2025: {formatNumber(item.cutoff)}</span>
-                      <span>Biên: {item.margin > 0 ? "+" : ""}{formatNumber(item.margin)}</span>
+                      <span>Mốc 2026: {formatNumber(item.cutoff)}</span>
+                      <span>Biên 2026: {item.margin > 0 ? "+" : ""}{formatNumber(item.margin)}</span>
                       <span>Fit: {item.composite.toFixed(1).replace(".", ",")}</span>
+                      {"note" in item ? <span className="admission-item__note">{item.note}</span> : null}
                     </div>
                   ))}
                 </div>
@@ -258,12 +296,62 @@ export default function HomePage() {
             </aside>
           </div>
         </section>
+
+        <section className="section-shell semiconductor-section" id="semiconductor">
+          <SectionHeading
+            chapter="Phụ lục A · Bán dẫn"
+            title="Muốn lên bán dẫn cấp cao? Chọn nền Điện tử–Máy tính, giữ toán mạnh."
+            kicker="Đối chiếu một thread hỏi–đáp của cộng đồng bán dẫn Việt Nam tại Đài Loan với danh mục HUST 2027. Phụ lục này không đổi điểm fit, không đổi thứ tự nguyện vọng và không thay phân vùng tuyển sinh."
+            aside={<span className="evidence-tag evidence-tag--analysis"><Cpu aria-hidden="true" /> NGUỒN CẤP 3 · {semiconductorAppendix.addedAt}</span>}
+          />
+
+          <div className="semiconductor-appendix">
+            <blockquote className="semiconductor-appendix__principle">
+              <p>“{semiconductorAppendix.principle}”</p>
+              <footer>Một tiến sĩ EDA (NTU), thread YVSIT ngày {semiconductorAppendix.threadDate}</footer>
+            </blockquote>
+
+            <ol className="semiconductor-paths" aria-label="Mã HUST 2027 theo hướng bán dẫn">
+              {semiconductorAppendix.paths.map((path) => (
+                <li key={path.codes}>
+                  <span className="semiconductor-paths__stance">{path.stance}</span>
+                  <strong>{path.codes}</strong>
+                  <p>{path.direction}</p>
+                  <p className="semiconductor-paths__note">{path.note}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="semiconductor-appendix__columns">
+              <div>
+                <h3>Thread nói gì</h3>
+                <ul>
+                  {semiconductorAppendix.signals.map((signal) => <li key={signal}>{signal}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h3>Việc cần làm trong đại học</h3>
+                <ol>
+                  {semiconductorAppendix.actions.map((action) => <li key={action}>{action}</li>)}
+                </ol>
+              </div>
+            </div>
+
+            <div className="admission-note">
+              <strong>Đây là ý kiến của một người, về thị trường Đài Loan.</strong> Các con số lương trong thread không xác minh được nên không đưa vào đây. Nghiên cứu thu nhập ở Chương 04 vẫn giữ kết luận: lương fresher bán dẫn ở Việt Nam không vượt trội. Bằng tích hợp cử nhân–thạc sĩ HUST có được trường Đài Loan công nhận là thạc sĩ hay không cũng chưa xác minh được.
+            </div>
+
+            <a className="admission-update__source" href={semiconductorAppendix.sourceUrl} target="_blank" rel="noreferrer">
+              Đọc bản tổng hợp thread trên Notion <ExternalLink aria-hidden="true" />
+            </a>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
         <div className="site-footer__inner">
           <p>
-            La Bàn 2027 là bản trình bày quyết định cá nhân hóa, không phải bảng xếp hạng đại học phổ quát. Dữ liệu cập nhật đến 2026-07-26; cần chạy lại khi HUST, NEU và FTU công bố đề án 2027.
+            La Bàn 2027 là bản trình bày quyết định cá nhân hóa, không phải bảng xếp hạng đại học phổ quát. Dữ liệu tuyển sinh cập nhật đến 2026-12-01 (phương án HUST 2027); cần chạy lại khi HUST công bố công thức quy đổi SAT và khi NEU, FTU công bố đề án 2027.
           </p>
           <a href="#top">Về đầu trang</a>
         </div>

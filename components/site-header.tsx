@@ -12,6 +12,7 @@ const chapters = [
   ["admission", "Tuyển sinh"],
   ["roadmap", "Lộ trình"],
   ["evidence", "Tài liệu"],
+  ["semiconductor", "Bán dẫn"],
 ] as const;
 
 export function SiteHeader() {
