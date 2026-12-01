@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   AdminAuthorizationError,
   createAdminSessionToken,
@@ -14,6 +14,10 @@ const sessionSecret = "session-secret-for-tests";
 const issuedAt = new Date("2026-07-27T00:00:00.000Z");
 
 describe("admin authentication", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("compares passwords without exposing the configured value", () => {
     expect(verifyAdminPassword(password, password)).toBe(true);
     expect(verifyAdminPassword("incorrect", password)).toBe(false);
@@ -81,6 +85,9 @@ describe("admin authentication", () => {
   });
 
   it("requires one unambiguous exact-name session cookie", () => {
+    // requireAdminSession checks expiry against the real clock; pin it so the fixed-date token stays valid.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(issuedAt);
     const token = createAdminSessionToken(sessionSecret, issuedAt);
     const request = (cookie: string | null) => new Request("https://example.test/api/admin/comments", {
       headers: cookie === null ? undefined : { cookie },
