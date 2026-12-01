@@ -670,6 +670,11 @@
   .document-library__filters button:hover,
   .document-library__filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
   .document-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .document-grid[hidden] { display: none; }
+  .document-library__toggle { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 52px; padding: .75rem 1rem; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: 700 .78rem var(--font-mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transition: background-color 180ms ease; }
+  .document-library__toggle:hover { background: var(--surface-2); }
+  .document-library__toggle svg { width: 18px; height: 18px; flex: none; transition: transform 180ms ease; }
+  .document-library__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
   .document-card { display: flex; flex-direction: column; min-height: 330px; padding: 1.1rem; border: 1px solid var(--line); background: var(--surface); }
   .document-card > svg { width: 32px; height: 32px; margin-top: 1.2rem; color: var(--iris); stroke-width: 1.4; }
   .document-card__meta { display: flex; justify-content: space-between; gap: .8rem; color: var(--ink-soft); font: 600 .64rem var(--font-mono); text-transform: uppercase; }
