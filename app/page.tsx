@@ -4,6 +4,7 @@ import {
   ArrowDown,
   BadgeDollarSign,
   BookOpen,
+  CalendarClock,
   CheckCircle2,
   ExternalLink,
   FileCheck2,
@@ -26,6 +27,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
 import { UniversityShortlist } from "@/components/university-shortlist";
 import {
+  admissions2027,
   admissionZones,
   careerTopThree,
   caveats,
@@ -47,7 +49,7 @@ export default function HomePage() {
       <main id="main-content">
         <section className="hero" id="top">
           <div className="hero__copy">
-            <p className="eyebrow hero__index">Hồ sơ ẩn danh · cập nhật 2026-07-26</p>
+            <p className="eyebrow hero__index">Hồ sơ ẩn danh · cập nhật 2026-12-01</p>
             <h1>
               Chọn nền tảng.
               <span className="hero__accent">Giữ quyền rẽ.</span>
@@ -178,11 +180,44 @@ export default function HomePage() {
           <SectionHeading
             chapter="Chương 05 · Tuyển sinh"
             title="Ba trường. Mười lăm phương án phải đọc bằng cùng một thước đo."
-            kicker="Phân vùng HUST dưới đây cập nhật theo điểm chuẩn chính thức năm 2026 diện 1.2 (mốc học sinh đạt 81,83). Bảng sau đó giữ năm lựa chọn đáng cân nhắc nhất tại HUST, NEU và FTU — có đủ mã, tên, vị thế thực tế và điểm phải kiểm tra trước mùa tuyển sinh 2027."
-            aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> CHÍNH THỨC 2026</span>}
+            kicker="HUST đã công bố phương án tuyển sinh 2027 và bỏ xét tuyển tài năng, nên mốc 81,83 không còn áp dụng. Các làn phân vùng bên dưới chỉ là tham chiếu lịch sử năm 2026; bảng năm lựa chọn mỗi trường ghi rõ điều gì đã đổi và điều gì còn chờ đề án."
+            aside={<span className="evidence-tag evidence-tag--data"><BookOpen aria-hidden="true" /> CẬP NHẬT 2026-12-01</span>}
           />
 
-          <div className="admission-lanes">
+          <div className="admission-update" aria-labelledby="admission-update-title">
+            <header className="admission-update__intro">
+              <span className="evidence-tag evidence-tag--data"><CalendarClock aria-hidden="true" /> HUST · CÔNG BỐ {admissions2027.publishedAt}</span>
+              <h3 id="admission-update-title">Tuyển sinh HUST 2027: luật chơi đã đổi.</h3>
+              <p>
+                Vị thế của SAT 1500 ở từng mã HUST năm 2027 hiện <strong>không xác minh được</strong>: trường chưa công bố công thức quy đổi SAT và ngưỡng điểm. TSA trở thành cửa thứ hai đáng chuẩn bị ngay, vì cả HUST và NEU đều dùng.
+              </p>
+            </header>
+            <div className="admission-update__changes">
+              {admissions2027.changes.map((change) => (
+                <article key={change.title}>
+                  <h4>{change.title}</h4>
+                  <p>{change.detail}</p>
+                </article>
+              ))}
+            </div>
+            <ol className="admission-update__timeline" aria-label="Mốc thời gian tuyển sinh 2027">
+              {admissions2027.timeline.map((step) => (
+                <li key={step.label}>
+                  <strong>{step.date}</strong>
+                  <span>{step.label}</span>
+                </li>
+              ))}
+            </ol>
+            <a className="admission-update__source" href={admissions2027.sourceUrl} target="_blank" rel="noreferrer">
+              Đọc phương án gốc trên hust.edu.vn <ExternalLink aria-hidden="true" />
+            </a>
+          </div>
+
+          <p className="admission-lanes__caption">
+            Tham chiếu lịch sử · phân vùng theo điểm chuẩn diện 1.2 năm 2026 so với mốc 81,83. Không dùng làm phân vùng 2027.
+          </p>
+
+          <div className="admission-lanes admission-lanes--historical">
             {admissionZones.map((zone) => (
               <article className="admission-lane" key={zone.id}>
                 <div className="admission-lane__label" style={{ "--lane-color": zone.color } as CSSProperties}>
@@ -194,8 +229,9 @@ export default function HomePage() {
                     <div className="admission-item" key={item.code}>
                       <strong>{item.code} · {item.name}</strong>
                       <span>Mốc 2026: {formatNumber(item.cutoff)}</span>
-                      <span>Biên: {item.margin > 0 ? "+" : ""}{formatNumber(item.margin)}</span>
+                      <span>Biên 2026: {item.margin > 0 ? "+" : ""}{formatNumber(item.margin)}</span>
                       <span>Fit: {item.composite.toFixed(1).replace(".", ",")}</span>
+                      {"note" in item ? <span className="admission-item__note">{item.note}</span> : null}
                     </div>
                   ))}
                 </div>
@@ -263,7 +299,7 @@ export default function HomePage() {
       <footer className="site-footer">
         <div className="site-footer__inner">
           <p>
-            La Bàn 2027 là bản trình bày quyết định cá nhân hóa, không phải bảng xếp hạng đại học phổ quát. Dữ liệu cập nhật đến 2026-07-26; cần chạy lại khi HUST, NEU và FTU công bố đề án 2027.
+            La Bàn 2027 là bản trình bày quyết định cá nhân hóa, không phải bảng xếp hạng đại học phổ quát. Dữ liệu tuyển sinh cập nhật đến 2026-12-01 (phương án HUST 2027); cần chạy lại khi HUST công bố công thức quy đổi SAT và khi NEU, FTU công bố đề án 2027.
           </p>
           <a href="#top">Về đầu trang</a>
         </div>

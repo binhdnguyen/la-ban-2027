@@ -3,7 +3,7 @@ export type School = "HUST" | "NEU" | "FTU";
 export const profileFacts = [
   { value: "1500", label: "SAT · Math 800" },
   { value: "8.0", label: "IELTS tổng" },
-  { value: "81,83", label: "XTTN HUST · công thức 2026" },
+  { value: "KXĐ", label: "Vị thế HUST 2027 · chờ công thức quy đổi SAT" },
 ];
 
 export const profileSignals = [
@@ -70,8 +70,8 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Global ICT · AI & Big Data / AIoT",
     school: "HUST",
     composite: 75.2,
-    feasibility: "Stretch · biên +0,01 so với 2025",
-    verdict: "Điểm fit tổng hợp cao nhất và cửa quốc tế mạnh, nhưng nằm đúng mép tham chiếu tuyển sinh.",
+    feasibility: "KXĐ 2027 · HUST bỏ xét tuyển tài năng; mốc diện 1.2 năm 2026: 86,50",
+    verdict: "Điểm fit tổng hợp cao nhất và cửa quốc tế mạnh; năm 2026 điểm chuẩn đã vượt mốc hồ sơ, vị thế 2027 chờ công thức SAT.",
     notes: ["100% tiếng Anh", "Hướng phần mềm / AI quốc tế", "Nguyện vọng với, không phải neo an toàn"],
     demand: {
       role: "Data Engineer",
@@ -90,9 +90,9 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "An toàn không gian số",
     school: "HUST",
     composite: 71.6,
-    feasibility: "Stretch · biên −0,49",
+    feasibility: "KXĐ 2027 · chỉ còn IT-E15-CTTN (tài năng, 60 chỉ tiêu); mốc diện 1.2 năm 2026: 89,89",
     verdict: "Khớp tò mò chủ động về cyber, nhưng SOC/on-call là cờ đỏ cần kiểm chứng trước khi khóa lựa chọn.",
-    notes: ["Phù hợp sở thích cao", "Cửa fresher hẹp", "Rủi ro on-call 24/7"],
+    notes: ["2027: chỉ còn mã tài năng", "Cửa fresher hẹp", "Rủi ro on-call 24/7"],
     demand: {
       role: "Cyber Security",
       count: "56 tin",
@@ -110,8 +110,8 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Kỹ thuật Điện tử–Viễn thông tiên tiến",
     school: "HUST",
     composite: 69.2,
-    feasibility: "Likely · biên +8,95",
-    verdict: "Phương án “fit cao + khả thi” tốt nhất để kiểm chứng điện tử–nhúng trong môi trường quốc tế.",
+    feasibility: "KXĐ 2027 · mốc diện 1.2 năm 2026: 81,06",
+    verdict: "Phương án fit cao để kiểm chứng điện tử–nhúng trong môi trường quốc tế; năm 2026 vẫn nằm trong tầm mốc hồ sơ, 2027 chờ công thức SAT.",
     notes: ["100% tiếng Anh", "Lõi mạch tương đối mềm", "Đầu ra IC / nhúng / phần mềm"],
     demand: {
       role: "Embedded Engineer",
@@ -130,7 +130,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Phân tích dữ liệu kinh tế · EDA",
     school: "NEU",
     composite: 68,
-    feasibility: "Likely · SAT 28,125 cao hơn mốc 2025 khoảng +1,35",
+    feasibility: "Mốc 2026: 27,24 · SAT 1500 quy đổi 28,125 (+0,885); đề án 2027 chờ 12/2026",
     verdict: "Đối trọng ngoài HUST mạnh nhất: tiếng Anh, business context và data/analytics, nhưng ít chiều sâu kỹ thuật hơn.",
     notes: ["Đối trọng ngoài HUST", "Nền phân tích dữ liệu", "Cần kiểm tra mức hứng thú business"],
     demand: {
@@ -150,7 +150,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Kỹ thuật Điện tử–Viễn thông chuẩn",
     school: "HUST",
     composite: 67.6,
-    feasibility: "Likely · biên +5,74",
+    feasibility: "KXĐ 2027 · thành chương trình tích hợp CN–ThS; mốc diện 1.2 năm 2026: 84,92",
     verdict: "Nền kỹ thuật chắc và linh hoạt cho nhúng, vi mạch hoặc đa phương tiện; phù hợp làm neo thực dụng.",
     notes: ["Nguồn chương trình cấp 1", "Embedded / firmware", "Neo kỹ thuật"],
     demand: {
@@ -170,7 +170,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Toán–Tin",
     school: "HUST",
     composite: 67,
-    feasibility: "Likely · biên +7,41",
+    feasibility: "KXĐ 2027 · thành chương trình tích hợp CN–ThS; mốc diện 1.2 năm 2026: 79,65",
     verdict: "Neo phòng thủ linh hoạt với WLB cao nhất trong nhóm đầu; né mạch nhưng vẫn giữ cửa data, software và nghiên cứu.",
     notes: ["WLB 78", "Linh hoạt học thuật", "Cần hợp toán trừu tượng"],
     demand: {
@@ -190,7 +190,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Kinh doanh quốc tế & Phân tích dữ liệu kinh doanh",
     school: "FTU",
     composite: 65,
-    feasibility: "KXĐ · không có điểm chuẩn riêng tuyến SAT",
+    feasibility: "KXĐ · FTU chưa công bố phương án 2027; không có điểm chuẩn riêng tuyến SAT",
     verdict: "Quốc tế tốt nhưng lệch hồ sơ kỹ thuật; điều kiện và chi phí cơ hội bằng UQ cần xác minh riêng.",
     notes: ["Feasibility KXĐ", "Business analytics", "Không mặc định có bằng UQ"],
     demand: {
@@ -210,7 +210,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Phân tích kinh doanh · BA 2+2 CSUSB",
     school: "NEU",
     composite: 63,
-    feasibility: "Likely · biên +0,63",
+    feasibility: "Mốc 2026: 27,40 · SAT 1500 quy đổi 28,125 (+0,725); đề án 2027 chờ 12/2026",
     verdict: "Cửa quốc tế rõ nhưng BA nặng stakeholder và học phí giai đoạn chuyển tiếp có thể vượt trần gia đình.",
     notes: ["2+2 đã xác minh", "Business analyst / product", "Kiểm tra chi phí chuyển tiếp"],
     demand: {
@@ -230,7 +230,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Logistics toàn cầu & Đổi mới chuỗi cung ứng",
     school: "FTU",
     composite: 60.8,
-    feasibility: "KXĐ · không có điểm chuẩn riêng tuyến SAT",
+    feasibility: "KXĐ · FTU chưa công bố phương án 2027; không có điểm chuẩn riêng tuyến SAT",
     verdict: "Thị trường có nhu cầu thật nhưng mini-project logistics cho tín hiệu không phù hợp với hồ sơ hiện tại.",
     notes: ["Feasibility KXĐ", "SCM / operations", "Tín hiệu sở thích thấp"],
     demand: {
@@ -250,7 +250,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Hệ thống thông tin quản lý",
     school: "NEU",
     composite: 59.8,
-    feasibility: "Likely · biên +0,63",
+    feasibility: "Biên mỏng · mốc 2026: 28,01, SAT 1500 quy đổi 28,125 (+0,115); đề án 2027 chờ 12/2026",
     verdict: "Phương án BA/PO hệ thống có WLB khá, nhưng không tận dụng tối đa thiên hướng kỹ thuật sâu.",
     notes: ["BA / PO hệ thống", "WLB khá", "Fit kỹ thuật trung bình"],
     demand: {
@@ -270,7 +270,7 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Kinh tế đối ngoại chất lượng cao",
     school: "FTU",
     composite: 59.8,
-    feasibility: "Target / Likely theo mức chung 27,5",
+    feasibility: "Stretch theo mốc chung 2026: 28,75 · FTU chưa công bố phương án 2027",
     verdict: "Quốc tế mạnh nhưng là lựa chọn kinh doanh thuần, lệch nhất với trục kỹ thuật và sản phẩm hữu hình.",
     notes: ["International trade", "Quốc tế 80", "Fit sở thích 35"],
     demand: {
@@ -290,9 +290,9 @@ export const decisionPrograms: DecisionProgram[] = [
     name: "Vi điện tử & Công nghệ nano",
     school: "HUST",
     composite: 58.6,
-    feasibility: "Target trong mô hình HUST · biên +4,63",
+    feasibility: "KXĐ 2027 · thành chương trình tích hợp CN–ThS; mốc diện 1.2 năm 2026: 85,54",
     verdict: "Tên ngành hấp dẫn theo xu hướng bán dẫn nhưng fit hiện tại thấp vì mạch/vật lý và WLB; không nên chọn theo hype.",
-    notes: ["Phân vùng chuyên biệt: Target", "Khung chương trình KXĐ", "Cờ đỏ fit / WLB"],
+    notes: ["Vị thế 2027 KXĐ", "Khung chương trình KXĐ", "Cờ đỏ fit / WLB"],
     demand: {
       role: "Thiết kế vi mạch IC",
       count: "0 tin khớp",
@@ -350,7 +350,7 @@ export const programProfiles: ProgramProfile[] = [
     name: "Global ICT",
     identity: "Chương trình CNTT quốc tế kết hợp nền khoa học máy tính với hai hướng AI–Big Data và AIoT, nổi bật bởi môi trường học hoàn toàn bằng tiếng Anh và lộ trình 3+2 với Đại học Aizu.",
     teaching: "100% tiếng Anh · có lộ trình 3+2 Aizu",
-    admission: "Stretch · biên +0,01 so với mốc 2025",
+    admission: "Cử nhân · 160 chỉ tiêu 2027 · vị thế KXĐ (mốc diện 1.2 năm 2026: 86,50)",
     study: [
       "Lập trình, cấu trúc dữ liệu & giải thuật, hệ điều hành, mạng và thiết kế hệ thống.",
       "Nhánh AI–Big Data: học máy, xử lý dữ liệu và hệ thống AI dựa trên dữ liệu.",
@@ -369,18 +369,18 @@ export const programProfiles: ProgramProfile[] = [
     ],
     facts: [
       { text: "100% môn học bằng tiếng Anh và có lộ trình 3+2 với Đại học Aizu.", source: "SoICT · IT-E7", url: "https://soict.hust.edu.vn/en/global-ict-program-it-e7.html" },
-      { text: "XTTN 2026 dùng SAT cùng điểm thưởng ngoại ngữ; IELTS từ 7.0 đạt mức thưởng tối đa trong bảng SAT.", source: "HUST · QĐ 3030/2026", url: "https://www.hust.edu.vn/uploads/sys/tuyen-sinh/2026_03/qui-dinh-ve-xttn-nam-2026-ky.pdf" },
+      { text: "Năm 2027 SAT là phương thức riêng; IELTS 7.0–9.0 chỉ được cộng 0,5 điểm trên thang 30; chương trình tiên tiến yêu cầu IELTS từ 5.0.", source: "HUST · Phương án tuyển sinh 2027", url: "https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-cong-bo-phuong-an-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-656126.html" },
       { text: "Samsung R&D Hà Nội công bố các hướng AI, IoT, Big Data, mobile/network và 5G.", source: "Samsung Việt Nam", url: "https://news.samsung.com/vn/samsung-bat-dau-xay-dung-trung-tam-nghien-cuu-va-phat-trien-moi-tai-viet-nam" },
     ],
-    unknowns: ["Điểm chuẩn và chỉ tiêu 2027", "Chi phí, GPA và số suất 3+2", "Đầu ra việc làm riêng của IT-E7"],
+    unknowns: ["Công thức quy đổi SAT và điểm chuẩn 2027", "Chi phí, GPA và số suất 3+2", "Đầu ra việc làm riêng của IT-E7"],
   },
   {
     code: "IT-E15",
     school: "HUST",
-    name: "An toàn không gian số",
+    name: "An toàn không gian số (2027: IT-E15-CTTN)",
     identity: "Chương trình an ninh mạng quốc tế thiên về bảo vệ hệ thống, mạng và ứng dụng, với nền khoa học máy tính bắt buộc và thời lượng thực hành phòng thí nghiệm đáng kể.",
     teaching: "100% tiếng Anh · nghiên cứu từ năm 2, thực tập từ năm 3",
-    admission: "Stretch · biên −0,49 so với mốc 2025",
+    admission: "2027 chỉ còn mã tài năng IT-E15-CTTN · 60 chỉ tiêu · 5 năm ra Thạc sĩ · vị thế KXĐ (mốc diện 1.2 năm 2026: 89,89)",
     study: [
       "Lập trình, kiến trúc máy tính, hệ điều hành, lập trình hệ thống và mạng.",
       "Mật mã ứng dụng, an ninh mạng–hệ thống và phát triển ứng dụng web an toàn.",
@@ -400,9 +400,10 @@ export const programProfiles: ProgramProfile[] = [
     facts: [
       { text: "Chương trình 100% tiếng Anh, được xây dựng với Viettel, Bkav và IBM.", source: "SoICT · IT-E15", url: "https://soict.hust.edu.vn/en/it-e15.html" },
       { text: "Sinh viên có thể nghiên cứu từ năm hai, thực tập từ năm ba; thời lượng lab tương đương lý thuyết.", source: "SoICT · IT-E15", url: "https://soict.hust.edu.vn/en/it-e15.html" },
+      { text: "Năm 2027 không còn mã cử nhân IT-E15; chỉ tuyển IT-E15-CTTN (60 chỉ tiêu), đăng ký trực tiếp trên Hệ thống.", source: "HUST · Phương án tuyển sinh 2027", url: "https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-cong-bo-phuong-an-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-656126.html" },
       { text: "EY Digital Trust Hà Nội có cửa từ fresh graduate, nhưng đây không phải SOC hay pentest thuần.", source: "EY Careers", url: "https://careers.ey.com/ey/job/Ha-Noi-Graduate-to-Senior-Consultant-IT-Audit-%28Digital-Trust%29-in-Hanoi-Office/1369061533/" },
     ],
-    unknowns: ["Điểm chuẩn và chỉ tiêu 2027", "Tỷ lệ đầu ra theo từng nhánh cyber", "Mức chấp nhận trực ca/on-call thực tế"],
+    unknowns: ["Điểm chuẩn IT-E15-CTTN 2027", "Tỷ lệ đầu ra theo từng nhánh cyber", "Mức chấp nhận trực ca/on-call thực tế"],
   },
   {
     code: "ET-E4",
@@ -410,7 +411,7 @@ export const programProfiles: ProgramProfile[] = [
     name: "Kỹ thuật Điện tử–Viễn thông tiên tiến",
     identity: "Chương trình điện tử–viễn thông bằng tiếng Anh, giữ lõi mạch–tín hiệu–truyền thông nhưng có lớp phần mềm và machine learning đủ để mở sang embedded, mạng, vi mạch và hệ thống số.",
     teaching: "Tiếng Anh · 132 tín chỉ theo khung đã đối chiếu",
-    admission: "Likely · biên +8,95 so với mốc 2025",
+    admission: "Cử nhân · 120 chỉ tiêu 2027 · vị thế KXĐ (mốc diện 1.2 năm 2026: 81,06)",
     study: [
       "Mạch, điện tử tương tự–số, tín hiệu & hệ thống và trường điện từ.",
       "Vi xử lý, hệ thống số, truyền thông số, mạng và hệ thống thông tin.",
@@ -440,7 +441,7 @@ export const programProfiles: ProgramProfile[] = [
     name: "Phân tích dữ liệu kinh tế · EDA",
     identity: "Chương trình định lượng bằng tiếng Anh đặt toán, thống kê, lập trình và học máy trong bối cảnh kinh tế–kinh doanh, thay vì đi sâu vào hệ thống máy tính như HUST.",
     teaching: "Tiếng Anh · bối cảnh kinh tế–kinh doanh",
-    admission: "Likely theo proxy 2025 · biên khoảng +1,35",
+    admission: "Mốc 2026: 27,24 · SAT 1500 quy đổi 28,125 (+0,885) · đề án 2027 chờ 12/2026",
     study: [
       "Toán, xác suất–thống kê, kinh tế lượng và phân tích chuỗi thời gian.",
       "R, Python, SQL, xử lý dữ liệu, cấu trúc dữ liệu và học máy.",
@@ -462,7 +463,7 @@ export const programProfiles: ProgramProfile[] = [
       { text: "Khung hợp nhất cho thấy lõi định lượng gồm học máy, R/Python/SQL và chuỗi thời gian.", source: "NEU · thông tin chương trình", url: "https://mfe.neu.edu.vn/dseb-tong-quan-ve-chuong-trinh" },
       { text: "Điểm chuẩn EP03 năm 2025 được đối chiếu là 26,78; NEU không công bố mốc riêng cho tuyến SAT.", source: "VnExpress · điểm chuẩn NEU", url: "https://vnexpress.net/diem-chuan-dai-hoc-kinh-te-quoc-dan-nam-2025-2024-2023-5090961.html" },
     ],
-    unknowns: ["Đề án và công thức tuyển sinh 2027", "Điểm chuẩn riêng tuyến SAT", "Đầu ra việc làm đại diện theo chương trình"],
+    unknowns: ["Đề án 2027: công thức SAT và điểm thưởng IELTS ở tuyến SAT", "Điểm chuẩn riêng tuyến SAT", "Đầu ra việc làm đại diện theo chương trình"],
   },
   {
     code: "ET1",
@@ -470,7 +471,7 @@ export const programProfiles: ProgramProfile[] = [
     name: "Kỹ thuật Điện tử–Viễn thông",
     identity: "Chương trình chuẩn bằng tiếng Việt cung cấp nền mạch–tín hiệu–hệ thống rồi cho phép rẽ vào năm mô-đun, từ máy tính nhúng và vi mạch đến mạng, vô tuyến và đa phương tiện.",
     teaching: "Tiếng Việt · 132 tín chỉ · 5 mô-đun",
-    admission: "Likely · biên +5,74 so với mốc 2025",
+    admission: "Tích hợp CN–ThS · 460 chỉ tiêu 2027 · vị thế KXĐ (mốc diện 1.2 năm 2026: 84,92)",
     study: [
       "Toán–khoa học cơ bản, lý thuyết mạch, tín hiệu, trường điện từ và vi xử lý.",
       "Năm mô-đun: máy tính nhúng, vô tuyến, mạng, đa phương tiện và thiết kế vi mạch.",
@@ -500,7 +501,7 @@ export const programProfiles: ProgramProfile[] = [
     name: "Toán–Tin",
     identity: "Chương trình chuẩn kết hợp toán ứng dụng và khoa học máy tính để tạo nền linh hoạt cho dữ liệu, định lượng, phần mềm, tính toán khoa học và nghiên cứu sau đại học.",
     teaching: "Tiếng Việt · 132 tín chỉ · 4 hướng mô-đun",
-    admission: "Likely · biên +7,41 so với mốc 2025",
+    admission: "Tích hợp CN–ThS · 150 chỉ tiêu 2027 · vị thế KXĐ (mốc diện 1.2 năm 2026: 79,65)",
     study: [
       "Giải tích, đại số, xác suất–thống kê, toán rời rạc, tối ưu và phương pháp số.",
       "Lập trình, cấu trúc dữ liệu, cơ sở dữ liệu, hệ điều hành, mạng và kiến trúc máy tính.",
@@ -1051,6 +1052,22 @@ export const salaryCareerGroups: SalaryCareerGroup[] = [
   },
 ];
 
+export const admissions2027 = {
+  publishedAt: "2026-12-01",
+  sourceUrl: "https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-cong-bo-phuong-an-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-656126.html",
+  changes: [
+    { title: "Ba phương thức", detail: "TSA, điểm thi THPT 2027 và SAT (phương thức riêng), cộng tuyển thẳng theo quy định của Bộ. Không còn xét hồ sơ năng lực kèm phỏng vấn, không còn ACT, A-Level, AP, IB." },
+    { title: "IELTS chỉ còn điểm cộng nhỏ", detail: "IELTS 7.0–9.0 được cộng 0,5 điểm trên thang 30 khi xét SAT hoặc TSA. Ở phương thức THPT, IELTS 7.0 trở lên quy đổi môn tiếng Anh thành 10 (tổ hợp A01, D01, D07)." },
+    { title: "Mã chương trình thay đổi", detail: "77 chương trình, 9.500 chỉ tiêu. IT-E15 chỉ còn bản tài năng IT-E15-CTTN. ET1, MI1, IT2, EE2, ME1, MS2 thành chương trình tích hợp cử nhân–thạc sĩ. Chín chương trình tài năng còn lại xét sau khi nhập học." },
+  ],
+  timeline: [
+    { date: "5–15/12/2026", label: "Đăng ký TSA đợt 1 (thi 16–17/1/2027)" },
+    { date: "5–15/2/2027", label: "Đăng ký TSA đợt 2 (thi 20–21/3/2027)" },
+    { date: "5–15/4/2027", label: "Đăng ký TSA đợt 3 (thi 22–23/5/2027)" },
+    { date: "Chưa công bố", label: "Công thức quy đổi SAT và ngưỡng điểm HUST 2027" },
+  ],
+} as const;
+
 export const admissionZones = [
   {
     id: "stretch",
@@ -1058,7 +1075,7 @@ export const admissionZones = [
     description: "Biên khoảng ≤ 0",
     color: "#d63c76",
     items: [
-      { code: "IT-E15", name: "An toàn không gian số", cutoff: 89.89, margin: -8.06, composite: 71.6 },
+      { code: "IT-E15", name: "An toàn không gian số", cutoff: 89.89, margin: -8.06, composite: 71.6, note: "2027: chỉ còn IT-E15-CTTN" },
       { code: "EE2", name: "Kỹ thuật Điều khiển & Tự động hóa", cutoff: 89.5, margin: -7.67, composite: 60.0 },
       { code: "IT2", name: "Công nghệ thông tin: Kỹ thuật máy tính", cutoff: 88.59, margin: -6.76, composite: 73.4 },
       { code: "IT-E7", name: "Công nghệ thông tin Global ICT (AI & Big Data / AIoT)", cutoff: 86.5, margin: -4.67, composite: 75.2 },
@@ -1111,59 +1128,59 @@ export const universityShortlists: UniversityShortlist[] = [
   {
     school: "HUST",
     name: "Đại học Bách khoa Hà Nội",
-    summary: "Chiều sâu kỹ thuật mạnh nhất; năm 2026 khối STEM tăng mạnh đẩy nhiều mã kỹ thuật lên Stretch.",
+    summary: "Chiều sâu kỹ thuật mạnh nhất. Năm 2027 HUST bỏ xét tuyển tài năng, SAT thành phương thức riêng; vị thế từng mã chờ công thức quy đổi SAT.",
     options: [
       {
         code: "IT-E7",
         name: "Công nghệ thông tin Global ICT (AI & Big Data / AIoT)",
-        status: "Stretch · biên −4,67 (mốc 2026: 86,50)",
-        statusTone: "stretch",
+        status: "KXĐ 2027 · mốc diện 1.2 năm 2026: 86,50",
+        statusTone: "conditional",
         reason: "Điểm phù hợp tổng hợp cao nhất (75,2), học 100% bằng tiếng Anh và giữ nhiều cửa rẽ giữa phần mềm, AI, dữ liệu và AIoT.",
-        caution: "Điểm chuẩn 2026 tăng lên 86,50 khiến biên âm −4,67 (năm 2025 là 81,82); lộ trình 3+2 Aizu không đồng nghĩa chuyển tiếp hoặc học bổng tự động.",
+        caution: "Năm 2026 điểm chuẩn diện 1.2 lên 86,50, cao hơn mốc hồ sơ; năm 2027 phải chờ công thức quy đổi SAT. Lộ trình 3+2 Aizu không đồng nghĩa chuyển tiếp hoặc học bổng tự động.",
       },
       {
         code: "IT2",
         name: "Công nghệ thông tin: Kỹ thuật máy tính",
-        status: "Stretch · biên −6,76 (mốc 2026: 88,59)",
-        statusTone: "stretch",
+        status: "KXĐ 2027 · mốc diện 1.2 năm 2026: 88,59",
+        statusTone: "conditional",
         reason: "Nền máy tính rộng với ba hướng Hệ nhúng & IoT, Mạng máy tính và An toàn thông tin; phù hợp tư duy logic và tránh mạch analog nặng.",
-        caution: "Điểm chuẩn 2026 tăng lên 88,59 khiến biên âm −6,76; chương trình dạy bằng tiếng Việt, là nguyện vọng tham vọng chứ không phải neo.",
+        caution: "Năm 2027 thành chương trình tích hợp cử nhân–thạc sĩ (200 chỉ tiêu). Mốc 2026 là 88,59; dạy bằng tiếng Việt, là nguyện vọng tham vọng chứ không phải neo.",
       },
       {
-        code: "IT-E15",
-        name: "An toàn không gian số",
-        status: "Stretch · biên −8,06 (mốc 2026: 89,89)",
+        code: "IT-E15-CTTN",
+        name: "An toàn không gian số — chương trình tài năng",
+        status: "KXĐ 2027 · chỉ còn mã tài năng (mốc diện 1.2 năm 2026 của IT-E15: 89,89)",
         statusTone: "stretch",
         reason: "Khớp tò mò về cyber, học 100% bằng tiếng Anh, có nghiên cứu từ năm hai và thực tập từ năm ba.",
-        caution: "Điểm chuẩn 2026 tăng vọt lên 89,89 khiến biên âm −8,06; cửa fresher hẹp hơn software phổ thông; SOC và ứng cứu sự cố có thể kéo theo trực ca.",
+        caution: "Năm 2027 không còn mã cử nhân IT-E15: chỉ còn IT-E15-CTTN (60 chỉ tiêu, 5 năm ra Thạc sĩ), nhiều khả năng khó hơn mức 89,89 năm 2026. Cửa fresher hẹp hơn software; SOC có thể kéo theo trực ca.",
       },
       {
         code: "ET-E4",
         name: "Kỹ thuật Điện tử – Viễn thông tiên tiến",
-        status: "Likely · biên +0,77 (mốc 2026: 81,06)",
-        statusTone: "likely",
-        reason: "Neo kỹ thuật Elitech tiếng Anh duy nhất còn trúng tuyển sau đợt tăng điểm 2026; cân bằng giữa tiếng Anh, kỹ thuật cứng, embedded và khoảng đệm tuyển sinh.",
-        caution: "Biên an toàn co từ +8,95 xuống còn +0,77; không thể né mạch, tín hiệu và trường điện từ trong giai đoạn nền.",
+        status: "KXĐ 2027 · mốc diện 1.2 năm 2026: 81,06",
+        statusTone: "conditional",
+        reason: "Mã kỹ thuật tiếng Anh duy nhất trong cụm điện tử–nhúng còn nằm trong tầm mốc hồ sơ năm 2026; cân bằng giữa tiếng Anh, kỹ thuật cứng và embedded. Năm 2027: cử nhân, 120 chỉ tiêu.",
+        caution: "Năm 2026 biên chỉ còn +0,77 và mốc 81,83 không áp dụng cho 2027; không thể né mạch, tín hiệu và trường điện từ trong giai đoạn nền.",
       },
       {
         code: "ET1",
         name: "Kỹ thuật Điện tử – Viễn thông",
-        status: "Stretch · biên −3,09 (mốc 2026: 84,92)",
-        statusTone: "stretch",
+        status: "KXĐ 2027 · mốc diện 1.2 năm 2026: 84,92",
+        statusTone: "conditional",
         reason: "Neo kỹ thuật thực dụng với năm mô-đun, cho phép rẽ sang máy tính nhúng, vi mạch, mạng, vô tuyến hoặc đa phương tiện.",
-        caution: "Điểm chuẩn 2026 tăng vọt lên 84,92 khiến biên âm −3,09; chương trình dạy bằng tiếng Việt và không còn là neo an toàn như mốc 2025.",
+        caution: "Năm 2027 thành chương trình tích hợp cử nhân–thạc sĩ (460 chỉ tiêu, có thể dừng ở 4 năm lấy bằng cử nhân) và có ET1-CTTN xét sau nhập học. Mốc 2026 là 84,92; dạy bằng tiếng Việt.",
       },
     ],
   },
   {
     school: "NEU",
     name: "Đại học Kinh tế Quốc dân",
-    summary: "Đối trọng data và business-tech; SAT 1500 quy đổi 28,125 theo thang điểm tương đương chung 2026.",
+    summary: "Đối trọng data và business-tech; SAT 1500 quy đổi 28,125 theo công thức 2026. Năm 2027 NEU vẫn xét SAT độc lập; đề án chi tiết (mức cộng IELTS, danh sách mã) dự kiến tháng 12/2026.",
     options: [
       {
         code: "EP03",
         name: "Phân tích dữ liệu kinh tế (EDA)",
-        status: "Likely · biên +0,89 (mốc 2026: 27,24)",
+        status: "Likely theo mốc 2026 · biên +0,89 (27,24)",
         statusTone: "likely",
         reason: "Lựa chọn định lượng nhất trong khối kinh tế NEU, kết hợp học máy, R, Python, SQL và bối cảnh kinh tế–kinh doanh bằng tiếng Anh.",
         caution: "Ít chiều sâu hệ thống hơn HUST; cần kiểm chứng hứng thú thật với data thay vì chọn theo độ nóng của thị trường.",
@@ -1171,7 +1188,7 @@ export const universityShortlists: UniversityShortlist[] = [
       {
         code: "EP06",
         name: "Phân tích kinh doanh (Business Analytics)",
-        status: "Likely · biên +0,73 (mốc 2026: 27,40)",
+        status: "Likely theo mốc 2026 · biên +0,73 (27,40)",
         statusTone: "likely",
         reason: "Cửa business-tech và quốc tế rõ, dạy bằng tiếng Anh và có cơ hội chuyển tiếp 2+2 sang CSUSB, Griffith hoặc Macquarie.",
         caution: "Công việc BA nặng stakeholder; chi phí và điều kiện giai đoạn chuyển tiếp có thể vượt trần gia đình nên phải hỏi trực tiếp AEP.",
@@ -1195,7 +1212,7 @@ export const universityShortlists: UniversityShortlist[] = [
       {
         code: "EP14",
         name: "Logistics và Quản lý chuỗi cung ứng tích hợp chứng chỉ quốc tế (LSIC)",
-        status: "Likely · biên +0,26 (mốc 2026: 27,87)",
+        status: "Likely theo mốc 2026 · biên +0,26 (27,87)",
         statusTone: "likely",
         reason: "Chương trình tiếng Anh đúng đích Supply Chain Analyst, có giáo trình quốc tế và lớp nghiệp vụ logistics–chuỗi cung ứng rõ.",
         caution: "Đây là lựa chọn domain-first, kém linh hoạt nếu chưa chắc thích SCM; khoảng đệm mỏng hơn EP03 và EP06.",
@@ -1205,7 +1222,7 @@ export const universityShortlists: UniversityShortlist[] = [
   {
     school: "FTU",
     name: "Đại học Ngoại thương",
-    summary: "Mạnh ở business-side quốc tế và FDI; điểm chuẩn 2026 lập đỉnh mới từ 28,70 đến 29,70.",
+    summary: "Mạnh ở business-side quốc tế và FDI; điểm chuẩn 2026 lập đỉnh mới từ 28,70 đến 29,70. FTU chưa công bố phương án 2027 (tính đến 2026-12-01).",
     options: [
       {
         code: "NTHKD05",
@@ -1324,7 +1341,37 @@ export const publicDocuments: PublicDocument[] = [
     access: "hosted",
     href: "/documents/HUST-QD-3030-XTTN-2026-official.pdf",
     canonicalUrl: "https://www.hust.edu.vn/uploads/sys/tuyen-sinh/2026_03/qui-dinh-ve-xttn-nam-2026-ky.pdf",
-    detail: "Bản lưu nguyên vẹn của quyết định chính thức; dùng cho công thức XTTN và điểm thưởng ngoại ngữ.",
+    detail: "Bản lưu nguyên vẹn của quyết định chính thức. Chỉ còn giá trị lịch sử: năm 2027 HUST bỏ xét tuyển tài năng.",
+  },
+  {
+    id: "hust-admissions-2027",
+    category: "Tuyển sinh",
+    title: "Phương án tuyển sinh HUST 2027",
+    publisher: "Đại học Bách khoa Hà Nội",
+    year: 2026,
+    access: "source",
+    href: "https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-cong-bo-phuong-an-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-656126.html",
+    detail: "Công bố 2026-12-01: ba phương thức TSA, THPT, SAT; bảng điểm cộng ngoại ngữ; danh mục 77 chương trình và chỉ tiêu.",
+  },
+  {
+    id: "hust-tsa-2027",
+    category: "Tuyển sinh",
+    title: "Kế hoạch thi Đánh giá tư duy TSA 2027",
+    publisher: "Đại học Bách khoa Hà Nội",
+    year: 2026,
+    access: "source",
+    href: "https://hust.edu.vn/vi/news/tin-tuc-su-kien/tsa-nam-2027-mo-rong-dia-ban-ung-dung-cong-nghe-hien-dai-656076.html",
+    detail: "Ba đợt thi 2027 và thời gian đăng ký từng đợt; đăng ký tại tsa.hust.edu.vn.",
+  },
+  {
+    id: "neu-direction-2027",
+    category: "Tuyển sinh",
+    title: "Thông báo 1559 — Phương hướng tuyển sinh NEU 2027",
+    publisher: "Đại học Kinh tế Quốc dân",
+    year: 2026,
+    access: "source",
+    href: "https://bsneu.neu.edu.vn/wp-content/uploads/2026/07/Thong-Bao-so-1559-ngay-26.6.2026-ve-phuong-huong-tuyen-sinh-DHCQ-nam-2027-cua-DH-KTQD.pdf",
+    detail: "Văn bản ngày 2026-06-26: nhóm SAT/ACT/A-Level, ĐGNL trong nước, THPT; mức cụ thể chờ đề án tháng 12/2026.",
   },
   {
     id: "hust-xttn-2025",
@@ -1471,8 +1518,13 @@ export const publicDocuments: PublicDocument[] = [
 
 export const publicSources = [
   {
+    title: "HUST — Phương án tuyển sinh 2027",
+    detail: "Ba phương thức TSA / THPT / SAT; điểm cộng IELTS tối đa 0,5/30; 77 chương trình",
+    url: "https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-cong-bo-phuong-an-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-656126.html",
+  },
+  {
     title: "HUST — Quy định Xét tuyển tài năng 2026",
-    detail: "QĐ 3030 · công thức dùng để tính mốc 81,83",
+    detail: "QĐ 3030 · công thức của mốc 81,83 (chỉ còn giá trị lịch sử)",
     url: "https://www.hust.edu.vn/uploads/sys/tuyen-sinh/2026_03/qui-dinh-ve-xttn-nam-2026-ky.pdf",
   },
   {
@@ -1513,8 +1565,10 @@ export const publicSources = [
 ] as const;
 
 export const caveats = [
-  "Công thức và đề án tuyển sinh 2027 chưa được công bố; mọi vị thế hiện tại là proxy 2025–2026.",
-  "81,83 dùng công thức 2026 nhưng điểm chuẩn so sánh là 2025; hai thang không hoàn toàn đồng nhất.",
+  "HUST 2027 bỏ xét tuyển tài năng; công thức quy đổi SAT và ngưỡng điểm chưa công bố, nên vị thế từng mã HUST năm 2027 là KHÔNG XÁC MINH ĐƯỢC.",
+  "Mốc 81,83 và các biên diện 1.2 chỉ mô tả mùa tuyển sinh 2026; chúng không phải phân vùng 2027.",
+  "Đề án NEU 2027 (dự kiến tháng 12/2026) và phương án FTU 2027 chưa có; số liệu NEU/FTU là mốc 2026.",
+  "Giới hạn điểm cộng 0,5/30 và tối đa 3 phương thức mỗi chương trình (Thông tư 95/2026) mới được đối chiếu qua báo chí, chưa đọc văn bản gốc.",
   "Điểm fit là rubric phân tích. Chênh 2–4 điểm nằm trong vùng nhiễu, không phải khác biệt đo lường chính xác.",
   "Likely không có nghĩa là chắc đỗ; FTU vẫn KXĐ vì thiếu điểm riêng tuyến SAT theo chương trình.",
   "Một nguồn khảo sát đãi ngộ mật đã bị loại hoàn toàn khỏi đầu ra công khai.",

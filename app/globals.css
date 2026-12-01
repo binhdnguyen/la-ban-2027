@@ -697,6 +697,25 @@
   .admission-item span { display: block; margin-top: .35rem; color: var(--ink-soft); font: 500 .72rem var(--font-mono); }
   .admission-note { margin-top: 1.4rem; padding: 1rem 1.2rem; border: 1px solid var(--warning); background: color-mix(in srgb, var(--ochre-soft) 65%, transparent); }
   .admission-note strong { display: block; margin-bottom: .25rem; }
+  .admission-update { display: grid; gap: 1.5rem; margin-bottom: 2.2rem; padding: clamp(1.2rem, 3vw, 2rem); border: 2px solid var(--ink); border-left-width: 6px; border-left-color: var(--iris); background: var(--surface); box-shadow: var(--shadow-hard); }
+  .admission-update__intro { display: grid; gap: .75rem; }
+  .admission-update__intro h3 { max-width: 22ch; font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
+  .admission-update__intro p { max-width: 68ch; color: var(--ink-soft); }
+  .admission-update__intro strong { color: var(--ink); }
+  .admission-update__changes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .admission-update__changes article { padding: 1rem 1.1rem 0 0; }
+  .admission-update__changes article + article { padding-left: 1.1rem; border-left: 1px solid var(--line); }
+  .admission-update__changes h4 { font-family: var(--font-display); font-size: 1.05rem; }
+  .admission-update__changes p { margin-top: .4rem; color: var(--ink-soft); font-size: .92rem; }
+  .admission-update__timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; list-style: none; border: 1px solid var(--line); background: var(--surface-2); }
+  .admission-update__timeline li { display: grid; gap: .3rem; padding: .85rem 1rem; }
+  .admission-update__timeline li + li { border-left: 1px solid var(--line); }
+  .admission-update__timeline strong { font: 700 .78rem var(--font-mono); color: var(--ink); }
+  .admission-update__timeline span { color: var(--ink-soft); font-size: .85rem; }
+  .admission-update__source { display: inline-flex; align-items: center; gap: .4rem; justify-self: start; min-height: 44px; font: 700 .75rem var(--font-mono); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .admission-update__source svg { width: 15px; height: 15px; }
+  .admission-lanes__caption { margin-bottom: .9rem; color: var(--ink-soft); font: 600 .72rem var(--font-mono); letter-spacing: .04em; }
+  .admission-item .admission-item__note { color: var(--warning); font-weight: 700; }
   .university-shortlist { margin-top: 2.2rem; }
   .university-shortlist__intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(280px, .55fr); gap: 2rem; align-items: end; padding: clamp(1.3rem, 3vw, 2.4rem); border: 2px solid var(--ink); border-bottom: 0; background: var(--surface-2); }
   .university-shortlist__intro h3 { max-width: 15ch; margin-top: .8rem; font-size: clamp(2rem, 4vw, 3.8rem); }
@@ -844,6 +863,14 @@
   .hero-art { width: min(94%, 560px); margin-top: 2.5rem; justify-self: center; }
   .profile-grid { grid-template-columns: 1fr; }
   .profile-card--feature { grid-row: auto; min-height: 460px; }
+  .admission-update__changes { grid-template-columns: 1fr; }
+  .admission-update__changes article,
+  .admission-update__changes article + article { padding: 1rem 0 0; border-left: 0; }
+  .admission-update__changes article + article { margin-top: .5rem; border-top: 1px solid var(--line); }
+  .admission-update__timeline { grid-template-columns: 1fr 1fr; }
+  .admission-update__timeline li + li { border-left: 0; }
+  .admission-update__timeline li:nth-child(even) { border-left: 1px solid var(--line); }
+  .admission-update__timeline li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .section-heading { grid-template-columns: 1fr; }
   .section-heading__aside { justify-self: start; }
   .program-atlas { grid-template-columns: 1fr; }
@@ -896,6 +923,10 @@
   .university-shortlist__school button { min-height: 104px; }
   .university-shortlist__intro h3 { font-size: clamp(2rem, 11vw, 3rem); }
   .admission-item { border-top: 1px solid var(--line); border-left: 0; }
+  .admission-update { box-shadow: none; }
+  .admission-update__timeline { grid-template-columns: 1fr; }
+  .admission-update__timeline li:nth-child(even) { border-left: 0; }
+  .admission-update__timeline li + li { border-top: 1px solid var(--line); }
   .site-footer__inner { grid-template-columns: 1fr; }
 }
 
