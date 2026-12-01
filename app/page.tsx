@@ -6,6 +6,7 @@ import {
   BookOpen,
   CalendarClock,
   CheckCircle2,
+  Cpu,
   ExternalLink,
   FileCheck2,
   FlaskConical,
@@ -35,6 +36,7 @@ import {
   profileFacts,
   profileSignals,
   publicSources,
+  semiconductorAppendix,
 } from "@/lib/site-data";
 
 function formatNumber(value: number) {
@@ -292,6 +294,56 @@ export default function HomePage() {
                 <p>Trang dùng hồ sơ ẩn danh và không công bố bảng, số liệu hay trích đoạn từ nguồn Talentnet–Mercer bị hạn chế phân phối.</p>
               </div>
             </aside>
+          </div>
+        </section>
+
+        <section className="section-shell semiconductor-section" id="semiconductor">
+          <SectionHeading
+            chapter="Phụ lục A · Bán dẫn"
+            title="Muốn lên bán dẫn cấp cao? Chọn nền Điện tử–Máy tính, giữ toán mạnh."
+            kicker="Đối chiếu một thread hỏi–đáp của cộng đồng bán dẫn Việt Nam tại Đài Loan với danh mục HUST 2027. Phụ lục này không đổi điểm fit, không đổi thứ tự nguyện vọng và không thay phân vùng tuyển sinh."
+            aside={<span className="evidence-tag evidence-tag--analysis"><Cpu aria-hidden="true" /> NGUỒN CẤP 3 · {semiconductorAppendix.addedAt}</span>}
+          />
+
+          <div className="semiconductor-appendix">
+            <blockquote className="semiconductor-appendix__principle">
+              <p>“{semiconductorAppendix.principle}”</p>
+              <footer>Một tiến sĩ EDA (NTU), thread YVSIT ngày {semiconductorAppendix.threadDate}</footer>
+            </blockquote>
+
+            <ol className="semiconductor-paths" aria-label="Mã HUST 2027 theo hướng bán dẫn">
+              {semiconductorAppendix.paths.map((path) => (
+                <li key={path.codes}>
+                  <span className="semiconductor-paths__stance">{path.stance}</span>
+                  <strong>{path.codes}</strong>
+                  <p>{path.direction}</p>
+                  <p className="semiconductor-paths__note">{path.note}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="semiconductor-appendix__columns">
+              <div>
+                <h3>Thread nói gì</h3>
+                <ul>
+                  {semiconductorAppendix.signals.map((signal) => <li key={signal}>{signal}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h3>Việc cần làm trong đại học</h3>
+                <ol>
+                  {semiconductorAppendix.actions.map((action) => <li key={action}>{action}</li>)}
+                </ol>
+              </div>
+            </div>
+
+            <div className="admission-note">
+              <strong>Đây là ý kiến của một người, về thị trường Đài Loan.</strong> Các con số lương trong thread không xác minh được nên không đưa vào đây. Nghiên cứu thu nhập ở Chương 04 vẫn giữ kết luận: lương fresher bán dẫn ở Việt Nam không vượt trội. Bằng tích hợp cử nhân–thạc sĩ HUST có được trường Đài Loan công nhận là thạc sĩ hay không cũng chưa xác minh được.
+            </div>
+
+            <a className="admission-update__source" href={semiconductorAppendix.sourceUrl} target="_blank" rel="noreferrer">
+              Đọc bản tổng hợp thread trên Notion <ExternalLink aria-hidden="true" />
+            </a>
           </div>
         </section>
       </main>

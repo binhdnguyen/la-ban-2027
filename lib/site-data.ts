@@ -1068,6 +1068,31 @@ export const admissions2027 = {
   ],
 } as const;
 
+export const semiconductorAppendix = {
+  addedAt: "2026-12-01",
+  threadDate: "2026-11-27",
+  sourceUrl: "https://tyka.notion.site/T-ng-h-p-thread-YVSIT-H-c-t-p-ngh-nghi-p-b-n-d-n-t-i-i-Loan-AMA-4264582caf91819b8974e750ce89c9c7",
+  principle: "Càng gần khối Điện – Điện tử & Khoa học Máy tính càng tốt; các ngành khác bị phân biệt trên thị trường lao động.",
+  signals: [
+    "Xét thạc sĩ ở Đài Loan dựa trên ba thứ: trường đã học, ngành có gần Điện/Điện tử/CS không, và thứ hạng trong lớp. Có bài báo thì được ưu tiên.",
+    "Thiết kế IC số (front-end) là hướng nhận nhiều người mới nhất. IC analog lương cao nhưng hẹp. PCB, IC layout và tự động hóa/PLC bị khuyên tránh.",
+    "EDA và physical design đang cần nhiều thuật toán và toán. Chính tác giả học cử nhân Toán, thạc sĩ CS trong khoa Điện, rồi tiến sĩ EDA.",
+    "Vật liệu là ngành tốt thứ ba; nên nhắm đóng gói tiên tiến, 3D IC, silicon photonics. Vi điện tử HUST chuyển sang physical design được.",
+  ],
+  paths: [
+    { codes: "IT2 · ET1", stance: "Trục chính", direction: "Thiết kế IC số, kiến trúc máy tính, EDA; ET1 có module vi mạch từ học kỳ 5.", note: "Đúng khối Điện tử–Máy tính. ET1 đòi chịu Lý thuyết mạch và Trường điện từ hai năm đầu." },
+    { codes: "MI1 · IT1", stance: "Nhánh né mạch", direction: "EDA và physical design: bài toán thuật toán, tối ưu, mô hình toán.", note: "Hợp hồ sơ còn ngại mạch, và không khóa vào bán dẫn nếu sau này đổi hướng." },
+    { codes: "MS2", stance: "Có điều kiện", direction: "Công nghệ chế tạo, đóng gói tiên tiến, 3D IC, silicon photonics.", note: "Chỉ chọn khi thật sự thích vật lý và vật liệu; cờ đỏ fit cũ vẫn giữ." },
+    { codes: "ET-E9 · EE2", stance: "Không phải đường chính", direction: "Nhúng/IoT; tự động hóa thì thread khuyên tránh nếu nhắm bán dẫn.", note: "Vẫn là lựa chọn tốt theo mục tiêu khác, nhưng không phải lối vào bán dẫn cấp cao." },
+  ],
+  actions: [
+    "Giữ thứ hạng lớp từ năm nhất (Giải tích, Vật lý đại cương).",
+    "Vào lab làm đề tài nghiên cứu từ năm 2–3, nhắm một công bố.",
+    "Học tiếng Trung sớm nếu nhắm Đài Loan; IELTS không bù được.",
+    "Thi Olympic Toán sinh viên hoặc ICPC nếu đi nhánh MI1/IT1.",
+  ],
+} as const;
+
 export const admissionZones = [
   {
     id: "stretch",
@@ -1518,6 +1543,11 @@ export const publicDocuments: PublicDocument[] = [
 
 export const publicSources = [
   {
+    title: "YVSIT — Tổng hợp thread AMA bán dẫn tại Đài Loan",
+    detail: "Nguồn cấp 3 (ý kiến cá nhân, bản tổng hợp thứ cấp) · dùng cho Phụ lục A, không dùng số liệu lương",
+    url: "https://tyka.notion.site/T-ng-h-p-thread-YVSIT-H-c-t-p-ngh-nghi-p-b-n-d-n-t-i-i-Loan-AMA-4264582caf91819b8974e750ce89c9c7",
+  },
+  {
     title: "HUST — Phương án tuyển sinh 2027",
     detail: "Ba phương thức TSA / THPT / SAT; điểm cộng IELTS tối đa 0,5/30; 77 chương trình",
     url: "https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-cong-bo-phuong-an-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-656126.html",
@@ -1572,4 +1602,5 @@ export const caveats = [
   "Điểm fit là rubric phân tích. Chênh 2–4 điểm nằm trong vùng nhiễu, không phải khác biệt đo lường chính xác.",
   "Likely không có nghĩa là chắc đỗ; FTU vẫn KXĐ vì thiếu điểm riêng tuyến SAT theo chương trình.",
   "Một nguồn khảo sát đãi ngộ mật đã bị loại hoàn toàn khỏi đầu ra công khai.",
+  "Phụ lục bán dẫn dựa trên ý kiến cá nhân trong một thread cộng đồng (qua bản tổng hợp thứ cấp); không dùng các con số lương trong thread.",
 ];

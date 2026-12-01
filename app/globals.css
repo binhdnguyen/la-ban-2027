@@ -714,6 +714,23 @@
   .admission-update__timeline span { color: var(--ink-soft); font-size: .85rem; }
   .admission-update__source { display: inline-flex; align-items: center; gap: .4rem; justify-self: start; min-height: 44px; font: 700 .75rem var(--font-mono); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .admission-update__source svg { width: 15px; height: 15px; }
+
+  .semiconductor-appendix { display: grid; gap: 1.6rem; }
+  .semiconductor-appendix .admission-note { margin-top: 0; }
+  .semiconductor-appendix__principle { padding: clamp(1.1rem, 3vw, 1.8rem); border: 2px solid var(--ink); border-left-width: 6px; border-left-color: var(--iris); background: var(--surface); }
+  .semiconductor-appendix__principle p { max-width: 40ch; font: 800 clamp(1.3rem, 2.6vw, 2rem)/1.15 var(--font-display); letter-spacing: -.02em; }
+  .semiconductor-appendix__principle footer { margin-top: .8rem; color: var(--ink-soft); font: 500 .74rem var(--font-mono); }
+  .semiconductor-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; border: 1px solid var(--line); background: var(--surface); }
+  .semiconductor-paths li { display: grid; align-content: start; gap: .45rem; padding: 1.1rem; }
+  .semiconductor-paths li + li { border-left: 1px solid var(--line); }
+  .semiconductor-paths__stance { justify-self: start; padding: .2rem .45rem; border: 1px solid var(--ink); font: 700 .66rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .semiconductor-paths strong { font: 800 1.35rem/1.1 var(--font-display); letter-spacing: -.02em; }
+  .semiconductor-paths li > p { color: var(--ink); font-size: .9rem; }
+  .semiconductor-paths li > p.semiconductor-paths__note { padding-top: .55rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .82rem; }
+  .semiconductor-appendix__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+  .semiconductor-appendix__columns h3 { font-size: 1.2rem; }
+  .semiconductor-appendix__columns ul,
+  .semiconductor-appendix__columns ol { display: grid; gap: .55rem; margin-top: .8rem; padding-left: 1.2rem; color: var(--ink-soft); font-size: .92rem; }
   .admission-lanes__caption { margin-bottom: .9rem; color: var(--ink-soft); font: 600 .72rem var(--font-mono); letter-spacing: .04em; }
   .admission-item .admission-item__note { color: var(--warning); font-weight: 700; }
   .university-shortlist { margin-top: 2.2rem; }
@@ -871,6 +888,11 @@
   .admission-update__timeline li + li { border-left: 0; }
   .admission-update__timeline li:nth-child(even) { border-left: 1px solid var(--line); }
   .admission-update__timeline li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .semiconductor-paths { grid-template-columns: 1fr 1fr; }
+  .semiconductor-paths li + li { border-left: 0; }
+  .semiconductor-paths li:nth-child(even) { border-left: 1px solid var(--line); }
+  .semiconductor-paths li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .semiconductor-appendix__columns { grid-template-columns: 1fr; }
   .section-heading { grid-template-columns: 1fr; }
   .section-heading__aside { justify-self: start; }
   .program-atlas { grid-template-columns: 1fr; }
@@ -927,6 +949,9 @@
   .admission-update__timeline { grid-template-columns: 1fr; }
   .admission-update__timeline li:nth-child(even) { border-left: 0; }
   .admission-update__timeline li + li { border-top: 1px solid var(--line); }
+  .semiconductor-paths { grid-template-columns: 1fr; }
+  .semiconductor-paths li:nth-child(even) { border-left: 0; }
+  .semiconductor-paths li + li { border-top: 1px solid var(--line); }
   .site-footer__inner { grid-template-columns: 1fr; }
 }
 

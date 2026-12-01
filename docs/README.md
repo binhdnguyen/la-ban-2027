@@ -4,6 +4,8 @@ This repository publishes or links only source material that passed a provenance
 
 Admissions links added on 2026-12-01 (HUST 2027 admission plan, HUST TSA 2027 schedule, NEU notice 1559/TB-ĐHKTQD) are link-only; no new documents are hosted. The two hosted HUST decisions below now describe the 2025–2026 talent-admission route only, which HUST discontinued for 2027.
 
+The semiconductor appendix (added 2026-12-01) links to a third-party Notion summary of a YVSIT community AMA thread. It is link-only, treated as a tier-3 personal opinion, and its salary figures are not republished.
+
 ## Hosted intact
 
 The following official HUST administrative decisions are included under `public/documents/` and retain links to their canonical source:
